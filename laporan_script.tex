@@ -1,0 +1,914 @@
+% Analisis GEE Poisson kasus DBD Jawa Barat, 2022--2024
+% Kompilasi dengan XeLaTeX.
+% Rscript analisis_air_vs_sanitasi.R . hasil
+\documentclass[12pt,a4paper]{report}
+
+% ---------- Halaman dan huruf ----------
+\usepackage[left=4cm,top=4cm,right=3cm,bottom=3cm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage{unicode-math}
+\IfFontExistsTF{TeX Gyre Termes Math}{\setmathfont{TeX Gyre Termes Math}}{}
+\linespread{1.15}
+\usepackage{babel}
+\babelprovide[import,main,hyphenrules=indonesian]{indonesian}
+\usepackage{amsmath}
+\usepackage{graphicx,booktabs,longtable,array,tabularx}
+\usepackage{caption}
+\usepackage{adjustbox}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{tocloft}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{float}
+\usepackage{indentfirst}
+\usepackage[authoryear,round]{natbib}
+\setcitestyle{aysep={,}}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,filecolor=black,
+            pdftitle={Akses Air Minum Layak, Akses Sanitasi Layak, dan Laju DBD di Jawa Barat},
+            pdfauthor={Febrianggi Caesar Immanuel, Muhammad Fadhli Alfarizi, Gregorius Adiyatma Pradana, Bijan Ramadhan Aditri}]{hyperref}
+\usepackage{xurl}
+\urlstyle{same}
+
+% Judul bab 14 pt, tebal, di tengah: "BAB I" lalu judul bab di baris berikutnya
+\titleformat{\chapter}[display]{\centering\bfseries\fontsize{14}{17}\selectfont}
+  {BAB \Roman{chapter}}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\titleformat{\section}{\bfseries\normalsize}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\bfseries\normalsize}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titleformat{name=\chapter,numberless}[block]{\centering\bfseries\fontsize{14}{17}\selectfont}{}{0pt}{}
+\newcommand{\babtanpanomor}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+
+% Daftar isi, tabel, gambar
+\AtBeginDocument{\renewcommand{\contentsname}{DAFTAR ISI}\renewcommand{\listtablename}{DAFTAR TABEL}%
+  \renewcommand{\listfigurename}{DAFTAR GAMBAR}\renewcommand{\bibname}{DAFTAR PUSTAKA}%
+  \renewcommand{\tablename}{Tabel}\renewcommand{\figurename}{Gambar}}
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\fontsize{14}{17}\selectfont}\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\fontsize{14}{17}\selectfont}\renewcommand{\cftafterlottitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\fontsize{14}{17}\selectfont}\renewcommand{\cftafterloftitle}{\hfill}
+\setlength{\cftbeforetoctitleskip}{0pt}\setlength{\cftbeforelottitleskip}{0pt}\setlength{\cftbeforeloftitleskip}{0pt}
+\renewcommand{\cftchappresnum}{BAB }
+\setlength{\cftchapnumwidth}{4.2em}
+\renewcommand{\cftchapaftersnum}{.}
+\renewcommand{\cftdotsep}{0.9}
+\renewcommand{\cftchapdotsep}{\cftdotsep}
+\renewcommand{\cftchapleader}{\normalfont\cftdotfill{\cftchapdotsep}}
+\renewcommand{\cftchapfont}{\normalfont}\renewcommand{\cftchappagefont}{\normalfont}
+\renewcommand{\cfttabpresnum}{Tabel }\setlength{\cfttabnumwidth}{5em}
+\renewcommand{\cftfigpresnum}{Gambar }\setlength{\cftfignumwidth}{5.8em}
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+\renewcommand{\theequation}{\arabic{chapter}.\arabic{equation}}
+
+\captionsetup{labelfont=bf,labelsep=space,font=normalsize,justification=centering,skip=6pt}
+\captionsetup[table]{position=above}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{3pt}
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\LTcapwidth}{\textwidth}
+
+\pagestyle{fancy}\fancyhf{}\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true,
+  numbers=left,numberstyle=\tiny\color{gray},frame=single,rulecolor=\color{gray!60},
+  commentstyle=\color{gray!70!black},showstringspaces=false,inputencoding=utf8,
+  literate={²}{{$^2$}}1}
+
+% Isi tabel dibaca persis dari file hasil R
+\makeatletter
+\newcommand{\isi}[1]{\@@input hasil/#1.tex }
+\makeatother
+\input{hasil/angka.tex}
+\newcommand{\catat}[1]{\par\vspace{2pt}{\footnotesize #1\par}}
+
+% Daftar pustaka APA, menggantung
+\renewcommand{\bibname}{DAFTAR PUSTAKA}
+\setlength{\bibsep}{6pt}
+\setlength{\bibhang}{1.25cm}
+\newcommand{\tautan}[1]{\url{#1}}
+
+% Daftar isi, tabel, gambar mengikuti gaya Word: nomor langsung diikuti judul, jarak antarbaris seragam
+\makeatletter
+\renewcommand{\numberline}[1]{\@cftbsnum #1\@cftasnum\ \@cftasnumb}
+\makeatother
+\renewcommand{\cftchapaftersnum}{}
+\setlength{\cftchapindent}{0pt}\setlength{\cftsecindent}{1.2em}\setlength{\cftsubsecindent}{2.4em}
+\setlength{\cfttabindent}{0pt}\setlength{\cftfigindent}{0pt}
+\setlength{\cftbeforechapskip}{4pt}\setlength{\cftbeforesecskip}{4pt}\setlength{\cftbeforesubsecskip}{4pt}
+\setlength{\cftbeforetabskip}{4pt}\setlength{\cftbeforefigskip}{4pt}
+\setlength{\cftaftertoctitleskip}{18pt}\setlength{\cftafterlottitleskip}{18pt}\setlength{\cftafterloftitleskip}{18pt}
+\cftsetpnumwidth{1.6em}
+
+% Baris panjang di daftar tabel/gambar: rata kiri, lanjutan tanpa menjorok jauh
+\setlength{\cfttabnumwidth}{0pt}\setlength{\cftfignumwidth}{0pt}
+\makeatletter\renewcommand{\@tocrmarg}{2.55em plus 1fil}\makeatother
+
+\begin{document}
+
+% ======================= SAMPUL =======================
+\begin{titlepage}
+\centering
+{\bfseries\fontsize{14}{18}\selectfont Perbandingan Asosiasi Akses Air Minum Layak dan Akses Sanitasi Layak dengan Laju Kasus Demam Berdarah Dengue di Kabupaten/Kota Provinsi Jawa Barat Tahun 2022--2024\par}
+\vspace{0.4cm}
+{\itshape Diajukan untuk Memenuhi Nilai Mata Kuliah Komputasi Statistik Kelas C\par}
+\vspace{1.1cm}
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/logo_unpad.png}{\includegraphics[width=9cm]{hasil/logo_unpad.png}}\par
+\vspace{1.1cm}
+{\bfseries Disusun oleh: Kelompok 7\par}
+\vspace{0.2cm}
+\begin{tabular}{ll}
+Febrianggi Caesar Immanuel & (140610240077)\\
+Muhammad Fadhli Alfarizi & (140610240061)\\
+Gregorius Adiyatma Pradana & (140610240065)\\
+Bijan Ramadhan Aditri & (140610240093)\\
+\end{tabular}\par
+\vspace{0.8cm}
+{\bfseries Dosen Pengampu:\par}
+\vspace{0.2cm}
+Dr. Defi Yusti Faidah, S.Si., M.Si.\par
+\vfill
+{\bfseries PROGRAM STUDI S-1 STATISTIKA\\
+FAKULTAS MATEMATIKA DAN ILMU PENGETAHUAN ALAM\\
+UNIVERSITAS PADJADJARAN\\
+JATINANGOR\\
+2026\par}
+\end{titlepage}
+
+% ======================= BAGIAN AWAL =======================
+\pagenumbering{roman}
+\setcounter{page}{1}
+\phantomsection\addcontentsline{toc}{chapter}{DAFTAR ISI}
+\tableofcontents
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{DAFTAR TABEL}
+\begingroup\renewcommand{\addvspace}[1]{}\listoftables\endgroup
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{DAFTAR GAMBAR}
+\begingroup\renewcommand{\addvspace}[1]{}\listoffigures\endgroup
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ======================= BAB I =======================
+\chapter{PENDAHULUAN}
+
+\section{Latar Belakang Kasus}\label{sec:latar}
+Demam berdarah dengue (DBD) adalah penyakit akibat virus dengue yang ditularkan oleh nyamuk \textit{Aedes}. Sebagian besar kasus ringan, tetapi dengue berat dapat berakibat fatal, dan penularannya paling banyak terjadi di permukiman perkotaan yang tumbuh cepat \citep{who2025}. Di Indonesia, DBD muncul setiap tahun sejak pertama tercatat dan melonjak pada tahun-tahun tertentu \citep{harapan2019}. Waktu puncak kasus juga berbeda antarprovinsi, dan di Jawa Barat puncaknya cenderung datang lebih lambat daripada provinsi di Sumatra bagian utara \citep{djaafara2026}.
+
+Jawa Barat menunjukkan pola naik-turun yang tajam. Menurut Profil Kesehatan Provinsi Jawa Barat, laju DBD provinsi turun dari \lajua{} per 100.000 penduduk pada 2022 menjadi \lajub{} pada 2023, lalu melonjak menjadi \lajuc{} pada 2024, setara dengan 61.423 kasus dalam satu tahun \citep{dinkes}. Lonjakan seperti ini membebani puskesmas dan rumah sakit dalam waktu singkat. Bebannya juga tidak merata: rata-rata laju tiga tahun di \wTinggi{} mencapai \wTinggiL{} per 100.000 penduduk, sedangkan di \wRendah{} hanya \wRendahL{}.
+
+Nyamuk \textit{Aedes} bertelur di air tergenang yang relatif bersih, terutama di wadah buatan manusia seperti bak mandi, ember, tempayan, dan barang bekas \citep{who2025,bowman2014}. Karena itu, air dan sanitasi rumah tangga sering disebut sebagai bagian dari pencegahan DBD. Dua indikator yang tersedia untuk semua kabupaten/kota setiap tahun adalah persentase rumah tangga dengan akses air minum layak dan persentase rumah tangga dengan akses sanitasi layak \citep{bps2025}. Keduanya juga merupakan sasaran pembangunan yang menyerap anggaran daerah.
+
+Masalahnya, arah kaitan kedua indikator itu dengan DBD tidak jelas. Air minum layak bisa mengurangi kebutuhan menampung air, tetapi rumah tangga dengan sumber air layak yang pasokannya tidak teratur tetap menyimpan air dalam wadah \citep{degroote2018}. Sanitasi yang baik semestinya mengurangi genangan, tetapi saluran dan septik yang tidak terawat justru bisa menjadi tempat berkembang biak nyamuk \citep{rahmawati2025}. Kajian sistematis tentang dengue dan kemiskinan juga menemukan bahwa sebagian besar studi yang mengukur akses air dan sanitasi tidak menemukan hubungan yang jelas \citep{mulligan2015}. Di Jawa Barat sendiri, wilayah dengan akses air minum terbaik justru banyak berupa kota padat yang lajunya tinggi.
+
+Dari kenyataan ini muncul pertanyaan yang sederhana tetapi penting bagi pemerintah daerah: bila anggaran terbatas, perbaikan mana yang lebih berkaitan dengan laju DBD yang lebih rendah, akses air minum layak atau akses sanitasi layak? Jika pertanyaan ini tidak dijawab dengan data, program pencegahan berisiko memakai asumsi yang belum tentu berlaku di Jawa Barat. Dana bisa dialokasikan ke program yang kaitannya dengan DBD lemah, sementara wilayah yang paling berisiko tetap mengalami lonjakan kasus pada tahun berikutnya.
+
+\section{Identifikasi Masalah}
+Penelitian ini menjawab empat pertanyaan berdasarkan data 27 kabupaten/kota di Jawa Barat pada 2022--2024.
+\begin{enumerate}
+\item Bagaimana konvergensi estimasi GEE Poisson dengan Quasi-Newton Broyden ketika titik awal, toleransi, dan batas iterasi diubah, serta seberapa dekat hasilnya dengan \texttt{geeglm()}?
+\item Bagaimana arah dan besar asosiasi akses air minum layak dan akses sanitasi layak dengan laju DBD setelah kepadatan penduduk dan tahun diperhitungkan?
+\item Apakah besar asosiasi kedua indikator per satu simpangan baku berbeda, dan bagaimana perbandingan kecocokan modelnya berdasarkan QIC?
+\item Seberapa konsisten asosiasi kedua indikator ketika ketidakpastian dihitung dengan galat baku \textit{sandwich}, bootstrap klaster, dan jackknife?
+\end{enumerate}
+
+\section{Maksud dan Tujuan Penelitian}
+Penelitian ini bertujuan membandingkan asosiasi kedua indikator dengan laju DBD menggunakan GEE Poisson. Analisis mencakup evaluasi konvergensi dan validasi estimasi, pengukuran arah dan besar asosiasi, perbandingan kecocokan model, serta pemeriksaan konsistensi asosiasi dengan tiga metode inferensi.
+
+\section{Manfaat Penelitian}
+Bagi pemerintah daerah dan Dinas Kesehatan, hasil penelitian ini memberi masukan awal tentang indikator lingkungan mana yang lebih konsisten berkaitan dengan laju DBD di tingkat kabupaten/kota, sehingga dapat menjadi bahan pertimbangan ketika memilih program pencegahan berbasis air dan sanitasi. Hasilnya bersifat asosiatif dan perlu dikonfirmasi dengan kajian lapangan sebelum dijadikan dasar kebijakan.
+
+Bagi penulis, penelitian ini melatih penerapan model untuk data cacah berulang, penulisan algoritma optimisasi sendiri lalu memvalidasinya terhadap paket, serta cara melaporkan ketidakpastian dengan beberapa metode inferensi.
+
+Bagi penelitian selanjutnya, skrip R yang dilampirkan dapat dipakai ulang untuk data kabupaten/kota lain atau periode yang lebih panjang.
+
+\section{Batasan Penelitian}
+\begin{enumerate}
+\item Data kasus adalah kasus tercatat dalam Profil Kesehatan Provinsi Jawa Barat. Perbedaan cakupan pelaporan antarwilayah ikut tercermin dalam laju yang diamati.
+\item Periode pengamatan hanya tiga tahun (2022--2024) dan unitnya 27 kabupaten/kota, sehingga jumlah klaster untuk inferensi terbatas.
+\item Faktor lingkungan diwakili oleh dua indikator Susenas, yaitu akses air minum layak dan akses sanitasi layak. Indikator ini mengukur jenis sumber air dan fasilitas sanitasi, bukan keteraturan pasokan air, kebiasaan menampung air, atau keberadaan jentik. Indikator lain yang lazim dipakai dalam kajian DBD, seperti curah hujan, suhu, kelembapan, Angka Bebas Jentik, dan kemiskinan, tidak dimasukkan.
+\item Indikator Susenas adalah hasil survei sampel, sehingga mengandung galat sampling yang tidak dimodelkan.
+\item Analisis dilakukan pada tingkat wilayah. Hasilnya tidak dapat diterapkan langsung pada rumah tangga atau individu, dan tidak dapat dibaca sebagai hubungan sebab-akibat.
+\item Ketergantungan spasial antarwilayah yang bertetangga tidak dimodelkan.
+\end{enumerate}
+
+% ======================= BAB II =======================
+\chapter{LANDASAN TEORI}
+
+\section{Faktor Lingkungan Rumah Tangga dan DBD}
+Nyamuk \textit{Aedes aegypti} hidup dekat manusia dan berkembang biak di wadah air buatan. Spesies ini berkembang paling baik di permukiman padat yang terbiasa menampung air, sanitasinya buruk, dan banyak wadah bekas \citep{bowman2014}. Karena itu, kepadatan penduduk, cara rumah tangga memperoleh dan menyimpan air, serta pengelolaan limbah dan genangan sering dikaji sebagai penentu risiko dengue \citep{who2025,degroote2018}.
+
+Bukti empirisnya tidak seragam. \citet{mulligan2015} meninjau studi tentang dengue dan kemiskinan dan mendapati bahwa dari lima studi yang mengukur akses air dan sanitasi, empat tidak menemukan hubungan. Mereka juga mencatat bahwa ukurannya beragam dan biasanya hanya memakai pasokan air sebagai pendekatan. Di Indonesia, studi panel 34 provinsi periode 2017--2022 menemukan bahwa kepadatan penduduk dan akses sanitasi layak sama-sama berasosiasi positif dengan kasus dengue. Penulisnya menafsirkan arah positif sanitasi sebagai akibat prasarana yang tidak terawat \citep{rahmawati2025}. Pada tingkat kabupaten/kota Jawa Barat 2018--2023, \citet{danarwindu2024} memodelkan jumlah kasus DBD dengan regresi data panel efek acak dua arah. Dalam tabel mereka, sanitasi layak berkoefisien negatif dan nyata, sedangkan akses air bersih bernilai-$p$ sekitar 0,05--0,08.
+
+Tinjauan ini menunjukkan tiga celah. Pertama, studi yang ada menaksir air dan sanitasi dalam satu model, tetapi tidak membandingkan besar asosiasi keduanya secara formal pada satuan yang setara. Kedua, \citet{danarwindu2024} memakai model linear untuk jumlah kasus tanpa memperhitungkan perbedaan jumlah penduduk sebagai paparan, padahal jumlah kasus adalah data cacah. Ketiga, inferensi pada data dengan jumlah wilayah sedikit belum diperiksa dengan metode resampling klaster. Penelitian ini mengisi ketiga celah tersebut untuk Jawa Barat 2022--2024.
+
+\section{Model GEE untuk Data Cacah Berulang}\label{sec:teorigee}
+
+\subsection{Data Cacah dan Regresi Poisson}\label{sec:poisson}
+Data cacah adalah banyaknya kejadian dalam satu unit pengamatan, bernilai $0,1,2,\dots$. Regresi linear biasa kurang cocok untuk data seperti ini karena dapat menghasilkan prediksi negatif dan menganggap ragam konstan, padahal ragam data cacah biasanya naik bersama rata-ratanya \citep{cameron2013}. Regresi Poisson termasuk \textit{generalized linear model} (GLM) dengan tiga komponen \citep{mccullagh1989}: respons $Y_i$ berdistribusi Poisson dengan $E(Y_i)=\mu_i$ dan $\mathrm{Var}(Y_i)=\mu_i$; prediktor linear $\eta_i=\mathbf{x}_i^\top\boldsymbol\beta$; dan fungsi link log, $\log\mu_i=\eta_i$.
+
+Bila unit pengamatan memiliki paparan berbeda, misalnya jumlah penduduk $N_i$, yang dimodelkan adalah laju $\mu_i/N_i$. Caranya dengan menambahkan $\log N_i$ sebagai \textit{offset}, yaitu suku yang koefisiennya ditetapkan satu:
+\begin{equation}
+\log\mu_i=\log N_i+\mathbf{x}_i^\top\boldsymbol\beta .
+\end{equation}
+Dengan bentuk ini, $\exp(\beta_j)$ adalah \textit{incidence rate ratio} (IRR), yaitu rasio laju bila $x_j$ naik satu satuan dan prediktor lain tetap \citep{cameron2013}. Parameter $\boldsymbol\beta$ ditaksir dengan memaksimumkan log-likelihood
+\begin{equation}
+\ell(\boldsymbol\beta)=\sum_i\{y_i\eta_i-\mu_i-\log(y_i!)\},
+\end{equation}
+yang turunannya terhadap $\boldsymbol\beta$ adalah persamaan skor $\sum_i\mathbf{x}_i(y_i-\mu_i)=\mathbf{0}$.
+
+\subsection{Overdispersi dan Alternatif Model}\label{sec:overdisp}
+Overdispersi terjadi bila ragam data lebih besar daripada rata-ratanya. Dalam keadaan ini koefisien Poisson tetap konsisten selama model rata-ratanya benar, tetapi galat baku berbasis model menjadi terlalu kecil \citep{cameron2013}. Ada dua jalan yang umum dipakai.
+
+Jalan pertama adalah regresi binomial negatif, yang menambahkan parameter dispersi sehingga $\mathrm{Var}(Y)=\mu+\alpha\mu^2$ \citep{hilbe2011}. Model ini menuntut seluruh distribusi respons benar, dan versi standarnya tetap menganggap pengamatan saling bebas. Pada data berulang, perlu ditambah efek acak atau koreksi galat baku.
+
+Jalan kedua adalah pendekatan kuasi-likelihood, yang hanya menetapkan hubungan rata-rata dan ragam, $\mathrm{Var}(Y)=\phi\mu$, tanpa menuntut distribusi lengkap \citep{mccullagh1989}. Parameter dispersi $\phi$ ditaksir dari residual Pearson. Pendekatan ini menjadi dasar GEE pada Subbab~\ref{sec:gee}. Penelitian ini awalnya mempertimbangkan binomial negatif, tetapi tidak memakainya sebagai model utama karena masalah utamanya adalah korelasi antartahun, dan galat baku \textit{sandwich} sudah menangani overdispersi tanpa asumsi distribusi tambahan.
+
+\subsection{Model untuk Data Longitudinal}\label{sec:longit}
+Data longitudinal adalah pengamatan berulang pada unit yang sama. Pengamatan dalam satu unit (klaster) cenderung berkorelasi, sedangkan pengamatan antarunit saling bebas. Ada tiga pendekatan yang dipertimbangkan.
+\begin{enumerate}
+\item Regresi data panel linear (efek tetap atau efek acak), seperti pada \citet{danarwindu2024}. Pendekatan ini mudah ditafsirkan, tetapi memperlakukan jumlah kasus sebagai respons kontinu. Pendekatan ini tidak dipakai karena alasan pada Subbab~\ref{sec:poisson}.
+\item \textit{Generalized linear mixed model} (GLMM) menambahkan efek acak per klaster ke dalam GLM. Koefisiennya bermakna \textit{subject-specific}, yaitu pengaruh di dalam satu wilayah tertentu, dan estimasinya menuntut asumsi distribusi untuk efek acak \citep{fitzmaurice2011}. Pertanyaan penelitian ini menyangkut rata-rata populasi kabupaten/kota, sehingga tafsiran ini kurang sesuai. Dengan hanya tiga pengamatan per wilayah, asumsi distribusi efek acak juga sulit diperiksa.
+\item \textit{Generalized Estimating Equations} (GEE) memodelkan rata-rata marginal (\textit{population-averaged}) dan memperlakukan korelasi dalam klaster sebagai gangguan \citep{liang1986,zeger1986}. Koefisiennya bermakna perbandingan rata-rata antarwilayah yang kovariatnya berbeda, sesuai dengan pertanyaan penelitian ini. Pendekatan inilah yang dipakai.
+\end{enumerate}
+
+\subsection{Generalized Estimating Equations}\label{sec:gee}
+Misalkan klaster $i=1,\dots,G$ memiliki $n_i$ pengamatan dengan respons $\mathbf{y}_i$, matriks desain $\mathbf{X}_i$, dan rata-rata $\boldsymbol\mu_i$. GEE hanya memerlukan tiga spesifikasi \citep{liang1986}: model rata-rata $g(\boldsymbol\mu_i)=\mathbf{X}_i\boldsymbol\beta$, fungsi ragam $\mathrm{Var}(Y_{it})=\phi\,v(\mu_{it})$, dan matriks korelasi kerja $\mathbf{R}_i(\alpha)$. Matriks ragam kerja klaster $i$ adalah
+\begin{equation}
+\mathbf{V}_i=\phi\,\mathbf{A}_i^{1/2}\mathbf{R}_i(\alpha)\mathbf{A}_i^{1/2},\qquad \mathbf{A}_i=\mathrm{diag}\{v(\mu_{i1}),\dots,v(\mu_{in_i})\},
+\end{equation}
+dan $\boldsymbol\beta$ adalah solusi persamaan estimasi
+\begin{equation}
+\mathbf{U}(\boldsymbol\beta)=\sum_{i=1}^{G}\mathbf{D}_i^\top\mathbf{V}_i^{-1}(\mathbf{y}_i-\boldsymbol\mu_i)=\mathbf{0},\qquad \mathbf{D}_i=\partial\boldsymbol\mu_i/\partial\boldsymbol\beta^\top .
+\end{equation}
+
+Korelasi kerja independen menetapkan $\mathbf{R}_i=\mathbf{I}$. Galat baku sandwich memperhitungkan pengelompokan tiga pengamatan tahunan per wilayah. Untuk Poisson dengan link log dan korelasi kerja \textit{independence}, $\mathbf{D}_i^\top\mathbf{V}_i^{-1}=\phi^{-1}\mathbf{X}_i^\top$, sehingga persamaan estimasinya sama dengan persamaan skor Poisson pada Subbab~\ref{sec:poisson}.
+
+Ragam penaksir $\hat{\boldsymbol\beta}$ ditaksir dengan galat baku \textit{sandwich}
+\begin{equation}
+\widehat{\mathrm{Var}}(\hat{\boldsymbol\beta})=\mathbf{B}^{-1}\mathbf{M}\mathbf{B}^{-1},\quad
+\mathbf{B}=\sum_i\mathbf{D}_i^\top\mathbf{V}_i^{-1}\mathbf{D}_i,\quad
+\mathbf{M}=\sum_i\mathbf{D}_i^\top\mathbf{V}_i^{-1}\hat{\mathbf{e}}_i\hat{\mathbf{e}}_i^\top\mathbf{V}_i^{-1}\mathbf{D}_i,
+\end{equation}
+dengan $\hat{\mathbf{e}}_i=\mathbf{y}_i-\hat{\boldsymbol\mu}_i$. Karena $\mathbf{M}$ memakai residual aktual per klaster, penaksir ini tetap sahih walaupun $\mathbf{R}_i$ dan $\phi$ salah, asalkan jumlah klaster besar \citep{zeger1986}. Bila jumlah klaster sedikit, galat baku ini cenderung terlalu kecil \citep{mancl2001,gallis2020}.
+
+Untuk pemilihan model, perlu diingat bahwa GEE tidak memiliki likelihood penuh, sehingga AIC tidak dapat dipakai. \citet{pan2001} mengusulkan \textit{quasi-likelihood under the independence model criterion} (QIC), yaitu $\mathrm{QIC}=-2Q(\hat{\boldsymbol\beta})+2\,\mathrm{tr}(\hat{\boldsymbol\Omega}_I\hat{\mathbf{V}}_R)$, dengan $Q$ kuasi-likelihood di bawah independensi. Model dengan QIC lebih kecil lebih disukai. Untuk Poisson, $Q=\sum(y\log\mu-\mu)/\phi$, jadi skalanya bergantung pada $\phi$.
+
+\subsection{Inferensi dengan Jumlah Klaster Sedikit}\label{sec:inferensi}
+Bila klaster sedikit, galat baku \textit{sandwich} dapat terlalu kecil dan distribusi normal untuk statistik Wald menjadi terlalu optimistis. Beberapa koreksi yang dianjurkan adalah memakai distribusi $t$ dengan derajat bebas $G-1$, koreksi bias \textit{sandwich} \citep{mancl2001}, dan metode resampling pada tingkat klaster \citep{mackinnon2023}.
+
+Bootstrap klaster mengambil $G$ klaster secara acak dengan pengembalian, lalu memasang ulang model pada setiap sampel ulang. Simpangan baku replikasi menaksir galat baku, dan kuantil 2,5\% dan 97,5\% membentuk interval persentil \citep{efron2016}. Jackknife hapus-satu-klaster memasang model $G$ kali, setiap kali tanpa satu klaster. Dengan $T$ estimasi penuh dan $T_{(-i)}$ estimasi tanpa klaster $i$, pseudo-value $T_i=GT-(G-1)T_{(-i)}$ menghasilkan estimasi $\bar T$ dan ragam $\sum_i(T_i-\bar T)^2/\{G(G-1)\}$ \citep{efron2016}. Jackknife klaster berkaitan erat dengan penaksir ragam klaster CV3 yang dianjurkan untuk klaster sedikit \citep{mackinnon2023}. Selain itu, jackknife menunjukkan klaster mana yang paling memengaruhi estimasi.
+
+\subsection{Membandingkan Besar Asosiasi Dua Prediktor}\label{sec:banding}
+Koefisien dua prediktor tidak dapat dibandingkan langsung bila satuannya atau sebarannya berbeda. Cara yang umum adalah standardisasi, yaitu $Z=(X-\bar X)/s_X$, sehingga $\exp(\beta)$ menjadi IRR untuk kenaikan satu simpangan baku. Kenaikan satu simpangan baku mewakili perbedaan yang ``biasa'' di antara unit pengamatan \citep{cameron2013}. Perbandingan formal dilakukan dengan uji Wald untuk kombinasi linear $\mathbf{c}^\top\boldsymbol\beta$:
+\begin{equation}
+T=\frac{\mathbf{c}^\top\hat{\boldsymbol\beta}}{\sqrt{\mathbf{c}^\top\widehat{\mathrm{Var}}(\hat{\boldsymbol\beta})\mathbf{c}}}.
+\end{equation}
+Bila kedua koefisien bertanda berlawanan, hipotesis bahwa besarnya sama, $|\beta_a|=|\beta_b|$, setara dengan $\beta_a+\beta_b=0$, sehingga $\mathbf{c}$ berisi 1 pada kedua posisi tersebut. Bootstrap dapat melengkapi uji ini dengan menghitung proporsi replikasi yang memenuhi $|\hat\beta_a^*|>|\hat\beta_b^*|$. Karena kedua prediktor berkorelasi, keduanya perlu dimasukkan bersama dalam satu model. Multikolinearitas diperiksa dengan \textit{variance inflation factor} (VIF); nilai di bawah 5 umumnya dianggap tidak bermasalah.
+
+\section{Landasan Teori Quasi-Newton}\label{sec:teoriqn}
+
+\subsection{Persamaan Estimasi sebagai Masalah Pencarian Akar}
+Persamaan estimasi GEE $\mathbf{U}(\boldsymbol\beta)=\mathbf{0}$ pada Subbab~\ref{sec:gee} tidak memiliki solusi bentuk tertutup, sehingga akarnya dicari secara iteratif. Pada model ini, algoritma menyelesaikan persamaan estimasi Poisson dengan pembaruan Broyden.
+
+\subsection{Metode Newton-Raphson dan Fisher Scoring}
+Metode Newton-Raphson (dalam GEE dikenal sebagai Fisher scoring) memperbarui $\boldsymbol\beta^{(k+1)}=\boldsymbol\beta^{(k)}-\mathbf{J}_k^{-1}\mathbf{U}_k$, dengan $\mathbf{J}_k=\partial\mathbf{U}/\partial\boldsymbol\beta^\top$ yang didekati oleh $-\mathbf{B}_k=-\sum_i\mathbf{D}_i^\top\mathbf{V}_i^{-1}\mathbf{D}_i$ \citep{liang1986}. Metode ini konvergen cepat, tetapi harus membentuk dan membalik matriks $p\times p$ itu setiap iterasi, dan pada GEE non-\textit{independence} turunan terhadap $\alpha$ dan $\phi$ diabaikan.
+
+\subsection{Pembaruan Quasi-Newton Broyden}\label{sec:broyden}
+Metode Quasi-Newton untuk sistem persamaan, yaitu metode Broyden, mengganti $-\mathbf{J}_k^{-1}$ dengan matriks pendekatan $\mathbf{H}_k$ yang diperbarui hanya dari nilai $\mathbf{U}$ \citep{nocedal2006}. Dengan $\mathbf{s}_k=\boldsymbol\beta^{(k+1)}-\boldsymbol\beta^{(k)}$ dan $\mathbf{y}_k=-(\mathbf{U}_{k+1}-\mathbf{U}_k)$, matriks baru harus memenuhi persamaan sekan $\mathbf{H}_{k+1}\mathbf{y}_k=\mathbf{s}_k$. Pembaruan Broyden ("baik") untuk inversnya adalah
+\begin{equation}
+\mathbf{H}_{k+1}=\mathbf{H}_k+\frac{(\mathbf{s}_k-\mathbf{H}_k\mathbf{y}_k)\,\mathbf{s}_k^\top\mathbf{H}_k}{\mathbf{s}_k^\top\mathbf{H}_k\mathbf{y}_k}.
+\label{eq:broyden}
+\end{equation}
+Metode Broyden konvergen superlinear di sekitar akar \citep{nocedal2006}. Kelemahannya, iterasinya lebih banyak daripada Newton-Raphson dan kinerjanya peka terhadap skala variabel serta titik awal.
+
+\subsection{Arah Pencarian, Panjang Langkah, dan Kriteria Berhenti}\label{sec:langkah}
+Arah pencariannya $\mathbf{d}_k=\mathbf{H}_k\mathbf{U}_k$, dan panjang langkah $a_k$ dipilih dengan \textit{backtracking}: mulai dari $a=1$, lalu dibagi dua sampai $\|\mathbf{U}(\boldsymbol\beta^{(k)}+a\mathbf{d}_k)\|^2\le(1-c\,a)\|\mathbf{U}_k\|^2$ \citep{kochenderfer2019}. Matriks awal $\mathbf{H}_0=\mathbf{B}_0^{-1}$ dihitung sekali di titik awal; setelah itu tidak ada turunan yang dihitung lagi, kecuali bila pencarian langkah gagal sehingga $\mathbf{H}$ di-\textit{reset} ke $\mathbf{B}^{-1}$ di titik saat itu. Iterasi dihentikan bila elemen terbesar $|\mathbf{U}(\boldsymbol\beta^{(k)})|$ tidak lebih dari toleransi yang ditetapkan, atau bila batas jumlah iterasi tercapai.
+
+\subsection{Hubungan dengan Taksiran Kemungkinan Maksimum}\label{sec:mle}
+Untuk Poisson dengan korelasi kerja \textit{independence}, $\mathbf{U}(\boldsymbol\beta)$ sama dengan persamaan skor Poisson (Subbab~\ref{sec:poisson} dan \ref{sec:gee}), sehingga taksiran titik GEE \textit{independence} sama dengan taksiran kemungkinan maksimum (MLE) Poisson. Yang membedakan GEE adalah tafsiran marginalnya, dispersi $\phi$, dan galat baku \textit{sandwich} yang memperhitungkan korelasi dalam klaster.
+
+% ======================= BAB III =======================
+\chapter{METODOLOGI PENELITIAN}
+
+\section{Deskripsi Data}\label{sec:deskripsi}
+
+\subsection{Data dan Variabel}\label{sec:data}
+Data berupa panel seimbang 27 kabupaten/kota Provinsi Jawa Barat (18 kabupaten dan 9 kota) pada 2022, 2023, dan 2024, sehingga terdapat $27\times3=81$ baris. Variabel dan alasan pemilihannya dirangkum pada Tabel~\ref{tab:variabel}.
+\begin{itemize}
+\item Jumlah kasus DBD diambil dari kolom jumlah kasus laki-laki dan perempuan pada Tabel 72 Profil Kesehatan Provinsi Jawa Barat edisi 2022, 2023, dan 2024 \citep{dinkes}. Total 27 baris setiap tahun sama dengan total provinsi yang dipublikasikan.
+\item Jumlah penduduk dan kepadatan penduduk (jiwa/km$^2$) diambil dari tabel kependudukan BPS Provinsi Jawa Barat \citep{bps2025}. Kepadatan dipakai sebagai kontrol karena kepadatan yang tinggi memudahkan penularan antarmanusia, dan studi di Indonesia menemukan asosiasi positif kepadatan dengan kasus dengue \citep{rahmawati2025}.
+\item Akses air minum layak adalah persentase rumah tangga yang sumber utama air minumnya tergolong layak menurut BPS, misalnya leding, sumur bor/pompa, sumur terlindung, dan mata air terlindung. Akses sanitasi layak adalah persentase rumah tangga yang memakai fasilitas buang air besar sendiri atau bersama dengan kloset leher angsa dan pembuangan akhir ke tangki septik atau sistem pengolahan limbah. Keduanya berasal dari Susenas dalam publikasi \textit{Provinsi Jawa Barat dalam Angka 2025}, Tabel 4.3.8 dan 4.3.9 \citep{bps2025}. Keduanya dipilih karena berkaitan dengan wadah penampungan air dan genangan yang menjadi tempat berkembang biak \textit{Aedes} \citep{who2025,bowman2014}, dan karena studi sebelumnya memberi hasil yang berbeda arah \citep{mulligan2015,rahmawati2025,danarwindu2024}.
+\end{itemize}
+Nama wilayah versi Dinas Kesehatan dicocokkan dengan nama wilayah BPS berdasarkan jenis wilayah (kabupaten atau kota), nama, dan tahun. Data lengkap ada pada Lampiran~1.
+
+\begin{table}[H]
+\centering
+\caption{Variabel penelitian dan bentuknya di dalam model}\label{tab:variabel}
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+Variabel & Simbol & Peran dan bentuk di model \\
+\midrule
+Jumlah kasus DBD & $Y_{it}$ & Respons cacah \\
+Jumlah penduduk & $N_{it}$ & Paparan, masuk sebagai \textit{offset} $\log N_{it}$ \\
+Kepadatan penduduk & $X_1$ & Kontrol; $Z_1$ = log kepadatan yang distandardisasi \\
+Akses air minum layak (\%) & $X_2$ & Prediktor yang dibandingkan; $Z_2$ = nilai terstandardisasi \\
+Akses sanitasi layak (\%) & $X_3$ & Prediktor yang dibandingkan; $Z_3$ = nilai terstandardisasi \\
+Tahun & $D_{2023},D_{2024}$ & Kontrol pola tahunan, acuan 2022 \\
+Kabupaten/kota & $i$ & Identitas klaster (kode wilayah BPS), $G=27$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Statistika Deskriptif dan Analisis Data Eksploratif}
+Pemeriksaan pada tahap persiapan data menunjukkan bahwa data terdiri dari 81 baris untuk 27 wilayah, setiap wilayah memiliki tepat tiga tahun, tidak ada pasangan wilayah-tahun yang ganda, dan jumlah nilai hilang \nNA. Karena itu, tidak diperlukan imputasi. Statistik deskriptif kelima variabel disajikan pada Tabel~\ref{tab:deskriptif}.
+
+\begin{table}[H]
+\centering
+\caption{Statistik deskriptif variabel penelitian (81 pengamatan wilayah-tahun)}\label{tab:deskriptif}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Variabel & Min & Q1 & Median & Rata-rata & Q3 & Maks & SD \\
+\midrule
+\isi{deskriptif}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Tabel~\ref{tab:deskriptif} menunjukkan rata-rata \rataY{} kasus per wilayah per tahun dengan ragam \ragamY, sekitar \rasioRagam{} kali rata-ratanya. Angka ini menunjukkan overdispersi yang besar. Sebagian berasal dari perbedaan jumlah penduduk, yang ditangani dengan \textit{offset}. Akses air minum layak sudah tinggi dan sebarannya sempit (median 96\%), sedangkan akses sanitasi layak jauh lebih beragam (44,8\% sampai 99,1\%). Bentuk sebaran jumlah kasus dan laju ditunjukkan pada Gambar~\ref{fig:distribusi}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/distribusi_kasus.pdf}{\includegraphics[width=\textwidth]{hasil/distribusi_kasus.pdf}}
+\caption{Distribusi jumlah kasus DBD (kiri) dan laju DBD per 100.000 penduduk (kanan)}\label{fig:distribusi}
+\end{figure}
+
+Gambar~\ref{fig:distribusi} menunjukkan bahwa jumlah kasus dan laju sama-sama menceng ke kanan. Sekitar 80\% pengamatan wilayah-tahun mencatat kurang dari 2.000 kasus dan laju di bawah 150 per 100.000 penduduk, sedangkan beberapa pengamatan jauh lebih tinggi. Ringkasan per tahun disajikan pada Tabel~\ref{tab:pertahun}.
+
+\begin{table}[H]
+\centering
+\caption{Jumlah kasus, laju DBD, dan rata-rata akses air dan sanitasi per tahun}\label{tab:pertahun}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Tahun & Total kasus & Total penduduk & Laju per 100.000 & Rata-rata air (\%) & Rata-rata sanitasi (\%) \\
+\midrule
+\isi{per_tahun}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Tabel~\ref{tab:pertahun} menunjukkan bahwa laju provinsi turun dari \lajua{} menjadi \lajub{} per 100.000 penduduk pada 2023, lalu naik menjadi \lajuc{} pada 2024. Rata-rata akses air dan sanitasi hanya naik sedikit dari tahun ke tahun, jadi perbedaan keduanya terutama terjadi antarwilayah, bukan antartahun. Pola laju setiap wilayah ditunjukkan pada Gambar~\ref{fig:tren}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/tren_tahun.pdf}{\includegraphics[width=\textwidth]{hasil/tren_tahun.pdf}}
+\caption{Laju DBD per 100.000 penduduk tiap kabupaten/kota dan Jawa Barat, 2022--2024}\label{fig:tren}
+\end{figure}
+
+Pada Gambar~\ref{fig:tren}, \nPola{} dari 27 wilayah mengikuti pola turun pada 2023 dan naik pada 2024 seperti laju provinsi. Karena pola ini dialami hampir semua wilayah, tahun perlu dimasukkan ke model sebagai kontrol. Perbandingan rata-rata laju antarwilayah ditunjukkan pada Gambar~\ref{fig:wilayah}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/laju_wilayah.pdf}{\includegraphics[width=0.95\textwidth]{hasil/laju_wilayah.pdf}}
+\caption{Rata-rata laju DBD per 100.000 penduduk menurut kabupaten/kota, 2022--2024}\label{fig:wilayah}
+\end{figure}
+
+Gambar~\ref{fig:wilayah} menunjukkan laju tertinggi di \wTinggi{} (\wTinggiL{} per 100.000 penduduk) dan terendah di \wRendah{} (\wRendahL). Wilayah teratas didominasi kota padat, tetapi Kabupaten Sumedang dan Kabupaten Pangandaran yang kepadatannya rendah juga termasuk wilayah dengan laju tertinggi. Angka lengkap per wilayah ada pada Lampiran~2. Hubungan linear antarvariabel diringkas pada Tabel~\ref{tab:korelasi}.
+
+\begin{table}[H]
+\centering
+\caption{Korelasi Pearson laju DBD dan ketiga prediktor ($n=81$)}\label{tab:korelasi}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Laju DBD & log kepadatan & Air minum layak & Sanitasi layak \\
+\midrule
+\isi{korelasi}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tabel~\ref{tab:korelasi} menunjukkan bahwa laju DBD berkorelasi positif dengan akses air minum layak ($r=\rAirLaju$) dan negatif dengan akses sanitasi layak ($r=\rSanLaju$). Akses air juga berkorelasi kuat dengan log kepadatan ($r=\rAirKep$) dan sedang dengan sanitasi ($r=\rAirSan$), sedangkan sanitasi hampir tidak berkorelasi dengan kepadatan ($r=\rSanKep$). Korelasi ini belum menyesuaikan efek tahun dan menganggap 81 baris saling bebas, sehingga hanya bersifat deskriptif. Sebaran titiknya ditunjukkan pada Gambar~\ref{fig:pencar}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/air_sanitasi_laju.pdf}{\includegraphics[width=\textwidth]{hasil/air_sanitasi_laju.pdf}}
+\caption{Laju DBD terhadap akses air minum layak (kiri) dan akses sanitasi layak (kanan). Garis putus-putus adalah garis regresi sederhana}\label{fig:pencar}
+\end{figure}
+
+Gambar~\ref{fig:pencar} memperlihatkan arah yang berlawanan untuk kedua indikator. Pada panel kiri, laju tertinggi terkumpul di wilayah dengan akses air di atas 95\%, sedangkan pengamatan dengan akses air di bawah 95\% umumnya berlaju rendah (median sekitar 40 per 100.000). Pada panel kanan, garis regresi menurun landai dan titik-titiknya menyebar lebar, sehingga hubungan sanitasi dengan laju lemah bila dilihat tanpa variabel lain. Untuk memastikan ketiga prediktor dapat masuk bersama ke model, multikolinearitas diperiksa dengan VIF pada Tabel~\ref{tab:vif}.
+
+\begin{table}[H]
+\centering
+\caption{\textit{Variance inflation factor} (VIF) ketiga prediktor}\label{tab:vif}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Prediktor & VIF \\
+\midrule
+\isi{vif}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nilai VIF terbesar pada Tabel~\ref{tab:vif} adalah \vifMaks, jauh di bawah 5. Ketiga prediktor dapat dimasukkan bersama dalam satu model tanpa masalah multikolinearitas yang serius. Hubungan antarprediktor ditunjukkan pada Gambar~\ref{fig:antarprediktor}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/air_vs_sanitasi.pdf}{\includegraphics[width=\textwidth]{hasil/air_vs_sanitasi.pdf}}
+\caption{Akses sanitasi layak terhadap akses air minum layak (kiri) dan akses air minum layak terhadap kepadatan penduduk (kanan)}\label{fig:antarprediktor}
+\end{figure}
+
+Gambar~\ref{fig:antarprediktor} menunjukkan bahwa wilayah dengan akses air tinggi cenderung juga bersanitasi baik, tetapi sebarannya lebar. Hubungan akses air dengan kepadatan jauh lebih rapat: semua wilayah dengan kepadatan di atas 5.000 jiwa/km$^2$ memiliki akses air di atas 97\%. Karena itu, sebagian korelasi positif air dengan laju DBD pada Tabel~\ref{tab:korelasi} bisa jadi merupakan pengaruh kepadatan, dan kepadatan perlu dikendalikan di dalam model.
+
+\section{Model GEE Penelitian}\label{sec:model}
+Model umum yang dipakai adalah GEE Poisson
+\begin{equation}\label{eq:model}
+\log\mu_{it}=\log N_{it}+\beta_0+\beta_1D_{2023,t}+\beta_2D_{2024,t}+\beta_3Z_{1,it}+\beta_4Z_{2,it}+\beta_5Z_{3,it},
+\end{equation}
+dengan $\mathrm{Var}(Y_{it})=\phi\mu_{it}$ dan korelasi kerja \textit{independence}. Empat model dipasang pada 81 baris yang sama: M0 (model dasar, $\beta_4=\beta_5=0$), M1 (air saja, $\beta_5=0$), M2 (sanitasi saja, $\beta_4=0$), dan M3 (model gabungan, persamaan~\ref{eq:model} lengkap). Model M3 adalah model utama untuk membandingkan air dan sanitasi.
+
+Ringkasnya, laju DBD dimodelkan dengan GEE Poisson berlink log dan \textit{offset} log jumlah penduduk (Subbab~\ref{sec:poisson} dan \ref{sec:gee}), dengan korelasi kerja \textit{independence} sebagai model utama. Inferensi memakai galat baku \textit{sandwich} dengan distribusi $t_{G-1}$, bootstrap klaster, dan jackknife hapus-satu-klaster (Subbab~\ref{sec:inferensi}). Air dan sanitasi dibandingkan dengan koefisien terstandardisasi dalam satu model bersama, uji Wald kombinasi linear, dan QIC (Subbab~\ref{sec:banding}). Regresi data panel linear, GLMM, dan binomial negatif tidak dipakai, dengan alasan pada Subbab~\ref{sec:overdisp} dan \ref{sec:longit}. Cara menaksir parameter model ini dijelaskan pada Subbab~\ref{sec:teoriqn} dan \ref{sec:algo}.
+
+\section{Algoritma dan Implementasi dalam R}\label{sec:algo}
+
+\subsection{Algoritma Quasi-Newton untuk GEE}\label{sec:algoritma}
+Langkah-langkah pada Subbab~\ref{sec:teoriqn} disusun menjadi algoritma berikut. Inputnya adalah data yang sudah diurutkan per klaster dan waktu, formula model dengan \textit{offset}, identitas klaster, struktur korelasi kerja, titik awal $\boldsymbol\beta^{(0)}$, toleransi, dan batas iterasi.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item Pada $\boldsymbol\beta^{(0)}$, hitung $\boldsymbol\mu$, residual Pearson $r_{it}$, $\hat\phi$, dengan $\alpha=0$, lalu bentuk $\mathbf{U}_0$ dan $\mathbf{B}_0=\sum_i\mathbf{D}_i^\top\mathbf{V}_i^{-1}\mathbf{D}_i$. Tetapkan $\mathbf{H}_0=\mathbf{B}_0^{-1}$ dan $k=0$.
+\item Jika $\max|\mathbf{U}_k|$ tidak lebih dari toleransi, berhenti dengan status konvergen. Jika $k$ sudah mencapai batas iterasi, berhenti dengan status batas iterasi tercapai.
+\item Hitung arah $\mathbf{d}_k=\mathbf{H}_k\mathbf{U}_k$. Bila elemen terbesarnya lebih dari 5 (pada skala internal), perkecil arah itu agar langkah tidak terlalu jauh.
+\item Mulai dari $a=1$, bagi dua $a$ sampai $\|\mathbf{U}(\boldsymbol\beta^{(k)}+a\mathbf{d}_k)\|^2\le(1-10^{-4}a)\|\mathbf{U}_k\|^2$, paling banyak 40 kali. Jika gagal, ganti $\mathbf{H}_k$ dengan $\mathbf{B}^{-1}$ di titik saat itu dan ulangi langkah 3. Jika gagal lagi, berhenti dengan status pencarian langkah gagal.
+\item Tetapkan $\mathbf{s}_k=a\mathbf{d}_k$ dan $\boldsymbol\beta^{(k+1)}=\boldsymbol\beta^{(k)}+\mathbf{s}_k$. Hitung $\mathbf{U}_{k+1}$ dengan korelasi kerja independen dan dispersi yang dihitung ulang di titik baru, lalu $\mathbf{y}_k=-(\mathbf{U}_{k+1}-\mathbf{U}_k)$.
+\item Perbarui $\mathbf{H}_{k+1}$ dengan persamaan~(\ref{eq:broyden}), naikkan $k$ satu, lalu kembali ke langkah 2.
+\item Setelah berhenti, hitung galat baku \textit{sandwich} $\mathbf{B}^{-1}\mathbf{M}\mathbf{B}^{-1}$, galat baku berbasis model, dan \textit{rate ratio} beserta intervalnya.
+\end{enumerate}
+Bootstrap dan jackknife menjalankan algoritma yang sama pada setiap sampel ulang. Bila satu replikasi tidak konvergen dari titik awal bawaan, replikasi itu dicoba sekali lagi dari estimasi data penuh; bila masih gagal, replikasi dicatat sebagai gagal.
+
+\subsection{Implementasi dalam R}\label{sec:implementasi}
+Implementasi algoritma tersedia di \href{https://github.com/Febrianggi/stat-comp/blob/main/kelompok\%207_script.R}{\texttt{kelompok 7\_script.R}} (Lampiran~4) yang berisi empat fungsi utama dan fungsi pendukung pada Tabel~\ref{tab:fungsi}. Paket \texttt{geepack} hanya dipakai untuk validasi dan perbandingan waktu.
+
+\begin{table}[H]
+\centering
+\caption[Fungsi dalam \texttt{kelompok 7\_script.R}]{Fungsi dalam \href{https://github.com/Febrianggi/stat-comp/blob/main/kelompok\%207_script.R}{\texttt{kelompok 7\_script.R}}}\label{tab:fungsi}
+\small
+\begin{tabularx}{\textwidth}{@{}p{4.6cm}X@{}}
+\toprule
+Fungsi & Kegunaan \\
+\midrule
+\texttt{estimasi\_quasi\_newton()} & Menyelesaikan persamaan GEE dengan Quasi-Newton Broyden; menghasilkan koefisien, galat baku \textit{sandwich}, $\hat\alpha$, $\hat\phi$, jumlah iterasi, dan jejak iterasi. \\
+\texttt{estimasi\_bootstrap()} & Bootstrap klaster: mengambil $G$ wilayah dengan pengembalian, memberi id klaster baru pada wilayah yang terambil lebih dari sekali, lalu menaksir ulang model. \\
+\texttt{estimasi\_jackknife()} & Jackknife hapus-satu-klaster dengan \textit{pseudo-value}. \\
+\texttt{perbandingan\_estimasi()} & Menjalankan ketiga fungsi di atas dengan satu fit penuh yang sama dan menyusun tabel perbandingan estimasi, galat baku, dan waktu. \\
+\texttt{baca\_data()} & Membaca data, mengurutkan per wilayah dan tahun, dan membuat prediktor terstandardisasi. \\
+
+\texttt{.fit\_ulang()} & Memasang ulang model untuk satu sampel bootstrap atau jackknife. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Pengaturan bawaan \texttt{estimasi\_quasi\_newton()} adalah sebagai berikut. Nilai awal intersep $\log(\sum y/\sum N)$ dan koefisien lain nol. Kolom desain dipusatkan dan diskalakan di dalam fungsi, dan $\mathbf{U}$ dibagi $\sum y$, sehingga toleransi $\max|\mathbf{U}|\le10^{-8}$ tidak bergantung pada satuan variabel. Batas iterasinya 100. Skrip analisis memakai fungsi ini untuk estimasi dan \texttt{geeglm()} untuk validasi.
+
+\subsection{Tahapan Analisis}\label{sec:tahapan}
+Tahapan analisis dari data sampai interpretasi adalah sebagai berikut.
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+\item Persiapan data. Data dibaca dan diurutkan menurut kode wilayah lalu tahun, karena \texttt{geeglm()} menganggap baris dari klaster yang sama berurutan \citep{halekoh2006}. Kunci wilayah-tahun diperiksa agar unik, setiap wilayah harus memiliki tepat tiga tahun, dan nilai hilang diperiksa. Kepadatan ditransformasi log karena sebarannya sangat menceng. Lalu $\log X_1$, $X_2$, dan $X_3$ distandardisasi satu kali dengan rata-rata dan simpangan baku 81 baris. Nilai standardisasi yang sama dipakai di semua fit dan sampel ulang.
+\item Analisis data eksploratif. Tahap ini menghitung statistik deskriptif, total kasus dan laju per tahun, rata-rata laju per wilayah, histogram, diagram pencar laju terhadap air dan sanitasi, matriks korelasi Pearson, dan VIF ketiga prediktor.
+\item Spesifikasi model. Formula M0--M3 dibentuk dengan \textit{offset} $\log N_{it}$, efek tahun, dan kode wilayah sebagai identitas klaster.
+\item Estimasi Quasi-Newton dan validasi. Setiap model diestimasi dengan \texttt{estimasi\_quasi\_newton()} memakai pengaturan pada Subbab~\ref{sec:implementasi}. Pengaruh titik awal, toleransi, dan batas iterasi diuji pada model M3 (Subbab~\ref{sec:hasil}). Koefisien dan galat bakunya dicocokkan dengan \texttt{geeglm()} dan, untuk \textit{independence}, dengan MLE Poisson dari \texttt{glm()}. Waktu komputasinya juga dibandingkan dengan paket: satu kali fit diukur sebagai median dari \nUlang{} ulangan, sedangkan bootstrap dan jackknife diukur sebagai total waktu dengan sampel ulang yang sama (Subbab~\ref{sec:valid}).
+\item Inferensi dan perbandingan air--sanitasi. Setiap koefisien diuji dengan statistik Wald $T=\hat\beta/\mathrm{SE}$. Nilai-$p$ dihitung dari distribusi $t_{26}$ karena $G=27$, dan dari normal baku sebagai pembanding. IRR dan interval kepercayaan 95\%-nya dihitung sebagai $\exp\{\hat\beta\pm t_{0,975;26}\mathrm{SE}\}$ dengan $t_{0,975;26}=\tkrit$. Besar asosiasi air dan sanitasi dibandingkan pada M3 dengan uji $H_0\colon\beta_4+\beta_5=0$ (Subbab~\ref{sec:banding}), dan kecocokan keempat model dibandingkan dengan QIC.
+\item Bootstrap klaster dan jackknife. Model M3 dipasang ulang pada 999 sampel bootstrap klaster dengan \textit{seed} 7007, dan pada 27 sampel jackknife yang masing-masing tanpa satu kabupaten/kota (78 baris). Dari keduanya dihitung galat baku, bias, interval kepercayaan 95\% (persentil untuk bootstrap, $\bar T\pm t_{0,975;26}\mathrm{SE}$ untuk jackknife), proporsi replikasi bootstrap dengan tanda yang sama, dan proporsi replikasi dengan $|\hat\beta_4^*|>|\hat\beta_5^*|$. Wilayah yang paling mengubah koefisien dicatat dari jackknife.
+
+\item Interpretasi. Koefisien dibaca sebagai IRR per satu simpangan baku. Prediktor yang lebih berkaitan dengan laju DBD dinilai dari tiga sisi: besar koefisien, hasil uji perbedaan, dan konsistensi hasil pada tahap 5 dan 6.
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+% ======================= BAB IV =======================
+\chapter{HASIL DAN PEMBAHASAN}
+
+\section{Hasil Eksperimen Komputasi}\label{sec:hasil}
+
+\subsection{Konvergensi Estimasi Quasi-Newton}\label{sec:konvergensi}
+Diagnostik konvergensi keempat model disajikan pada Tabel~\ref{tab:diagnostik}. Kolom selisih terhadap \texttt{geeglm()} dibahas pada Subbab~\ref{sec:valid}.
+
+\begin{table}[H]
+\centering
+\caption{Diagnostik konvergensi Quasi-Newton dan selisihnya terhadap \texttt{geeglm()} (\textit{independence}, toleransi $10^{-8}$, batas 100 iterasi)}\label{tab:diagnostik}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lcrcccr@{}}
+\toprule
+Model & Status & Iterasi & max$|\mathbf{U}|$ terskala & Selisih maks. $\hat\beta$ & Selisih maks. SE & $\hat\phi$ \\
+\midrule
+\isi{diagnostik}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Tabel~\ref{tab:diagnostik} menunjukkan bahwa keempat model konvergen dengan status 0, dan model gabungan M3 memerlukan \iterGab{} iterasi. Nilai $\max|\mathbf{U}|$ terakhir semuanya di bawah toleransi $10^{-8}$. Dispersi $\hat\phi$ berkisar \phiMin{} sampai \phiMaks, sangat jauh di atas 1, sehingga galat baku berbasis Poisson murni tidak layak dipakai dan semua inferensi berikut memakai galat baku \textit{sandwich} atau resampling. Jalannya iterasi model M3 ditunjukkan pada Gambar~\ref{fig:konvergensi}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/konvergensi_qn.pdf}{\includegraphics[width=\textwidth]{hasil/konvergensi_qn.pdf}}
+\caption{Konvergensi model M3 berdasarkan norma persamaan estimasi pada setiap iterasi}\label{fig:konvergensi}
+\end{figure}
+
+Gambar~\ref{fig:konvergensi} menunjukkan bahwa $\max|\mathbf{U}|$ turun hampir terus-menerus sampai melewati batas $10^{-8}$ pada iterasi ke-\iterGab. Penurunannya makin curam pada iterasi terakhir, sesuai dengan konvergensi superlinear metode Broyden setelah matriks pendekatannya mendekati invers Jacobian.
+
+\subsection{Eksperimen Titik Awal, Toleransi, dan Batas Iterasi}
+Pengaruh pengaturan algoritma pada model M3 disajikan pada Tabel~\ref{tab:eksperimen}.
+
+\begin{table}[H]
+\centering
+\caption{Eksperimen pengaturan Quasi-Newton pada model M3 (\textit{independence})}\label{tab:eksperimen}
+\small
+\begin{tabular}{@{}llrcc@{}}
+\toprule
+Skenario & Status & Iterasi & max$|\mathbf{U}|$ terskala & Selisih maks. dari bawaan \\
+\midrule
+\isi{eksperimen}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tabel~\ref{tab:eksperimen} menunjukkan bahwa titik awal yang jauh tetap konvergen ke solusi yang sama, tetapi memerlukan lebih banyak iterasi (\iterNol{} dan \iterJauh{} iterasi, dibanding \iterGab{} pada titik awal bawaan). Toleransi $10^{-4}$ berhenti setelah \iterLonggar{} iterasi dengan koefisien yang masih berbeda di desimal kelima, sedangkan batas tiga iterasi berhenti sebelum konvergen. Jadi titik awal yang dekat ke solusi menghemat iterasi, dan toleransi yang ketat diperlukan agar selisih numerik jauh lebih kecil daripada galat baku.
+
+\subsection{Estimasi Model dengan Satu Indikator Lingkungan}
+Model yang hanya memuat air (M1) atau hanya memuat sanitasi (M2) disajikan pada Tabel~\ref{tab:tunggal}. Koefisien tahun tidak ditampilkan.
+
+\begin{table}[H]
+\centering
+\caption{Koefisien terstandardisasi pada model M1 dan M2 (galat baku \textit{sandwich})}\label{tab:tunggal}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llrrrrrc@{}}
+\toprule
+Model & Prediktor & $\hat\beta$ & SE & $p$ (normal) & $p$ ($t_{26}$) & IRR & IK 95\% IRR \\
+\midrule
+\isi{model_tunggal}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Pada M1 (Tabel~\ref{tab:tunggal}), kenaikan akses air satu simpangan baku (\sdair{} poin persen) berasosiasi dengan laju DBD \irrairair{} kali (IK 95\% \loairair--\hiairair, $p=\pairair$), jadi tidak nyata. Pada M2, kenaikan akses sanitasi satu simpangan baku (\sdsan{} poin persen) berasosiasi dengan laju \irrsansan{} kali, atau sekitar \pctsansan\% lebih rendah. Nilai-$p$-nya \pzsansan{} dengan distribusi normal dan \psansan{} dengan $t_{26}$, jadi berada tepat di batas 5\%. Bila dipakai sendiri-sendiri, tidak satu pun indikator lingkungan menunjukkan asosiasi yang meyakinkan.
+
+\subsection{Estimasi Model Gabungan Air dan Sanitasi}
+Hasil model M3, yang memuat air dan sanitasi bersama-sama, disajikan pada Tabel~\ref{tab:gabungan}.
+
+\begin{table}[H]
+\centering
+\caption{Estimasi GEE Poisson model gabungan M3 dengan Quasi-Newton dan galat baku \textit{sandwich}}\label{tab:gabungan}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrc@{}}
+\toprule
+Koefisien & $\hat\beta$ & SE & $T$ & $p$ (normal) & $p$ ($t_{26}$) & IRR & IK 95\% IRR \\
+\midrule
+\isi{model_gabungan}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Tabel~\ref{tab:gabungan} menunjukkan bahwa setelah air dan sanitasi masuk bersama, keduanya menjadi nyata dengan arah berlawanan. Pada kepadatan dan tahun yang sama, kenaikan akses sanitasi satu simpangan baku berasosiasi dengan laju DBD \irrgabsan{} kali (IK 95\% \logabsan--\higabsan, $p=\pgabsan$ dengan $t_{26}$), yaitu sekitar \pctgabsan\% lebih rendah. Dalam satuan yang lebih praktis, kenaikan sanitasi 10 poin persen berasosiasi dengan laju \irrSanSepuluh{} kali, atau \pctSanSepuluh\% lebih rendah. Sebaliknya, kenaikan akses air satu simpangan baku berasosiasi dengan laju \irrgabair{} kali (IK 95\% \logabair--\higabair, $p=\pgabair$), sekitar \pctgabair\% lebih tinggi. Kepadatan tetap berasosiasi positif (IRR \irrgabkep{}, $p=\pgabkep$). Laju 2023 sekitar setengah laju 2022, dan laju 2024 sekitar 1,56 kali laju 2022. Perubahan IRR air dan sanitasi dari model tunggal ke model gabungan ditunjukkan pada Gambar~\ref{fig:forest}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/forest_irr.pdf}{\includegraphics[width=\textwidth]{hasil/forest_irr.pdf}}
+\caption{IRR per satu simpangan baku untuk akses air dan sanitasi pada model tunggal (M1, M2) dan model gabungan (M3)}\label{fig:forest}
+\end{figure}
+
+Gambar~\ref{fig:forest} menunjukkan bahwa saat masuk bersama, kedua IRR menjauh dari 1. Perubahan terbesar terjadi pada air: intervalnya pada M1 memuat 1, sedangkan pada M3 seluruhnya berada di atas 1. Interval sanitasi pada M2 menyentuh 1, sedangkan pada M3 seluruhnya berada di bawah 1.
+
+\subsection{Bootstrap Klaster dan Jackknife}\label{sec:resampling}
+Semua \nBoot{} replikasi bootstrap dan \nJack{} fit jackknife model M3 konvergen. Galat baku dan bias dari ketiga metode disajikan pada Tabel~\ref{tab:resampling-se}.
+
+\begin{table}[H]
+\centering
+\caption{Galat baku dan bias koefisien M3 menurut metode}\label{tab:resampling-se}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Koefisien & $\hat\beta$ & SE \textit{sandwich} & SE bootstrap & SE jackknife & Bias bootstrap & Bias jackknife \\
+\midrule
+\isi{resampling_se}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Tabel~\ref{tab:resampling-se} menunjukkan bahwa galat baku bootstrap dan jackknife untuk air dan sanitasi lebih besar daripada galat baku \textit{sandwich}, sesuai dengan kecenderungan \textit{sandwich} yang terlalu kecil pada 27 klaster. Bias semua koefisien kecil dibandingkan galat bakunya. Interval kepercayaan dari ketiga metode disajikan pada Tabel~\ref{tab:resampling-ci}.
+
+\begin{table}[H]
+\centering
+\caption{Interval kepercayaan 95\% koefisien M3 (skala log rasio laju per satu simpangan baku)}\label{tab:resampling-ci}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Koefisien & Wald \textit{sandwich} ($t_{26}$) & Bootstrap persentil & Jackknife ($t_{26}$) \\
+\midrule
+\isi{resampling_ci}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pada Tabel~\ref{tab:resampling-ci}, ketiga interval untuk sanitasi berada di bawah nol. Untuk air, interval \textit{sandwich} dan bootstrap berada di atas nol, tetapi interval jackknife [\jciLoair; \jciHiair] memuat nol. Sebaran koefisien dari setiap replikasi ditunjukkan pada Gambar~\ref{fig:resampling}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/sebaran_resampling.pdf}{\includegraphics[width=\textwidth]{hasil/sebaran_resampling.pdf}}
+\caption{Sebaran koefisien air dan sanitasi dari 999 replikasi bootstrap (kiri) dan 27 fit jackknife (kanan). Garis titik-titik adalah estimasi penuh}\label{fig:resampling}
+\end{figure}
+
+Gambar~\ref{fig:resampling} menunjukkan bahwa \psignsan\% replikasi bootstrap untuk sanitasi bertanda negatif dan \psignair\% replikasi untuk air bertanda positif. Sebaran bootstrap air lebih lebar daripada sanitasi. Pada panel jackknife, koefisien air berkisar \jAirMin{} sampai \jAirMaks, sedangkan sanitasi lebih rapat, yaitu \jSanMin{} sampai \jSanMaks. Tanda kedua koefisien tidak pernah berubah. Wilayah yang paling mengubah koefisien bila dihapus disajikan pada Tabel~\ref{tab:jackpengaruh}.
+
+\begin{table}[H]
+\centering
+\caption{Lima kabupaten/kota yang paling mengubah koefisien M3 bila dihapus (jackknife)}\label{tab:jackpengaruh}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Wilayah yang dihapus & $\hat\beta_{Z_1}$ & $\hat\beta_{Z_2}$ (air) & Perubahan air & $\hat\beta_{Z_3}$ (sanitasi) & Perubahan sanitasi \\
+\midrule
+\isi{jack_pengaruh}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Tabel~\ref{tab:jackpengaruh} menunjukkan bahwa koefisien air lebih peka terhadap komposisi wilayah. Tanpa \jTop, koefisien air naik menjadi \jTopAir, sedangkan koefisien sanitasi hampir tidak berubah (\jTopSan). Pada kelima wilayah tersebut, perubahan koefisien air selalu lebih besar daripada perubahan koefisien sanitasi.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Perbandingan Besar Asosiasi dan Kecocokan Model}\label{sec:hasil-banding}
+Pada model M3, selisih nilai mutlak koefisien air dan sanitasi per satu simpangan baku adalah \dAbs. Uji Wald memberi $p=\pDelta$, dan interval persentil bootstrap 95\% untuk selisih tersebut adalah [\dAbsLo{} sampai \dAbsHi]. Interval ini memuat nol.
+
+Kecocokan keempat model dibandingkan dengan QIC pada Tabel~\ref{tab:qic}.
+
+\begin{table}[H]
+\centering
+\caption{QIC empat model (korelasi kerja \textit{independence})}\label{tab:qic}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Parameter & QIC & QICu & QIC/$\hat\phi_{M3}$ & $\Delta$(QIC/$\hat\phi_{M3}$) \\
+\midrule
+\isi{qic}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Tabel~\ref{tab:qic} menunjukkan bahwa model gabungan M3 memiliki QIC terkecil. Di antara model satu indikator, M2 (sanitasi) lebih baik daripada M1 (air): pada skala terkoreksi dispersi, selisihnya dengan M3 adalah \qsSan{} untuk M2 dan \qsAir{} untuk M1, sedangkan M0 tanpa keduanya \qsDasar. Menambahkan sanitasi ke model dasar memperbaiki kecocokan lebih banyak daripada menambahkan air.
+
+\section{Validasi Hasil}\label{sec:valid}
+\subsection{Koefisien dan Galat Baku}\label{sec:validasi}
+Kolom selisih pada Tabel~\ref{tab:diagnostik} menunjukkan bahwa selisih koefisien terbesar antara \texttt{estimasi\_quasi\_newton()} dan \texttt{geeglm()} di keempat model adalah \difMaks, dan selisih galat baku \textit{sandwich} terbesar \difSEMaks. Pada M3, selisih koefisien terbesarnya dengan MLE Poisson dari \texttt{glm()} adalah \difMLE, sesuai dengan kesamaan persamaan estimasi \textit{independence} dan persamaan skor Poisson (Subbab~\ref{sec:mle}).
+
+\subsection{Bootstrap dan Jackknife}
+Bootstrap dan jackknife juga dijalankan ulang dengan \texttt{geeglm()}. \textit{Seed} dan urutan pengambilan sampelnya sama, sehingga 999 sampel bootstrap dan 27 sampel jackknife-nya identik dengan sampel yang dipakai pada estimasi utama. Selisih galat baku bootstrap terbesar adalah \dSEBootPaket{} dan selisih galat baku jackknife terbesar \dSEJackPaket. Hasil resampling pada Subbab~\ref{sec:resampling} karenanya tidak bergantung pada pilihan antara \texttt{estimasi\_quasi\_newton()} dan paket.
+
+\subsection{Waktu Komputasi}\label{sec:waktu}
+Tabel~\ref{tab:waktu} membandingkan waktu estimasi dan resampling model M3 dengan fungsi pada skrip dan fungsi pembanding di R.
+
+\begin{table}[H]
+\centering
+\caption{Waktu komputasi untuk estimasi dan resampling model M3}\label{tab:waktu}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Proses & Implementasi R & \texttt{geeglm()} & \texttt{glm()} & Rasio / \texttt{geeglm()} \\
+\midrule
+\isi{waktu}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tabel~\ref{tab:waktu} membandingkan median waktu satu fit serta total waktu bootstrap dan jackknife. Untuk bootstrap, implementasi R memerlukan \wBootQN{} detik dan paket memerlukan \wBootGee{} detik.
+
+\section{Pembahasan dan Interpretasi}\label{sec:bahas}
+Keempat model mencapai toleransi konvergensi, dan koefisiennya dekat dengan hasil \texttt{geeglm()} (Tabel~\ref{tab:diagnostik}). Eksperimen pada M3 menunjukkan bahwa titik awal yang lebih jauh membutuhkan lebih banyak iterasi. Toleransi longgar mempercepat penghentian dengan mengurangi ketelitian, sedangkan batas tiga iterasi menghentikan estimasi sebelum konvergen (Tabel~\ref{tab:eksperimen}).
+
+Pada model gabungan, akses air berasosiasi positif dan akses sanitasi berasosiasi negatif dengan laju DBD (Tabel~\ref{tab:gabungan}). Uji Wald dan interval bootstrap belum memberi bukti bahwa besar asosiasi keduanya berbeda (Subbab~\ref{sec:hasil-banding}). QIC mengukur kecocokan model. Berdasarkan ukuran ini, sanitasi memperbaiki kecocokan model dasar lebih besar daripada air, dan model gabungan paling cocok di antara empat model yang diuji (Tabel~\ref{tab:qic}).
+
+Arah negatif sanitasi konsisten pada ketiga metode inferensi. Untuk air, interval jackknife mencakup nol dan penghapusan \jTop{} mengubah estimasinya (Tabel~\ref{tab:resampling-ci} dan \ref{tab:jackpengaruh}). Hasil ini menunjukkan bahwa asosiasi sanitasi lebih konsisten pada data wilayah yang dianalisis.
+
+% ======================= BAB V =======================
+\chapter{KESIMPULAN DAN SARAN}
+
+\section{Kesimpulan}
+\begin{enumerate}
+\item Pada pengaturan bawaan, keempat model GEE Poisson konvergen. Untuk M3, titik awal alternatif menambah iterasi, toleransi longgar mengurangi ketelitian, dan batas tiga iterasi belum cukup untuk mencapai konvergensi. Selisih koefisien terbesar terhadap \texttt{geeglm()} adalah \difMaks.
+\item Pada model gabungan, kenaikan satu simpangan baku akses air minum layak berasosiasi dengan laju DBD \irrgabair{} kali, sedangkan kenaikan satu simpangan baku akses sanitasi layak berasosiasi dengan laju \irrgabsan{} kali, setelah kepadatan penduduk dan tahun diperhitungkan.
+\item Bukti belum cukup untuk menyatakan bahwa besar asosiasi keduanya berbeda ($p=\pDelta$ dan interval bootstrap 95\% memuat nol). Model gabungan memiliki QIC terendah. Di antara model satu indikator, model sanitasi memiliki QIC lebih rendah daripada model air.
+\item Asosiasi negatif sanitasi konsisten pada inferensi \textit{sandwich}, bootstrap klaster, dan jackknife. Asosiasi positif air lebih peka terhadap metode inferensi dan komposisi wilayah. Interval jackknife memuat nol, dan penghapusan \jTop{} mengubah estimasinya.
+\end{enumerate}
+
+\section{Saran}
+\begin{enumerate}
+\item Bagi pemerintah daerah dan Dinas Kesehatan, pemantauan risiko DBD sebaiknya memakai indikator sanitasi, sedangkan indikator air minum layak perlu dilengkapi ukuran yang lebih dekat dengan perilaku menampung air, misalnya keteraturan pasokan air dan Angka Bebas Jentik. Hasil ini sebaiknya dikonfirmasi dengan kajian lapangan sebelum dipakai untuk mengalokasikan anggaran.
+\item Bagi penelitian selanjutnya, periode pengamatan dapat diperpanjang dan unit analisis diperkecil ke tingkat kecamatan untuk menambah jumlah klaster. Kovariat iklim (curah hujan, suhu, kelembapan), kemiskinan, dan indikator vektor perlu ditambahkan untuk menguji apakah asosiasi positif air hilang setelah ciri perkotaan dikendalikan lebih lengkap.
+\item Dari sisi metode, galat baku dapat dikoreksi untuk sampel kecil, misalnya dengan koreksi \citet{mancl2001} atau bootstrap wild klaster \citep{mackinnon2023}. Ketergantungan spasial antarwilayah bertetangga juga dapat dimodelkan. Implementasi Quasi-Newton dapat dikembangkan dengan koreksi galat baku untuk klaster sedikit di dalam fungsi yang sama, dan dipercepat dengan menghitung pasangan residual untuk $\alpha$ sekali per iterasi atau memindahkan perulangan per klaster ke kode yang dikompilasi.
+\end{enumerate}
+
+% ======================= DAFTAR PUSTAKA =======================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
+\begin{thebibliography}{99}
+
+\bibitem[{Badan Pusat Statistik Provinsi Jawa Barat}(2025)]{bps2025}
+Badan Pusat Statistik Provinsi Jawa Barat. (2025). \textit{Provinsi Jawa Barat dalam angka 2025}. Bandung, Indonesia: BPS Provinsi Jawa Barat. \tautan{https://jabar.bps.go.id/id/publication/2025/02/28/d906b36c4b300ab77908dfe2/provinsi-jawa-barat-dalam-angka-2025.html}
+
+\bibitem[Bowman dkk.(2014)]{bowman2014}
+Bowman, L. R., Runge-Ranzinger, S., \& McCall, P. J. (2014). Assessing the relationship between vector indices and dengue transmission: A systematic review of the evidence. \textit{PLOS Neglected Tropical Diseases}, \textit{8}(5), e2848. \tautan{https://doi.org/10.1371/journal.pntd.0002848}
+
+\bibitem[Cameron \& Trivedi(2013)]{cameron2013}
+Cameron, A. C., \& Trivedi, P. K. (2013). \textit{Regression analysis of count data} (Edisi ke-2). Cambridge, Inggris: Cambridge University Press. \tautan{https://doi.org/10.1017/CBO9781139013567}
+
+\bibitem[Danarwindu \& Fadhlurrahman(2024)]{danarwindu2024}
+Danarwindu, G. A., \& Fadhlurrahman, M. G. (2024). Statistical perspective of dengue hemorrhagic fever in West Java: Insights from two-way RE model. \textit{ENTHUSIASTIC: International Journal of Applied Statistics and Data Science}, \textit{4}(2), 119--131. \tautan{https://journal.uii.ac.id/ENTHUSIASTIC/article/view/36203}
+
+\bibitem[Degroote dkk.(2018)]{degroote2018}
+Degroote, S., Zinszer, K., \& Ridde, V. (2018). Interventions for vector-borne diseases focused on housing and hygiene in urban areas: A scoping review. \textit{Infectious Diseases of Poverty}, \textit{7}, 96. \tautan{https://doi.org/10.1186/s40249-018-0477-5}
+
+\bibitem[{Dinas Kesehatan Provinsi Jawa Barat}(2022--2024)]{dinkes}
+Dinas Kesehatan Provinsi Jawa Barat. (2022--2024). \textit{Profil kesehatan Provinsi Jawa Barat tahun 2022, 2023, dan 2024} (Tabel 72). Bandung, Indonesia: Dinas Kesehatan Provinsi Jawa Barat. \tautan{https://diskes.jabarprov.go.id/profilkesehatan}
+
+\bibitem[Djaafara dkk.(2026)]{djaafara2026}
+Djaafara, B. A., Elyazar, I. R. F., Silalahi, F. S. M., dkk. (2026). Dengue transmission heterogeneity across Indonesia's archipelago: Climate-driven spatiotemporal patterns and policy implications. \textit{PLOS Neglected Tropical Diseases}, \textit{20}(3), e0014135. \tautan{https://doi.org/10.1371/journal.pntd.0014135}
+
+\bibitem[Efron \& Hastie(2016)]{efron2016}
+Efron, B., \& Hastie, T. (2016). \textit{Computer age statistical inference: Algorithms, evidence, and data science}. Cambridge, Inggris: Cambridge University Press. \tautan{https://hastie.su.domains/CASI/}
+
+\bibitem[Fitzmaurice dkk.(2011)]{fitzmaurice2011}
+Fitzmaurice, G. M., Laird, N. M., \& Ware, J. H. (2011). \textit{Applied longitudinal analysis} (Edisi ke-2). Hoboken, Amerika Serikat: John Wiley \& Sons.
+
+\bibitem[Gallis dkk.(2020)]{gallis2020}
+Gallis, J. A., Li, F., \& Turner, E. L. (2020). xtgeebcv: A command for bias-corrected sandwich variance estimation for GEE analyses of cluster randomized trials. \textit{The Stata Journal}, \textit{20}(2), 363--381. \tautan{https://ageconsearch.umn.edu/record/340358}
+
+\bibitem[Halekoh dkk.(2006)]{halekoh2006}
+Halekoh, U., Højsgaard, S., \& Yan, J. (2006). The R package geepack for generalized estimating equations. \textit{Journal of Statistical Software}, \textit{15}(2), 1--11. \tautan{https://doi.org/10.18637/jss.v015.i02}
+
+\bibitem[Harapan dkk.(2019)]{harapan2019}
+Harapan, H., Michie, A., Mudatsir, M., Sasmono, R. T., \& Imrie, A. (2019). Epidemiology of dengue hemorrhagic fever in Indonesia: Analysis of five decades data from the National Disease Surveillance. \textit{BMC Research Notes}, \textit{12}, 350. \tautan{https://doi.org/10.1186/s13104-019-4379-9}
+
+\bibitem[Hilbe(2011)]{hilbe2011}
+Hilbe, J. M. (2011). \textit{Negative binomial regression} (Edisi ke-2). Cambridge, Inggris: Cambridge University Press.
+
+\bibitem[Højsgaard dkk.(2025)]{geepack}
+Højsgaard, S., Halekoh, U., \& Yan, J. (2025). \textit{geepack: Generalized estimating equation package} (Versi 1.3.13) [Paket R]. Wina, Austria: CRAN. \tautan{https://cran.r-project.org/package=geepack}
+
+\bibitem[Kochenderfer \& Wheeler(2019)]{kochenderfer2019}
+Kochenderfer, M. J., \& Wheeler, T. A. (2019). \textit{Algorithms for optimization}. Cambridge, Amerika Serikat: MIT Press. \tautan{https://algorithmsbook.com/optimization/}
+
+\bibitem[Liang \& Zeger(1986)]{liang1986}
+Liang, K.-Y., \& Zeger, S. L. (1986). Longitudinal data analysis using generalized linear models. \textit{Biometrika}, \textit{73}(1), 13--22. \tautan{https://doi.org/10.1093/biomet/73.1.13}
+
+\bibitem[MacKinnon dkk.(2023)]{mackinnon2023}
+MacKinnon, J. G., Nielsen, M. Ø., \& Webb, M. D. (2023). Cluster-robust inference: A guide to empirical practice. \textit{Journal of Econometrics}, \textit{232}(2), 272--299. \tautan{https://pure.au.dk/ws/portalfiles/portal/391370322/1-s2.0-S0304407622000781-main.pdf}
+
+\bibitem[Mancl \& DeRouen(2001)]{mancl2001}
+Mancl, L. A., \& DeRouen, T. A. (2001). A covariance estimator for GEE with improved small-sample properties. \textit{Biometrics}, \textit{57}(1), 126--134. \tautan{https://doi.org/10.1111/j.0006-341X.2001.00126.x}
+
+\bibitem[McCullagh \& Nelder(1989)]{mccullagh1989}
+McCullagh, P., \& Nelder, J. A. (1989). \textit{Generalized linear models} (Edisi ke-2). London, Inggris: Chapman and Hall.
+
+\bibitem[Mulligan dkk.(2015)]{mulligan2015}
+Mulligan, K., Dixon, J., Sinn, C. J., \& Elliott, S. J. (2015). Is dengue a disease of poverty? A systematic review. \textit{Pathogens and Global Health}, \textit{109}(1), 10--18. \tautan{https://doi.org/10.1179/2047773214Y.0000000168}
+
+\bibitem[Nocedal \& Wright(2006)]{nocedal2006}
+Nocedal, J., \& Wright, S. J. (2006). \textit{Numerical optimization} (Edisi ke-2). New York, Amerika Serikat: Springer. \tautan{https://doi.org/10.1007/978-0-387-40065-5}
+
+\bibitem[Pan(2001)]{pan2001}
+Pan, W. (2001). Akaike's information criterion in generalized estimating equations. \textit{Biometrics}, \textit{57}(1), 120--125. \tautan{https://doi.org/10.1111/j.0006-341X.2001.00120.x}
+
+\bibitem[R Core Team(2024)]{rcore}
+R Core Team. (2024). \textit{R: A language and environment for statistical computing} (Versi 4.3.3) [Perangkat lunak]. Wina, Austria: R Foundation for Statistical Computing. \tautan{https://www.R-project.org/}
+
+\bibitem[Rahmawati dkk.(2025)]{rahmawati2025}
+Rahmawati, Y., Jamil, I. R., \& Hidayah, I. (2025). A spatial analysis on heterogenous determinant of dengue fever cases in Indonesia. \textit{Journal of Geovisualization and Spatial Analysis}, \textit{9}, 10. \tautan{https://scholarlypublications.universiteitleiden.nl/handle/1887/4245425}
+
+\bibitem[{World Health Organization}(2025)]{who2025}
+World Health Organization. (2025, 21 Agustus). \textit{Dengue and severe dengue} [Lembar fakta]. Jenewa, Swiss: WHO. \tautan{https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue}
+
+\bibitem[Zeger \& Liang(1986)]{zeger1986}
+Zeger, S. L., \& Liang, K.-Y. (1986). Longitudinal data analysis for discrete and continuous outcomes. \textit{Biometrics}, \textit{42}(1), 121--130. \tautan{https://doi.org/10.2307/2531248}
+
+\end{thebibliography}
+
+% ======================= LAMPIRAN =======================
+\clearpage
+\phantomsection
+\chapter*{LAMPIRAN}
+\addcontentsline{toc}{chapter}{LAMPIRAN}
+\renewcommand{\thetable}{L.\arabic{table}}
+\setcounter{table}{0}
+
+\phantomsection\addcontentsline{toc}{section}{Lampiran 1. Dataset Penelitian}
+\noindent\textbf{Lampiran 1. Dataset Penelitian}\par
+Berkas data: \href{https://github.com/Febrianggi/stat-comp/blob/main/Data_Kelompok\%207.csv}{\texttt{Data\_Kelompok 7.csv}} (81 baris). $Y$ jumlah kasus, $N$ jumlah penduduk, $X_1$ kepadatan (jiwa/km$^2$), $X_2$ akses air minum layak (\%), $X_3$ akses sanitasi layak (\%).
+{\small
+\begin{longtable}{@{}rlrrrrrr@{}}
+\caption{Dataset penelitian per kabupaten/kota dan tahun}\label{tab:dataset}\\
+\toprule
+Kode & Kabupaten/kota & Tahun & $Y$ & $N$ & $X_1$ & $X_2$ & $X_3$ \\
+\midrule
+\endfirsthead
+\multicolumn{8}{c}{\tablename~\thetable: Dataset penelitian (lanjutan)}\\
+\toprule
+Kode & Kabupaten/kota & Tahun & $Y$ & $N$ & $X_1$ & $X_2$ & $X_3$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\isi{dataset}
+\end{longtable}}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Lampiran 2. Ringkasan per Kabupaten/Kota}
+\noindent\textbf{Lampiran 2. Ringkasan per Kabupaten/Kota}\par
+{\footnotesize
+\begin{longtable}{@{}rlrrrrr@{}}
+\caption{Rata-rata 2022--2024 per kabupaten/kota, diurutkan menurut laju DBD}\label{tab:wilayah}\\
+\toprule
+No & Kabupaten/kota & Kasus & Laju/100.000 & Kepadatan & Air (\%) & Sanitasi (\%) \\
+\midrule
+\endfirsthead
+\toprule
+No & Kabupaten/kota & Kasus & Laju/100.000 & Kepadatan & Air (\%) & Sanitasi (\%) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\isi{wilayah}
+\end{longtable}}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Lampiran 3. Skrip Analisis Air dan Sanitasi}
+\noindent\textbf{Lampiran 3. Skrip Analisis Air dan Sanitasi (\href{https://github.com/Febrianggi/stat-comp/blob/main/analisis_air_vs_sanitasi.R}{\texttt{analisis\_air\_vs\_sanitasi.R}})}\par
+\lstinputlisting[language=R]{analisis_air_vs_sanitasi.R}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Lampiran 4. Fungsi Estimasi Quasi-Newton, Bootstrap, Jackknife, dan Perbandingan}
+\noindent\textbf{Lampiran 4. Fungsi Estimasi Quasi-Newton, Bootstrap, Jackknife, dan Perbandingan}\par\noindent Berkas \href{https://github.com/Febrianggi/stat-comp/blob/main/kelompok\%207_script.R}{\texttt{kelompok 7\_script.R}}.\par
+\lstinputlisting[language=R]{"kelompok 7_script.R"}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Lampiran 5. Keluaran Konsol}
+\noindent\textbf{Lampiran 5. Keluaran Konsol} (\href{https://github.com/Febrianggi/stat-comp/blob/main/output_analisis.txt}{\texttt{output\_analisis.txt}})\par
+\lstinputlisting[numbers=none,basicstyle=\ttfamily\tiny]{output_analisis.txt}
+
+\end{document}

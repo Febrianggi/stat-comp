@@ -3,7 +3,7 @@
 # Pertanyaan: mana yang lebih kuat berasosiasi dengan laju DBD tercatat di Jawa Barat
 # (2022-2024), akses air minum layak atau akses sanitasi layak?
 #
-# Skrip ini memakai fungsi dari R_Kelompok 7.R: estimasi_quasi_newton(),
+# Skrip ini memakai fungsi dari kelompok 7_script.R: estimasi_quasi_newton(),
 # estimasi_bootstrap(), estimasi_jackknife(), baca_data(). Semua tabel (.tex) dan gambar (.pdf)
 # laporan dibuat di sini.
 # Pakai: Rscript analisis_air_vs_sanitasi.R . hasil
@@ -13,7 +13,7 @@ dir_in <- if (length(args) >= 1) args[1] else "."
 dir_out <- if (length(args) >= 2) args[2] else "hasil"
 dir.create(dir_out, showWarnings = FALSE)
 suppressMessages(library(geepack))
-baris_sk <- readLines(file.path(dir_in, "R_Kelompok 7.R"))
+baris_sk <- readLines(file.path(dir_in, "kelompok 7_script.R"))
 eval(parse(text = baris_sk[seq_len(grep("^# =+ ANALISIS", baris_sk) - 1)]))
 
 # ---- format angka gaya Indonesia ----
