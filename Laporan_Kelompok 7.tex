@@ -1,4 +1,4 @@
-% Laporan Komputasi Statistik, Kelompok 7
+% Analisis GEE Poisson kasus DBD Jawa Barat, 2022--2024
 % Kompilasi dengan XeLaTeX.
 % Rscript analisis_air_vs_sanitasi.R . hasil
 \documentclass[12pt,a4paper]{report}
@@ -30,7 +30,7 @@
 \setcitestyle{aysep={,}}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,filecolor=black,
             pdftitle={Akses Air Minum Layak, Akses Sanitasi Layak, dan Laju DBD di Jawa Barat},
-            pdfauthor={Kelompok 7 Komputasi Statistik}]{hyperref}
+            pdfauthor={Febrianggi Caesar Immanuel, Muhammad Fadhli Alfarizi, Gregorius Adiyatma Pradana, Bijan Ramadhan Aditri}]{hyperref}
 \usepackage{xurl}
 \urlstyle{same}
 
@@ -123,23 +123,17 @@
 \begin{titlepage}
 \centering
 {\bfseries\fontsize{14}{18}\selectfont Perbandingan Asosiasi Akses Air Minum Layak dan Akses Sanitasi Layak dengan Laju Kasus Demam Berdarah Dengue di Kabupaten/Kota Provinsi Jawa Barat Tahun 2022--2024\par}
-\vspace{0.4cm}
-{\itshape Diajukan untuk Memenuhi Nilai Mata Kuliah Komputasi Statistik Kelas C\par}
 \vspace{1.1cm}
 \href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/logo_unpad.png}{\includegraphics[width=9cm]{hasil/logo_unpad.png}}\par
 \vspace{1.1cm}
-{\bfseries Disusun oleh: Kelompok 7\par}
+{\bfseries Penulis\par}
 \vspace{0.2cm}
-\begin{tabular}{ll}
-Febrianggi Caesar Immanuel & (140610240077)\\
-Muhammad Fadhli Alfarizi & (140610240061)\\
-Gregorius Adiyatma Pradana & (140610240065)\\
-Bijan Ramadhan Aditri & (140610240093)\\
+\begin{tabular}{l}
+Febrianggi Caesar Immanuel\\
+Muhammad Fadhli Alfarizi\\
+Gregorius Adiyatma Pradana\\
+Bijan Ramadhan Aditri\\
 \end{tabular}\par
-\vspace{0.8cm}
-{\bfseries Dosen Pengampu:\par}
-\vspace{0.2cm}
-Dr. Defi Yusti Faidah, S.Si., M.Si.\par
 \vfill
 {\bfseries PROGRAM STUDI S-1 STATISTIKA\\
 FAKULTAS MATEMATIKA DAN ILMU PENGETAHUAN ALAM\\
@@ -183,7 +177,7 @@ Pertanyaan pada Subbab~\ref{sec:latar} dijawab dengan data 27 kabupaten/kota Jaw
 \item Respons berupa data cacah. Jumlah kasus DBD adalah bilangan bulat tak negatif dan sebarannya menceng ke kanan. Ragamnya (\ragamY) sekitar \rasioRagam{} kali rata-ratanya (\rataY), sehingga sebarannya jauh lebih lebar daripada yang diasumsikan model cacah paling sederhana.
 \item Ukuran populasi berbeda jauh. Jumlah penduduk kabupaten/kota berkisar dari sekitar 340 ribu sampai lebih dari 5,6 juta jiwa. Yang perlu dibandingkan adalah laju per penduduk, bukan jumlah kasus mentah.
 \item Pengamatan dilakukan berulang. Setiap wilayah diamati tiga kali. Wilayah yang lajunya tinggi pada satu tahun cenderung tetap tinggi pada tahun lain, sehingga ketiga pengamatan dari wilayah yang sama tidak saling bebas. Semua wilayah juga mengikuti pola tahunan yang sama.
-\item Jumlah wilayah sedikit. Hanya ada 27 kelompok pengamatan. Cara menghitung ketidakpastian yang mengandalkan banyak kelompok dapat memberi hasil yang terlalu yakin.
+\item Jumlah wilayah sedikit. Hanya ada 27 klaster wilayah. Cara menghitung ketidakpastian yang mengandalkan banyak klaster dapat memberi hasil yang terlalu yakin.
 \item Prediktor saling berkaitan dan berbeda satuan. Akses air minum layak berkorelasi dengan kepadatan penduduk dan dengan akses sanitasi layak. Sebaran keduanya juga berbeda: akses air berkisar 78--100\%, sedangkan sanitasi 45--99\%. Membandingkan ``pengaruh'' keduanya memerlukan satuan yang setara dan pengendalian terhadap kepadatan serta efek tahun.
 \end{enumerate}
 Masalah statistiknya adalah menaksir dan membandingkan asosiasi akses air minum layak dan akses sanitasi layak dengan laju DBD, dengan memperhitungkan kelima karakteristik tersebut.
@@ -215,7 +209,7 @@ Bagi penelitian selanjutnya, skrip R yang dilampirkan dapat dipakai ulang untuk 
 \section{Batasan Penelitian}
 \begin{enumerate}
 \item Data kasus adalah kasus tercatat dalam Profil Kesehatan Provinsi Jawa Barat. Perbedaan cakupan pelaporan antarwilayah ikut tercermin dalam laju yang diamati.
-\item Periode pengamatan hanya tiga tahun (2022--2024) dan unitnya 27 kabupaten/kota, sehingga jumlah kelompok untuk inferensi terbatas.
+\item Periode pengamatan hanya tiga tahun (2022--2024) dan unitnya 27 kabupaten/kota, sehingga jumlah klaster untuk inferensi terbatas.
 \item Faktor lingkungan diwakili oleh dua indikator Susenas, yaitu akses air minum layak dan akses sanitasi layak. Indikator ini mengukur jenis sumber air dan fasilitas sanitasi, bukan keteraturan pasokan air, kebiasaan menampung air, atau keberadaan jentik. Indikator lain yang lazim dipakai dalam kajian DBD, seperti curah hujan, suhu, kelembapan, Angka Bebas Jentik, dan kemiskinan, tidak dimasukkan.
 \item Indikator Susenas adalah hasil survei sampel, sehingga mengandung galat sampling yang tidak dimodelkan.
 \item Analisis dilakukan pada tingkat wilayah. Hasilnya tidak dapat diterapkan langsung pada rumah tangga atau individu, dan tidak dapat dibaca sebagai hubungan sebab-akibat.
@@ -299,7 +293,7 @@ Bila kedua koefisien bertanda berlawanan, hipotesis bahwa besarnya sama, $|\beta
 \section{Landasan Teori Quasi-Newton}\label{sec:teoriqn}
 
 \subsection{Persamaan Estimasi sebagai Masalah Pencarian Akar}
-Persamaan estimasi GEE $\mathbf{U}(\boldsymbol\beta)=\mathbf{0}$ pada Subbab~\ref{sec:gee} tidak memiliki solusi bentuk tertutup, sehingga akarnya dicari secara iteratif. Pada model ini, fungsi kelompok menyelesaikan persamaan estimasi Poisson dengan pembaruan Broyden.
+Persamaan estimasi GEE $\mathbf{U}(\boldsymbol\beta)=\mathbf{0}$ pada Subbab~\ref{sec:gee} tidak memiliki solusi bentuk tertutup, sehingga akarnya dicari secara iteratif. Pada model ini, algoritma menyelesaikan persamaan estimasi Poisson dengan pembaruan Broyden.
 
 \subsection{Metode Newton-Raphson dan Fisher Scoring}
 Metode Newton-Raphson (dalam GEE dikenal sebagai Fisher scoring) memperbarui $\boldsymbol\beta^{(k+1)}=\boldsymbol\beta^{(k)}-\mathbf{J}_k^{-1}\mathbf{U}_k$, dengan $\mathbf{J}_k=\partial\mathbf{U}/\partial\boldsymbol\beta^\top$ yang didekati oleh $-\mathbf{B}_k=-\sum_i\mathbf{D}_i^\top\mathbf{V}_i^{-1}\mathbf{D}_i$ \citep{liang1986}. Metode ini konvergen cepat, tetapi harus membentuk dan membalik matriks $p\times p$ itu setiap iterasi, dan pada GEE non-\textit{independence} turunan terhadap $\alpha$ dan $\phi$ diabaikan.
@@ -410,7 +404,7 @@ Pada Gambar~\ref{fig:tren}, \nPola{} dari 27 wilayah mengikuti pola turun pada 2
 \caption{Rata-rata laju DBD per 100.000 penduduk menurut kabupaten/kota, 2022--2024}\label{fig:wilayah}
 \end{figure}
 
-Gambar~\ref{fig:wilayah} menunjukkan laju tertinggi di \wTinggi{} (\wTinggiL{} per 100.000 penduduk) dan terendah di \wRendah{} (\wRendahL). Wilayah teratas didominasi kota padat, tetapi Kabupaten Sumedang dan Kabupaten Pangandaran yang kepadatannya rendah juga berada di kelompok atas. Angka lengkap per wilayah ada pada Lampiran~2. Hubungan linear antarvariabel diringkas pada Tabel~\ref{tab:korelasi}.
+Gambar~\ref{fig:wilayah} menunjukkan laju tertinggi di \wTinggi{} (\wTinggiL{} per 100.000 penduduk) dan terendah di \wRendah{} (\wRendahL). Wilayah teratas didominasi kota padat, tetapi Kabupaten Sumedang dan Kabupaten Pangandaran yang kepadatannya rendah juga termasuk wilayah dengan laju tertinggi. Angka lengkap per wilayah ada pada Lampiran~2. Hubungan linear antarvariabel diringkas pada Tabel~\ref{tab:korelasi}.
 
 \begin{table}[H]
 \centering
@@ -483,7 +477,7 @@ Langkah-langkah pada Subbab~\ref{sec:teoriqn} disusun menjadi algoritma berikut.
 Bootstrap dan jackknife menjalankan algoritma yang sama pada setiap sampel ulang. Bila satu replikasi tidak konvergen dari titik awal bawaan, replikasi itu dicoba sekali lagi dari estimasi data penuh; bila masih gagal, replikasi dicatat sebagai gagal.
 
 \subsection{Implementasi dalam R}\label{sec:implementasi}
-Algoritma ditulis sendiri dalam berkas \href{https://github.com/Febrianggi/stat-comp/blob/main/R_Kelompok\%207.R}{\texttt{R\_Kelompok 7.R}} (Lampiran~4) yang berisi empat fungsi utama dan fungsi pendukung pada Tabel~\ref{tab:fungsi}. Paket \texttt{geepack} hanya dipakai untuk validasi dan perbandingan waktu.
+Implementasi algoritma tersedia di \href{https://github.com/Febrianggi/stat-comp/blob/main/R_Kelompok\%207.R}{\texttt{R\_Kelompok 7.R}} (Lampiran~4) yang berisi empat fungsi utama dan fungsi pendukung pada Tabel~\ref{tab:fungsi}. Paket \texttt{geepack} hanya dipakai untuk validasi dan perbandingan waktu.
 
 \begin{table}[H]
 \centering
@@ -504,7 +498,7 @@ Fungsi & Kegunaan \\
 \end{tabularx}
 \end{table}
 
-Pengaturan bawaan \texttt{estimasi\_quasi\_newton()} adalah sebagai berikut. Nilai awal intersep $\log(\sum y/\sum N)$ dan koefisien lain nol. Kolom desain dipusatkan dan diskalakan di dalam fungsi, dan $\mathbf{U}$ dibagi $\sum y$, sehingga toleransi $\max|\mathbf{U}|\le10^{-8}$ tidak bergantung pada satuan variabel. Batas iterasinya 100. Skrip analisis menggunakan fungsi kelompok dan paket \texttt{geepack} untuk validasi.
+Pengaturan bawaan \texttt{estimasi\_quasi\_newton()} adalah sebagai berikut. Nilai awal intersep $\log(\sum y/\sum N)$ dan koefisien lain nol. Kolom desain dipusatkan dan diskalakan di dalam fungsi, dan $\mathbf{U}$ dibagi $\sum y$, sehingga toleransi $\max|\mathbf{U}|\le10^{-8}$ tidak bergantung pada satuan variabel. Batas iterasinya 100. Skrip analisis memakai fungsi ini untuk estimasi dan \texttt{geeglm()} untuk validasi.
 
 \subsection{Tahapan Analisis}\label{sec:tahapan}
 Tahapan analisis dari data sampai interpretasi adalah sebagai berikut.
@@ -707,33 +701,30 @@ Tabel~\ref{tab:jackpengaruh} menunjukkan bahwa koefisien air lebih peka terhadap
 
 
 
-\section{Validasi Hasil (Perbandingan dengan Package R)}\label{sec:valid}
-
-Fungsi buatan kelompok divalidasi dengan memasang model yang sama, pada data dan \textit{offset} yang sama, memakai \texttt{geeglm()} dari paket \texttt{geepack} \citep{geepack,halekoh2006} dan, untuk korelasi \textit{independence}, \texttt{glm()} dari R.
-
+\section{Validasi Hasil}\label{sec:valid}
 \subsection{Koefisien dan Galat Baku}\label{sec:validasi}
-Kolom selisih pada Tabel~\ref{tab:diagnostik} menunjukkan bahwa selisih koefisien terbesar antara fungsi kelompok dan \texttt{geeglm()} di keempat model adalah \difMaks, dan selisih galat baku \textit{sandwich} terbesar \difSEMaks. Pada M3, selisih koefisien terbesarnya dengan MLE Poisson dari \texttt{glm()} adalah \difMLE, sesuai dengan kesamaan persamaan estimasi \textit{independence} dan persamaan skor Poisson (Subbab~\ref{sec:mle}).
+Kolom selisih pada Tabel~\ref{tab:diagnostik} menunjukkan bahwa selisih koefisien terbesar antara \texttt{estimasi\_quasi\_newton()} dan \texttt{geeglm()} di keempat model adalah \difMaks, dan selisih galat baku \textit{sandwich} terbesar \difSEMaks. Pada M3, selisih koefisien terbesarnya dengan MLE Poisson dari \texttt{glm()} adalah \difMLE, sesuai dengan kesamaan persamaan estimasi \textit{independence} dan persamaan skor Poisson (Subbab~\ref{sec:mle}).
 
 \subsection{Bootstrap dan Jackknife}
-Bootstrap dan jackknife juga dijalankan ulang dengan \texttt{geeglm()}. \textit{Seed} dan urutan pengambilan sampelnya sama, sehingga 999 sampel bootstrap dan 27 sampel jackknife-nya identik dengan yang dipakai fungsi kelompok. Selisih galat baku bootstrap terbesar adalah \dSEBootPaket{} dan selisih galat baku jackknife terbesar \dSEJackPaket. Hasil resampling pada Subbab~\ref{sec:resampling} karenanya tidak bergantung pada pilihan antara fungsi kelompok dan paket.
+Bootstrap dan jackknife juga dijalankan ulang dengan \texttt{geeglm()}. \textit{Seed} dan urutan pengambilan sampelnya sama, sehingga 999 sampel bootstrap dan 27 sampel jackknife-nya identik dengan sampel yang dipakai pada estimasi utama. Selisih galat baku bootstrap terbesar adalah \dSEBootPaket{} dan selisih galat baku jackknife terbesar \dSEJackPaket. Hasil resampling pada Subbab~\ref{sec:resampling} karenanya tidak bergantung pada pilihan antara \texttt{estimasi\_quasi\_newton()} dan paket.
 
 \subsection{Waktu Komputasi}\label{sec:waktu}
-Waktu komputasi fungsi buatan kelompok dan paket R untuk model M3 disajikan pada Tabel~\ref{tab:waktu}.
+Tabel~\ref{tab:waktu} membandingkan waktu estimasi dan resampling model M3 dengan fungsi pada skrip dan fungsi pembanding di R.
 
 \begin{table}[H]
 \centering
-\caption{Waktu komputasi model M3: fungsi buatan kelompok, \texttt{geeglm()}, dan \texttt{glm()}}\label{tab:waktu}
+\caption{Waktu komputasi untuk estimasi dan resampling model M3}\label{tab:waktu}
 \small
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Proses & Fungsi kelompok & \texttt{geeglm()} & \texttt{glm()} & Rasio kelompok/\texttt{geeglm()} \\
+Proses & Implementasi R & \texttt{geeglm()} & \texttt{glm()} & Rasio / \texttt{geeglm()} \\
 \midrule
 \isi{waktu}
 \bottomrule
 \end{tabular}
 \end{table}
 
-Tabel~\ref{tab:waktu} membandingkan median waktu satu fit serta total waktu bootstrap dan jackknife. Untuk bootstrap, fungsi kelompok memerlukan \wBootQN{} detik dan paket memerlukan \wBootGee{} detik.
+Tabel~\ref{tab:waktu} membandingkan median waktu satu fit serta total waktu bootstrap dan jackknife. Untuk bootstrap, implementasi R memerlukan \wBootQN{} detik dan paket memerlukan \wBootGee{} detik.
 
 \section{Pembahasan dan Interpretasi}\label{sec:bahas}
 
@@ -778,7 +769,7 @@ Hasil ini memberi arah untuk masalah pada Subbab~\ref{sec:latar}, yaitu memilih 
 \section{Kesimpulan}
 \begin{enumerate}
 \item Laju DBD di 27 kabupaten/kota Jawa Barat sangat beragam dan berfluktuasi serentak: laju provinsi \lajua{} (2022), \lajub{} (2023), dan \lajuc{} (2024) per 100.000 penduduk, dengan ragam jumlah kasus sekitar \rasioRagam{} kali rata-ratanya. Akses air minum layak tinggi dan seragam, sedangkan akses sanitasi layak jauh lebih beragam. Air berkorelasi positif dengan laju DBD dan kepadatan, sedangkan sanitasi berkorelasi negatif dengan laju DBD dan hampir tidak berkorelasi dengan kepadatan.
-\item Model GEE Poisson dengan \textit{offset} jumlah penduduk, efek tahun, dan galat baku \textit{sandwich} berhasil diestimasi dengan menyelesaikan persamaan estimasinya memakai Quasi-Newton Broyden buatan kelompok. Keempat model konvergen, dan hasilnya sama dengan \texttt{geeglm()} dengan selisih koefisien paling besar \difMaks. Fungsi kelompok \wRasioMin{} sampai \wRasioMaks{} kali lebih lambat daripada \texttt{geeglm()}, tetapi bootstrap 999 replikasi tetap selesai dalam \wBootQN{} detik. Pada model gabungan, sanitasi layak berasosiasi negatif dengan laju DBD (IRR \irrgabsan{} per satu simpangan baku) dan air minum layak berasosiasi positif (IRR \irrgabair), setelah kepadatan dan tahun dikendalikan.
+\item Model GEE Poisson dengan \textit{offset} jumlah penduduk, efek tahun, dan galat baku \textit{sandwich} berhasil diestimasi dengan menyelesaikan persamaan estimasinya memakai Quasi-Newton Broyden. Keempat model konvergen, dan hasilnya sama dengan \texttt{geeglm()} dengan selisih koefisien paling besar \difMaks. Implementasi R \wRasioMin{} sampai \wRasioMaks{} kali lebih lambat daripada \texttt{geeglm()}, tetapi bootstrap 999 replikasi tetap selesai dalam \wBootQN{} detik. Pada model gabungan, sanitasi layak berasosiasi negatif dengan laju DBD (IRR \irrgabsan{} per satu simpangan baku) dan air minum layak berasosiasi positif (IRR \irrgabair), setelah kepadatan dan tahun dikendalikan.
 \item Besar asosiasi air dan sanitasi per satu simpangan baku tidak berbeda nyata ($p=\pDelta$; interval bootstrap selisih nilai mutlak [\dAbsLo; \dAbsHi]). Menambahkan sanitasi memperbaiki kecocokan model (QIC) lebih banyak daripada menambahkan air, sehingga sanitasi lebih berkaitan dengan laju DBD dari sisi kecocokan model.
 \item Asosiasi sanitasi tetap negatif pada inferensi sandwich, bootstrap klaster, dan jackknife. Untuk akses air, interval jackknife memuat nol dan estimasinya peka terhadap penghapusan \jTop.
 \end{enumerate}

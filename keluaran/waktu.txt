@@ -7,4 +7,4 @@ Ringkasan waktu (detik; fit tunggal = median, resampling = total):
         Fit independence         0.02905  0.007921 0.003372        3.668
  Bootstrap 999 replikasi        32.84000 10.130000       NA        3.242
   Jackknife 27 replikasi         0.65000  0.220000       NA        2.955
-Selisih maks SE bootstrap = 6.44e-10, SE jackknife = 2.02e-08 (fungsi kelompok vs geeglm)
+Selisih maks SE bootstrap = 6.44e-10, SE jackknife = 2.02e-08 (implementasi R vs geeglm)

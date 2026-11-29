@@ -1,5 +1,5 @@
 # R_Kelompok 7.R
-# Kelompok 7, Topik 3 (Respon Cacah), Komputasi Statistik 2026
+# Estimasi GEE Poisson untuk data cacah
 # GEE Poisson (log link, offset log penduduk) untuk kasus DBD 27 kab/kota Jawa Barat 2022-2024.
 #
 # Cara pakai:
@@ -341,7 +341,7 @@ waktu <- data.frame(
 waktu$rasio_geeglm <- waktu$fungsi_kelompok / waktu$geeglm
 cat("\nRingkasan waktu (detik; fit tunggal = median, resampling = total):\n")
 print(waktu, digits = 4, row.names = FALSE)
-cat(sprintf("Selisih maks SE bootstrap = %.2e, SE jackknife = %.2e (fungsi kelompok vs geeglm)\n",
+cat(sprintf("Selisih maks SE bootstrap = %.2e, SE jackknife = %.2e (implementasi R vs geeglm)\n",
             max(abs(apply(boot_paket, 2, sd) - banding$bootstrap$tabel$se_boot)),
             max(abs(sqrt((G - 1) / G * colSums(sweep(jack_paket, 2, colMeans(jack_paket))^2)) -
                     banding$jackknife$tabel$se_jack))))

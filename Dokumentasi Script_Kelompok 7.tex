@@ -51,16 +51,16 @@
 \begin{document}
 
 \begin{center}
-{\fontsize{16}{20}\selectfont\bfseries Dokumentasi Script\par}
+{\fontsize{16}{20}\selectfont\bfseries Dokumentasi Skrip Estimasi GEE Poisson\par}
 \end{center}
 \vspace{6pt}
 
-\section{Deskripsi Script}
-Script \href{https://github.com/Febrianggi/stat-comp/blob/main/R_Kelompok\%207.R}{\f{R\_Kelompok 7.R}} menaksir parameter model \textit{Generalized Estimating Equations} (GEE) Poisson dengan link log dan \textit{offset} log jumlah penduduk. Kasus yang dipakai adalah jumlah kasus demam berdarah dengue (DBD) tercatat di 27 kabupaten/kota Provinsi Jawa Barat tahun 2022 sampai 2024 (81 baris, tiga tahun per wilayah). Setiap kabupaten/kota adalah satu klaster, karena tiga pengamatan tahunan dari wilayah yang sama saling berkorelasi.
+\section{Deskripsi Skrip}
+Skrip \href{https://github.com/Febrianggi/stat-comp/blob/main/R_Kelompok\%207.R}{\f{R\_Kelompok 7.R}} menaksir parameter model \textit{Generalized Estimating Equations} (GEE) Poisson dengan link log dan \textit{offset} log jumlah penduduk. Kasus yang dipakai adalah jumlah kasus demam berdarah dengue (DBD) tercatat di 27 kabupaten/kota Provinsi Jawa Barat tahun 2022 sampai 2024 (81 baris, tiga tahun per wilayah). Setiap kabupaten/kota adalah satu klaster, karena tiga pengamatan tahunan dari wilayah yang sama saling berkorelasi.
 
-Parameter didapat dengan menyelesaikan persamaan estimasi GEE $\mathbf{U}(\boldsymbol\beta)=\sum_i \mathbf{D}_i^\top\mathbf{V}_i^{-1}(\mathbf{y}_i-\boldsymbol\mu_i)=\mathbf{0}$ memakai metode Quasi-Newton Broyden yang ditulis sendiri, lengkap dengan galat baku \textit{sandwich}. Ketidakpastian taksiran kemudian dihitung ulang dengan bootstrap klaster dan jackknife hapus-satu-klaster, lalu ketiga hasil dibandingkan dalam satu tabel. Paket \f{geepack} hanya dipakai di bagian akhir untuk memvalidasi hasil fungsi buatan kelompok dan membandingkan waktu komputasinya.
+Parameter didapat dengan menyelesaikan persamaan estimasi GEE $\mathbf{U}(\boldsymbol\beta)=\sum_i \mathbf{D}_i^\top\mathbf{V}_i^{-1}(\mathbf{y}_i-\boldsymbol\mu_i)=\mathbf{0}$ memakai algoritma Quasi-Newton Broyden, lengkap dengan galat baku \textit{sandwich}. Ketidakpastian taksiran kemudian dihitung ulang dengan bootstrap klaster dan jackknife hapus-satu-klaster, lalu ketiga hasil dibandingkan dalam satu tabel. Paket \f{geepack} hanya dipakai di bagian akhir untuk memvalidasi koefisien dan galat baku hasil estimasi serta membandingkan waktu komputasi.
 
-Script berisi empat fungsi utama, empat fungsi pendukung, dan satu bagian analisis yang memanggil semuanya.
+Skrip berisi empat fungsi utama, dua fungsi pendukung, dan satu bagian analisis yang memanggil semuanya.
 
 {\renewcommand{\arraystretch}{1.2}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}lX@{}}
@@ -93,20 +93,20 @@ Lokasi data diatur di baris 17 (\f{lokasi\_data}), secara bawaan berkas \href{ht
 \toprule
 File & Isi\\
 \midrule
-\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/hasil_quasi_newton_independence.csv}{\f{hasil\_quasi\_newton\_independence.csv}} & Estimasi, SE \textit{sandwich}, $z$, nilai-$p$, dan \textit{rate ratio} untuk tiap struktur korelasi.\\
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/hasil_quasi_newton_independence.csv}{\f{hasil\_quasi\_newton\_independence.csv}} & Estimasi, SE \textit{sandwich}, $z$, nilai-$p$, dan \textit{rate ratio} untuk korelasi kerja independen.\\
 \href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/jejak_iterasi_independence.csv}{\f{jejak\_iterasi\_independence.csv}} & $\max|\mathbf{U}|$, panjang langkah, dan $\alpha$ di setiap iterasi.\\
 \href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/hasil_bootstrap.csv}{\f{hasil\_bootstrap.csv}}, \href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/replikasi_bootstrap.csv}{\f{replikasi\_bootstrap.csv}} & Ringkasan bootstrap dan 999 baris estimasi replikasinya.\\
 \href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/hasil_jackknife.csv}{\f{hasil\_jackknife.csv}}, \href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/replikasi_jackknife.csv}{\f{replikasi\_jackknife.csv}} & Ringkasan jackknife dan 27 estimasi tanpa satu wilayah.\\
 \href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/hasil_perbandingan.csv}{\f{hasil\_perbandingan.csv}}, \href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/ringkasan_perbandingan.csv}{\f{ringkasan\_perbandingan.csv}} & Tabel perbandingan tiga metode dan jumlah fit yang berhasil.\\
 \href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/hasil_eksperimen.csv}{\f{hasil\_eksperimen.csv}} & Pengaruh titik awal, toleransi, dan batas iterasi.\\
 \href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/hasil_validasi_geeglm.csv}{\f{hasil\_validasi\_geeglm.csv}} & Selisih koefisien, SE, dan $\alpha$ terhadap \f{geeglm()} dan MLE \f{glm()}.\\
-\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/hasil_waktu.csv}{\f{hasil\_waktu.csv}} & Waktu fungsi kelompok, \f{geeglm()}, dan \f{glm()} untuk satu fit, bootstrap, dan jackknife.\\
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/hasil_waktu.csv}{\f{hasil\_waktu.csv}} & Waktu implementasi R, \f{geeglm()}, dan \f{glm()} untuk satu fit, bootstrap, dan jackknife.\\
 \href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/konvergensi_quasi_newton.png}{\f{konvergensi\_quasi\_newton.png}} & Grafik $\max|\mathbf{U}|$ per iterasi.\\
 \bottomrule
 \end{tabularx}}
 
 \section{Penjelasan Tiap Function}
-Setiap fungsi dijelaskan dengan urutan yang sama: kegunaan, input, output, contoh penggunaan, dan contoh keluaran. Sesudah itu kode fungsi ditampilkan per rentang baris, dan penjelasan rentang tersebut ada tepat di bawah kotak kodenya. Contoh keluaran berasal dari menjalankan script pada data asli.
+Setiap fungsi dijelaskan dengan urutan yang sama: kegunaan, input, output, contoh penggunaan, dan contoh keluaran. Sesudah itu kode fungsi ditampilkan per rentang baris, dan penjelasan rentang tersebut ada tepat di bawah kotak kodenya. Contoh keluaran berasal dari menjalankan skrip pada data asli.
 
 \subsection{estimasi\_quasi\_newton()}
 Fungsi utama script. Fungsi ini mencari $\boldsymbol\beta$ yang membuat persamaan estimasi GEE bernilai nol. Turunan $\mathbf{U}(\boldsymbol\beta)$ hanya dihitung sekali di titik awal. Setelah itu matriks pendekatan invers Jacobian $\mathbf{H}$ diperbarui dengan rumus Broyden dari selisih nilai $\mathbf{U}$ antara dua iterasi, sehingga fungsi tidak perlu membalik matriks informasi di setiap langkah. Korelasi kerja yang digunakan adalah \textit{independence}.
@@ -114,7 +114,7 @@ Fungsi utama script. Fungsi ini mencari $\boldsymbol\beta$ yang membuat persamaa
 \begin{io}{Input}
 \f{formula} & Formula model, boleh memuat \f{offset()}, misalnya \f{jumlah\_kasus \textasciitilde{} tahun + z\_kep + z\_air + z\_san + offset(log(jumlah\_penduduk))}.\\
 \f{data} & Data frame yang sudah diurutkan per klaster dan waktu (hasil \f{baca\_data()}).\\
-\f{id} & Nama kolom identitas klaster, berupa teks. Di script ini \f{"kode\_kabupaten\_kota"}.\\
+\f{id} & Nama kolom identitas klaster, berupa teks. Di skrip ini \f{"kode\_kabupaten\_kota"}.\\
 \f{corstr} & Korelasi kerja independen (\f{"independence"}).\\
 \f{start} & Nilai awal $\boldsymbol\beta$ pada skala asli. \f{NULL} memakai nilai awal bawaan.\\
 \f{tol} & Batas berhenti untuk $\max|\mathbf{U}|$ pada skala internal. Bawaan \f{1e-8}.\\
@@ -302,7 +302,7 @@ Input: formula, data replikasi \f{d}, \f{id}, dan titik awal cadangan \f{awal}. 
 Fungsi ini dipakai oleh bootstrap dan jackknife. Model pertama-tama dipasang dari titik awal bawaan tanpa mencetak apa pun. Bila error atau tidak konvergen, model dicoba sekali lagi dari estimasi data penuh. Bila masih gagal, replikasi dicatat sebagai gagal (\f{NULL}) dan tidak dipakai dalam ringkasan.
 
 \subsection{Bagian Analisis}
-Bagian ini bukan fungsi. Bagian ini berjalan otomatis saat script di-\f{source()} dan memanggil fungsi-fungsi di atas secara berurutan.
+Bagian ini bukan fungsi. Bagian ini berjalan otomatis saat skrip di-\f{source()} dan memanggil fungsi-fungsi di atas secara berurutan.
 
 \kode{248}{262}
 Data dibaca, nama kolom klaster ditetapkan, dan model utama ditulis: jumlah kasus menurut tahun, log kepadatan, akses air minum layak, dan akses sanitasi layak (ketiganya terstandardisasi), dengan \textit{offset} log jumlah penduduk. Langkah 1 memasang model dengan korelasi \textit{independence}. Langkah 2 sampai 4 menjalankan bootstrap, jackknife, dan perbandingan.
@@ -317,27 +317,27 @@ Grafik $\max|\mathbf{U}|$ terhadap iterasi dibuat dengan sumbu-$y$ logaritmik da
 \kode{283}{298}
 Koefisien dan galat baku sandwich dibandingkan dengan \f{geeglm()}. Koefisien juga dibandingkan dengan MLE Poisson dari \f{glm()}. Hasil per koefisien tersedia di \href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/hasil_validasi_geeglm.csv}{\f{hasil/hasil\_validasi\_geeglm.csv}}.
 \kode{300}{315}
-Langkah 7 membandingkan waktu komputasi fungsi buatan kelompok dengan paket R. Satu kali fit hanya memerlukan beberapa milidetik, sehingga satu pengukuran saja tidak stabil. Karena itu \f{median\_waktu()} menjalankan ekspresi yang sama sebanyak \f{ulang} = 100 kali dengan \f{Sys.time()} dan mengambil mediannya. Ekspresi dievaluasi di lingkungan pemanggil (\f{parent.frame()}) supaya variabel \f{cs} terbaca. Untuk tiap struktur korelasi diukur \f{estimasi\_quasi\_newton()} dan \f{geeglm()}; \f{glm()} hanya untuk \textit{independence}, karena MLE Poisson tidak memakai korelasi kerja.
+Langkah 7 membandingkan waktu komputasi model independen dengan \f{estimasi\_quasi\_newton()}, \f{geeglm()}, dan \f{glm()}. Satu kali fit hanya memerlukan beberapa milidetik, sehingga satu pengukuran saja tidak stabil. Karena itu \f{median\_waktu()} menjalankan ekspresi yang sama sebanyak \f{ulang} = 100 kali dengan \f{Sys.time()} dan mengambil mediannya. Ekspresi dievaluasi di lingkungan pemanggil (\f{parent.frame()}) supaya variabel \f{cs} terbaca.
 
 \kode{317}{334}
-Bootstrap dan jackknife diulang dengan \f{geeglm()}. \textit{Seed} 7007 dipasang ulang dan urutan \f{sample()} sama dengan di \f{estimasi\_bootstrap()}, sehingga 999 sampel ulangnya identik dengan sampel yang dipakai fungsi kelompok. Wilayah yang terambil dua kali juga diberi id klaster baru. Jackknife menghapus satu wilayah per replikasi seperti di \f{estimasi\_jackknife()}. Waktu keduanya dicatat sebagai total waktu.
+Bootstrap dan jackknife diulang dengan \f{geeglm()}. \textit{Seed} 7007 dipasang ulang dan urutan \f{sample()} sama dengan di \f{estimasi\_bootstrap()}, sehingga 999 sampel ulangnya identik dengan sampel pada estimasi utama. Wilayah yang terambil dua kali juga diberi id klaster baru. Jackknife menghapus satu wilayah per replikasi seperti di \f{estimasi\_jackknife()}. Waktu keduanya dicatat sebagai total waktu.
 
 \kode{336}{349}
-Semua waktu digabung ke satu tabel: satu fit independen, bootstrap 999 replikasi, dan jackknife 27 replikasi, beserta rasio waktu fungsi kelompok terhadap \f{geeglm()}. Waktu bootstrap dan jackknife fungsi kelompok diambil dari hasil \f{perbandingan\_estimasi()} di langkah 2 sampai 4. Baris 344 sampai 347 juga memeriksa bahwa galat baku bootstrap dan jackknife dari \f{geeglm()} sama dengan hasil fungsi kelompok. Untuk jackknife dipakai rumus yang setara dengan rumus \textit{pseudo-value}, yaitu $\sqrt{\tfrac{G-1}{G}\sum_i(T_{(-i)}-\bar T_{(\cdot)})^2}$. Tabel disimpan ke \href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/hasil_waktu.csv}{\f{hasil\_waktu.csv}}, lalu lokasi folder hasil dicetak.
+Semua waktu digabung ke satu tabel: satu fit independen, bootstrap 999 replikasi, dan jackknife 27 replikasi, beserta rasio waktu implementasi R terhadap \f{geeglm()}. Waktu bootstrap dan jackknife dari skrip diambil dari hasil \f{perbandingan\_estimasi()} di langkah 2 sampai 4. Baris 344 sampai 347 juga memeriksa bahwa galat baku bootstrap dan jackknife dari \f{geeglm()} sama dengan hasil dari skrip. Untuk jackknife dipakai rumus yang setara dengan rumus \textit{pseudo-value}, yaitu $\sqrt{\tfrac{G-1}{G}\sum_i(T_{(-i)}-\bar T_{(\cdot)})^2}$. Tabel disimpan ke \href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/hasil_waktu.csv}{\f{hasil\_waktu.csv}}, lalu lokasi folder hasil dicetak.
 \keluaran{waktu.txt}
 Waktu fit dilaporkan sebagai median 100 pengukuran, sedangkan waktu bootstrap dan jackknife merupakan total seluruh replikasi. Nilainya bergantung pada komputer.
 
 \clearpage
-\section{Pembuat Script}
+\section{Kontributor}
 {\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}l>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-Nama & NPM & Tugas\\
+Nama & Kontribusi\\
 \midrule
-Febrianggi Caesar Immanuel & 140610240077 & Menulis \f{estimasi\_quasi\_newton()}.\\
-Muhammad Fadhli Alfarizi & 140610240061 & Menulis \f{estimasi\_bootstrap()} dan \f{.fit\_ulang()}.\\
-Bijan Ramadhan Aditri & 140610240093 & Menulis \f{estimasi\_jackknife()}.\\
-Gregorius Adiyatma Pradana & 140610240065 & Menulis \f{perbandingan\_estimasi()}, \f{baca\_data()}, serta bagian analisis, eksperimen, dan validasi dengan \f{geeglm()}.\\
+Febrianggi Caesar Immanuel & Menulis \f{estimasi\_quasi\_newton()}.\\
+Muhammad Fadhli Alfarizi & Menulis \f{estimasi\_bootstrap()} dan \f{.fit\_ulang()}.\\
+Bijan Ramadhan Aditri & Menulis \f{estimasi\_jackknife()}.\\
+Gregorius Adiyatma Pradana & Menulis \f{perbandingan\_estimasi()}, \f{baca\_data()}, serta bagian analisis, eksperimen, dan validasi dengan \f{geeglm()}.\\
 \bottomrule
 \end{tabularx}}
 

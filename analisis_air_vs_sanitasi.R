@@ -268,7 +268,7 @@ plot(tr$iterasi, tr$norma_U, log = "y", type = "b", pch = 19, cex = .6, xlab = "
 abline(h = 1e-8, lty = 2)
 dev.off()
 
-# waktu komputasi model M3: fungsi kelompok vs geepack::geeglm dan glm
+# waktu komputasi model M3: implementasi R vs geepack::geeglm dan glm
 ulang <- 100
 median_waktu <- function(ekspresi) {
   env <- parent.frame()
