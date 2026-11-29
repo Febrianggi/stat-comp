@@ -126,7 +126,7 @@
 \vspace{0.4cm}
 {\itshape Diajukan untuk Memenuhi Nilai Mata Kuliah Komputasi Statistik Kelas C\par}
 \vspace{1.1cm}
-\includegraphics[width=9cm]{hasil/logo_unpad.png}\par
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/logo_unpad.png}{\includegraphics[width=9cm]{hasil/logo_unpad.png}}\par
 \vspace{1.1cm}
 {\bfseries Disusun oleh: Kelompok 7\par}
 \vspace{0.2cm}
@@ -373,7 +373,7 @@ Tabel~\ref{tab:deskriptif} menunjukkan rata-rata \rataY{} kasus per wilayah per 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{hasil/distribusi_kasus.pdf}
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/distribusi_kasus.pdf}{\includegraphics[width=\textwidth]{hasil/distribusi_kasus.pdf}}
 \caption{Distribusi jumlah kasus DBD (kiri) dan laju DBD per 100.000 penduduk (kanan)}\label{fig:distribusi}
 \end{figure}
 
@@ -398,7 +398,7 @@ Tabel~\ref{tab:pertahun} menunjukkan bahwa laju provinsi turun dari \lajua{} men
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{hasil/tren_tahun.pdf}
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/tren_tahun.pdf}{\includegraphics[width=\textwidth]{hasil/tren_tahun.pdf}}
 \caption{Laju DBD per 100.000 penduduk tiap kabupaten/kota dan Jawa Barat, 2022--2024}\label{fig:tren}
 \end{figure}
 
@@ -406,7 +406,7 @@ Pada Gambar~\ref{fig:tren}, \nPola{} dari 27 wilayah mengikuti pola turun pada 2
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{hasil/laju_wilayah.pdf}
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/laju_wilayah.pdf}{\includegraphics[width=0.95\textwidth]{hasil/laju_wilayah.pdf}}
 \caption{Rata-rata laju DBD per 100.000 penduduk menurut kabupaten/kota, 2022--2024}\label{fig:wilayah}
 \end{figure}
 
@@ -429,7 +429,7 @@ Tabel~\ref{tab:korelasi} menunjukkan bahwa laju DBD berkorelasi positif dengan a
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{hasil/air_sanitasi_laju.pdf}
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/air_sanitasi_laju.pdf}{\includegraphics[width=\textwidth]{hasil/air_sanitasi_laju.pdf}}
 \caption{Laju DBD terhadap akses air minum layak (kiri) dan akses sanitasi layak (kanan). Garis putus-putus adalah garis regresi sederhana}\label{fig:pencar}
 \end{figure}
 
@@ -452,7 +452,7 @@ Nilai VIF terbesar pada Tabel~\ref{tab:vif} adalah \vifMaks, jauh di bawah 5. Ke
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{hasil/air_vs_sanitasi.pdf}
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/air_vs_sanitasi.pdf}{\includegraphics[width=\textwidth]{hasil/air_vs_sanitasi.pdf}}
 \caption{Akses sanitasi layak terhadap akses air minum layak (kiri) dan akses air minum layak terhadap kepadatan penduduk (kanan)}\label{fig:antarprediktor}
 \end{figure}
 
@@ -483,11 +483,11 @@ Langkah-langkah pada Subbab~\ref{sec:teoriqn} disusun menjadi algoritma berikut.
 Bootstrap dan jackknife menjalankan algoritma yang sama pada setiap sampel ulang. Bila satu replikasi tidak konvergen dari titik awal bawaan, replikasi itu dicoba sekali lagi dari estimasi data penuh; bila masih gagal, replikasi dicatat sebagai gagal.
 
 \subsection{Implementasi dalam R}\label{sec:implementasi}
-Algoritma ditulis sendiri dalam berkas \texttt{R\_Kelompok 7.R} (Lampiran~4) yang berisi empat fungsi utama dan fungsi pendukung pada Tabel~\ref{tab:fungsi}. Paket \texttt{geepack} hanya dipakai untuk validasi dan perbandingan waktu.
+Algoritma ditulis sendiri dalam berkas \href{https://github.com/Febrianggi/stat-comp/blob/main/R_Kelompok\%207.R}{\texttt{R\_Kelompok 7.R}} (Lampiran~4) yang berisi empat fungsi utama dan fungsi pendukung pada Tabel~\ref{tab:fungsi}. Paket \texttt{geepack} hanya dipakai untuk validasi dan perbandingan waktu.
 
 \begin{table}[H]
 \centering
-\caption{Fungsi dalam \texttt{R\_Kelompok 7.R}}\label{tab:fungsi}
+\caption[Fungsi dalam \texttt{R\_Kelompok 7.R}]{Fungsi dalam \href{https://github.com/Febrianggi/stat-comp/blob/main/R_Kelompok\%207.R}{\texttt{R\_Kelompok 7.R}}}\label{tab:fungsi}
 \small
 \begin{tabularx}{\textwidth}{@{}p{4.6cm}X@{}}
 \toprule
@@ -555,7 +555,7 @@ Tabel~\ref{tab:diagnostik} menunjukkan bahwa keempat model konvergen dengan stat
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{hasil/konvergensi_qn.pdf}
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/konvergensi_qn.pdf}{\includegraphics[width=\textwidth]{hasil/konvergensi_qn.pdf}}
 \caption{Konvergensi model M3 berdasarkan norma persamaan estimasi pada setiap iterasi}\label{fig:konvergensi}
 \end{figure}
 
@@ -621,7 +621,7 @@ Tabel~\ref{tab:gabungan} menunjukkan bahwa setelah air dan sanitasi masuk bersam
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{hasil/forest_irr.pdf}
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/forest_irr.pdf}{\includegraphics[width=\textwidth]{hasil/forest_irr.pdf}}
 \caption{IRR per satu simpangan baku untuk akses air dan sanitasi pada model tunggal (M1, M2) dan model gabungan (M3)}\label{fig:forest}
 \end{figure}
 
@@ -664,7 +664,7 @@ Pada Tabel~\ref{tab:resampling-ci}, ketiga interval untuk sanitasi berada di baw
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{hasil/sebaran_resampling.pdf}
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/sebaran_resampling.pdf}{\includegraphics[width=\textwidth]{hasil/sebaran_resampling.pdf}}
 \caption{Sebaran koefisien air dan sanitasi dari 999 replikasi bootstrap (kiri) dan 27 fit jackknife (kanan). Garis titik-titik adalah estimasi penuh}\label{fig:resampling}
 \end{figure}
 
@@ -886,7 +886,7 @@ Zeger, S. L., \& Liang, K.-Y. (1986). Longitudinal data analysis for discrete an
 
 \phantomsection\addcontentsline{toc}{section}{Lampiran 1. Dataset Penelitian}
 \noindent\textbf{Lampiran 1. Dataset Penelitian}\par
-Berkas data: \texttt{Data\_Kelompok 7.csv} (81 baris). $Y$ jumlah kasus, $N$ jumlah penduduk, $X_1$ kepadatan (jiwa/km$^2$), $X_2$ akses air minum layak (\%), $X_3$ akses sanitasi layak (\%).
+Berkas data: \href{https://github.com/Febrianggi/stat-comp/blob/main/Data_Kelompok\%207.csv}{\texttt{Data\_Kelompok 7.csv}} (81 baris). $Y$ jumlah kasus, $N$ jumlah penduduk, $X_1$ kepadatan (jiwa/km$^2$), $X_2$ akses air minum layak (\%), $X_3$ akses sanitasi layak (\%).
 {\small
 \begin{longtable}{@{}rlrrrrrr@{}}
 \caption{Dataset penelitian per kabupaten/kota dan tahun}\label{tab:dataset}\\
@@ -925,17 +925,17 @@ No & Kabupaten/kota & Kasus & Laju/100.000 & Kepadatan & Air (\%) & Sanitasi (\%
 
 \clearpage
 \phantomsection\addcontentsline{toc}{section}{Lampiran 3. Skrip Analisis Air dan Sanitasi}
-\noindent\textbf{Lampiran 3. Skrip Analisis Air dan Sanitasi (\texttt{analisis\_air\_vs\_sanitasi.R})}\par
+\noindent\textbf{Lampiran 3. Skrip Analisis Air dan Sanitasi (\href{https://github.com/Febrianggi/stat-comp/blob/main/analisis_air_vs_sanitasi.R}{\texttt{analisis\_air\_vs\_sanitasi.R}})}\par
 \lstinputlisting[language=R]{analisis_air_vs_sanitasi.R}
 
 \clearpage
 \phantomsection\addcontentsline{toc}{section}{Lampiran 4. Fungsi Estimasi Quasi-Newton, Bootstrap, Jackknife, dan Perbandingan}
-\noindent\textbf{Lampiran 4. Fungsi Estimasi Quasi-Newton, Bootstrap, Jackknife, dan Perbandingan}\par\noindent Berkas \texttt{R\_Kelompok 7.R}.\par
+\noindent\textbf{Lampiran 4. Fungsi Estimasi Quasi-Newton, Bootstrap, Jackknife, dan Perbandingan}\par\noindent Berkas \href{https://github.com/Febrianggi/stat-comp/blob/main/R_Kelompok\%207.R}{\texttt{R\_Kelompok 7.R}}.\par
 \lstinputlisting[language=R]{"R_Kelompok 7.R"}
 
 \clearpage
 \phantomsection\addcontentsline{toc}{section}{Lampiran 5. Keluaran Konsol}
-\noindent\textbf{Lampiran 5. Keluaran Konsol}\par
+\noindent\textbf{Lampiran 5. Keluaran Konsol} (\href{https://github.com/Febrianggi/stat-comp/blob/main/output_analisis.txt}{\texttt{output\_analisis.txt}})\par
 \lstinputlisting[numbers=none,basicstyle=\ttfamily\tiny]{output_analisis.txt}
 
 \end{document}
