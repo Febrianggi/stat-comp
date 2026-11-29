@@ -1,0 +1,9 @@
+===== 1. Estimasi Quasi-Newton (GEE independen) =====
+GEE Poisson, korelasi kerja independence | N = 81, klaster = 27
+Status: konvergen, iterasi = 12, max|U| = 2.94e-09, alpha = 0.0000, phi = 395.252, waktu = 0.055 dtk
+   koefisien estimasi se_robust       z   p_value        rr  rr_bawah   rr_atas
+ (Intercept)  -7.2513   0.10963 -66.142 0.000e+00 0.0007093 0.0005721 0.0008793
+   tahun2023  -0.6618   0.11355  -5.828 5.604e-09 0.5159200 0.4129757 0.6445258
+   tahun2024   0.4431   0.10048   4.410 1.032e-05 1.5575782 1.2791531 1.8966063
+       z_kep   0.2511   0.09891   2.539 1.111e-02 1.2854997 1.0589665 1.5604926
+       z_air   0.3332   0.14017   2.377 1.744e-02 1.3954541 1.0602310 1.8366679

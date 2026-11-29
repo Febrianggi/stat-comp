@@ -1,0 +1,97 @@
+
+===== 1. Estimasi Quasi-Newton (GEE independen) =====
+GEE Poisson, korelasi kerja independence | N = 81, klaster = 27
+Status: konvergen, iterasi = 12, max|U| = 2.94e-09, alpha = 0.0000, phi = 395.252, waktu = 0.050 dtk
+   koefisien estimasi se_robust       z   p_value        rr  rr_bawah   rr_atas
+ (Intercept)  -7.2513   0.10963 -66.142 0.000e+00 0.0007093 0.0005721 0.0008793
+   tahun2023  -0.6618   0.11355  -5.828 5.604e-09 0.5159200 0.4129757 0.6445258
+   tahun2024   0.4431   0.10048   4.410 1.032e-05 1.5575782 1.2791531 1.8966063
+       z_kep   0.2511   0.09891   2.539 1.111e-02 1.2854997 1.0589665 1.5604926
+       z_air   0.3332   0.14017   2.377 1.744e-02 1.3954541 1.0602310 1.8366679
+       z_san  -0.2498   0.06704  -3.726 1.946e-04 0.7789729 0.6830579 0.8883562
+
+===== 2-4. Bootstrap, jackknife, dan perbandingan =====
+GEE Poisson, korelasi kerja independence | N = 81, klaster = 27
+Status: konvergen, iterasi = 12, max|U| = 2.94e-09, alpha = 0.0000, phi = 395.252, waktu = 0.050 dtk
+   koefisien estimasi se_robust       z   p_value        rr  rr_bawah   rr_atas
+ (Intercept)  -7.2513   0.10963 -66.142 0.000e+00 0.0007093 0.0005721 0.0008793
+   tahun2023  -0.6618   0.11355  -5.828 5.604e-09 0.5159200 0.4129757 0.6445258
+   tahun2024   0.4431   0.10048   4.410 1.032e-05 1.5575782 1.2791531 1.8966063
+       z_kep   0.2511   0.09891   2.539 1.111e-02 1.2854997 1.0589665 1.5604926
+       z_air   0.3332   0.14017   2.377 1.744e-02 1.3954541 1.0602310 1.8366679
+       z_san  -0.2498   0.06704  -3.726 1.946e-04 0.7789729 0.6830579 0.8883562
+Bootstrap klaster: B = 999, sukses = 999, gagal = 0, seed = 7007, waktu = 32.8 dtk
+   koefisien estimasi_penuh rerata_boot bias_boot se_boot ci_bawah  ci_atas
+ (Intercept)        -7.2513     -7.2725 -0.021237 0.11739 -7.49643 -7.05203
+   tahun2023        -0.6618     -0.6550  0.006844 0.11364 -0.88297 -0.43796
+   tahun2024         0.4431      0.4564  0.013224 0.10344  0.24363  0.63897
+       z_kep         0.2511      0.2440 -0.007172 0.11709  0.01475  0.47263
+       z_air         0.3332      0.3469  0.013713 0.16792  0.06175  0.72655
+       z_san        -0.2498     -0.2543 -0.004555 0.09468 -0.43464 -0.05835
+Jackknife hapus-satu-klaster: G = 27, sukses = 27, gagal = 0, waktu = 0.6 dtk
+   koefisien estimasi_penuh estimasi_jack bias_jack se_jack ci_bawah  ci_atas
+ (Intercept)        -7.2513       -7.2349  0.016382 0.12062 -7.48283 -6.98694
+   tahun2023        -0.6618       -0.6657 -0.003878 0.12065 -0.91369 -0.41768
+   tahun2024         0.4431        0.4410 -0.002104 0.10849  0.21802  0.66404
+       z_kep         0.2511        0.2598  0.008661 0.11358  0.02635  0.49327
+       z_air         0.3332        0.2967 -0.036483 0.16851 -0.04964  0.64311
+       z_san        -0.2498       -0.2327  0.017100 0.07835 -0.39373 -0.07163
+
+Perbandingan estimasi Quasi-Newton, bootstrap, dan jackknife:
+   koefisien quasi_newton se_sandwich bootstrap se_bootstrap jackknife
+ (Intercept)      -7.2513     0.10963   -7.2725      0.11739   -7.2349
+   tahun2023      -0.6618     0.11355   -0.6550      0.11364   -0.6657
+   tahun2024       0.4431     0.10048    0.4564      0.10344    0.4410
+       z_kep       0.2511     0.09891    0.2440      0.11709    0.2598
+       z_air       0.3332     0.14017    0.3469      0.16792    0.2967
+       z_san      -0.2498     0.06704   -0.2543      0.09468   -0.2327
+ se_jackknife rasio_se_boot rasio_se_jack
+      0.12062         1.071         1.100
+      0.12065         1.001         1.063
+      0.10849         1.029         1.080
+      0.11358         1.184         1.148
+      0.16851         1.198         1.202
+      0.07835         1.412         1.169
+       metode sukses total waktu_detik
+ quasi_newton      1     1        0.05
+    bootstrap    999   999       32.84
+    jackknife     27    27        0.65
+
+===== 5. Eksperimen titik awal, toleransi, dan batas iterasi =====
+    skenario                 status iterasi     max_U selisih_maks waktu_detik
+      bawaan              konvergen      12 2.936e-09    0.000e+00        0.01
+    awal_nol              konvergen      28 2.289e-09    6.232e-09        0.11
+   awal_jauh              konvergen      27 3.268e-10    9.861e-09        0.09
+ tol_longgar              konvergen       8 1.736e-05    6.974e-05        0.02
+     maxit_3 batas iterasi tercapai       3 3.095e-02    7.274e-02        0.01
+
+===== 6. Validasi terhadap geepack::geeglm (dan MLE glm untuk korelasi independen) =====
+       corstr   koefisien quasi_newton  geeglm mle_glm selisih_koef se_sandwich
+ independence (Intercept)      -7.2513 -7.2513 -7.2513    3.317e-09     0.10963
+ independence   tahun2023      -0.6618 -0.6618 -0.6618    1.121e-08     0.11355
+ independence   tahun2024       0.4431  0.4431  0.4431    7.620e-09     0.10048
+ independence       z_kep       0.2511  0.2511  0.2511    1.293e-09     0.09891
+ independence       z_air       0.3332  0.3332  0.3332    1.194e-09     0.14017
+ independence       z_san      -0.2498 -0.2498 -0.2498    6.495e-10     0.06704
+ se_geeglm selisih_se alpha alpha_geeglm
+   0.10963  1.789e-10     0            0
+   0.11355  5.874e-11     0            0
+   0.10048  9.797e-11     0            0
+   0.09891  2.608e-10     0            0
+   0.14017  4.084e-10     0            0
+   0.06704  2.141e-10     0            0
+
+Selisih koefisien maks = 1.12e-08, selisih SE maks = 4.08e-10
+
+===== 7. Perbandingan waktu komputasi dengan package R =====
+Waktu satu kali fit (median dari 100 ulangan, detik):
+       corstr quasi_newton   geeglm      glm
+ independence      0.02905 0.007921 0.003372
+
+Ringkasan waktu (detik; fit tunggal = median, resampling = total):
+                  proses fungsi_kelompok    geeglm      glm rasio_geeglm
+        Fit independence         0.02905  0.007921 0.003372        3.668
+ Bootstrap 999 replikasi        32.84000 10.130000       NA        3.242
+  Jackknife 27 replikasi         0.65000  0.220000       NA        2.955
+Selisih maks SE bootstrap = 6.44e-10, SE jackknife = 2.02e-08 (fungsi kelompok vs geeglm)
+Semua hasil tersimpan di subfolder hasil.

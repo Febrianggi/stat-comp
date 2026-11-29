@@ -1,0 +1,4 @@
+"metode","sukses","total","waktu_detik"
+"quasi_newton",1,1,0.05
+"bootstrap",999,999,32.84
+"jackknife",27,27,0.65

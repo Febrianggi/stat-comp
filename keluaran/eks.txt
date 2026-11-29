@@ -1,0 +1,6 @@
+skenario                 status iterasi     max_U selisih_maks waktu_detik
+      bawaan              konvergen      12 2.936e-09    0.000e+00        0.01
+    awal_nol              konvergen      28 2.289e-09    6.232e-09        0.11
+   awal_jauh              konvergen      27 3.268e-10    9.861e-09        0.09
+ tol_longgar              konvergen       8 1.736e-05    6.974e-05        0.02
+     maxit_3 batas iterasi tercapai       3 3.095e-02    7.274e-02        0.01

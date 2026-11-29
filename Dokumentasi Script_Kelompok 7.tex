@@ -1,0 +1,360 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\setmonofont{Latin Modern Mono}
+\usepackage{unicode-math}
+\IfFontExistsTF{TeX Gyre Termes Math}{\setmathfont{TeX Gyre Termes Math}}{}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{listings}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{babel}
+\babelprovide[import,main,hyphenrules=indonesian]{indonesian}
+
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\titleformat{\section}{\normalfont\fontsize{14}{17}\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{15}\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\fontsize{12}{15}\bfseries\itshape}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{2pt}
+
+\lstset{
+  basicstyle=\ttfamily\fontsize{7.5}{9}\selectfont,
+  numbers=left, numberstyle=\ttfamily\fontsize{6.5}{9}\selectfont, numbersep=6pt,
+  frame=single, rulecolor=\color{black}, framesep=4pt, xleftmargin=18pt, framexleftmargin=0pt,
+  breaklines=true, breakatwhitespace=false, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, upquote=true, aboveskip=4pt, belowskip=6pt,
+  literate={-}{-}1
+}
+\lstdefinestyle{keluar}{numbers=none, xleftmargin=0pt}
+\newcommand{\kode}[2]{\par\needspace{6\baselineskip}\noindent\textit{Baris #1 sampai #2}\par\nopagebreak
+  \lstinputlisting[language=R,firstline=#1,lastline=#2,firstnumber=#1]{R_Kelompok 7.R}}
+\newcommand{\keluaran}[1]{\par\needspace{6\baselineskip}\noindent\textit{Contoh keluaran di console}\par\nopagebreak
+  \lstinputlisting[style=keluar]{keluaran/#1}}
+\newcommand{\labelcontoh}{\par\needspace{5\baselineskip}\noindent\textit{Contoh penggunaan}\par\nopagebreak}
+\lstnewenvironment{contoh}{\labelcontoh\lstset{style=keluar,language=R}}{}
+\newcommand{\f}[1]{{\ttfamily\fontsize{10.5}{13}\selectfont #1}}
+\setlength{\emergencystretch}{3em}
+\newenvironment{io}[1]{\par\needspace{6\baselineskip}\noindent\textit{#1}\par\nopagebreak\renewcommand{\arraystretch}{1.2}%
+  \tabularx{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}X@{}}\toprule Nama & Keterangan\\\midrule}%
+  {\bottomrule\endtabularx\par}
+
+\begin{document}
+
+\begin{center}
+{\fontsize{16}{20}\selectfont\bfseries Dokumentasi Script\par}
+\end{center}
+\vspace{6pt}
+
+\section{Deskripsi Script}
+Script \f{R\_Kelompok 7.R} menaksir parameter model \textit{Generalized Estimating Equations} (GEE) Poisson dengan link log dan \textit{offset} log jumlah penduduk. Kasus yang dipakai adalah jumlah kasus demam berdarah dengue (DBD) tercatat di 27 kabupaten/kota Provinsi Jawa Barat tahun 2022 sampai 2024 (81 baris, tiga tahun per wilayah). Setiap kabupaten/kota adalah satu klaster, karena tiga pengamatan tahunan dari wilayah yang sama saling berkorelasi.
+
+Parameter didapat dengan menyelesaikan persamaan estimasi GEE $\mathbf{U}(\boldsymbol\beta)=\sum_i \mathbf{D}_i^\top\mathbf{V}_i^{-1}(\mathbf{y}_i-\boldsymbol\mu_i)=\mathbf{0}$ memakai metode Quasi-Newton Broyden yang ditulis sendiri, lengkap dengan galat baku \textit{sandwich}. Ketidakpastian taksiran kemudian dihitung ulang dengan bootstrap klaster dan jackknife hapus-satu-klaster, lalu ketiga hasil dibandingkan dalam satu tabel. Paket \f{geepack} hanya dipakai di bagian akhir untuk memvalidasi hasil fungsi buatan kelompok dan membandingkan waktu komputasinya.
+
+Script berisi empat fungsi utama, empat fungsi pendukung, dan satu bagian analisis yang memanggil semuanya.
+
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}lX@{}}
+\toprule
+Fungsi & Baris & Kegunaan\\
+\midrule
+\f{estimasi\_quasi\_newton()} & 48--141 & Menyelesaikan persamaan GEE dengan Quasi-Newton Broyden, menghitung galat baku \textit{sandwich}, $\alpha$, dan $\phi$.\\
+\f{estimasi\_bootstrap()} & 151--185 & Bootstrap klaster: menaksir ulang model pada $B$ sampel wilayah yang diambil dengan pengembalian.\\
+\f{estimasi\_jackknife()} & 187--219 & Jackknife hapus-satu-klaster dengan \textit{pseudo-value}.\\
+\f{perbandingan\_estimasi()} & 221--246 & Menjalankan ketiga fungsi di atas dan menyusun tabel perbandingan estimasi dan galat baku.\\
+\f{baca\_data()} & 19--29 & Membaca CSV, mengurutkan baris per wilayah dan tahun, membuat variabel terstandardisasi.\\
+
+
+\f{.fit\_ulang()} & 143--149 & Memasang ulang model untuk satu sampel bootstrap atau jackknife.\\
+Bagian analisis & 248--349 & Membaca data, menjalankan semua fungsi, eksperimen, grafik, validasi dengan \f{geeglm()}, dan perbandingan waktu dengan paket R.\\
+\bottomrule
+\end{tabularx}}
+
+\subsubsection*{Cara menjalankan}
+\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=2pt]
+\item Pasang paket validasi satu kali: \f{install.packages("geepack")}.
+\item Buka folder yang memuat \f{R\_Kelompok 7.R} dan \f{Data\_Kelompok 7.csv} sebagai direktori kerja.
+\item Jalankan \f{source("R\_Kelompok 7.R")}. Hasil ditulis ke subfolder \f{hasil/}.
+\end{enumerate}
+Lokasi data diatur di baris 17 (\f{lokasi\_data}), secara bawaan berkas \texttt{Data\_Kelompok 7.csv} di folder yang sama dengan skrip. Jika file CSV dipindah, cukup ubah baris itu. Kolom yang dipakai adalah \f{kode\_kabupaten\_kota}, \f{tahun}, \f{jumlah\_kasus}, \f{jumlah\_penduduk}, \f{kepadatan\_penduduk}, \f{persen\_air\_minum\_layak}, dan \f{persen\_sanitasi\_layak}.
+
+\subsubsection*{File yang dihasilkan}
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{6.8cm}X@{}}
+\toprule
+File & Isi\\
+\midrule
+\f{hasil\_quasi\_newton\_independence.csv} & Estimasi, SE \textit{sandwich}, $z$, nilai-$p$, dan \textit{rate ratio} untuk tiap struktur korelasi.\\
+\f{jejak\_iterasi\_independence.csv} & $\max|\mathbf{U}|$, panjang langkah, dan $\alpha$ di setiap iterasi.\\
+\f{hasil\_bootstrap.csv}, \f{replikasi\_bootstrap.csv} & Ringkasan bootstrap dan 999 baris estimasi replikasinya.\\
+\f{hasil\_jackknife.csv}, \f{replikasi\_jackknife.csv} & Ringkasan jackknife dan 27 estimasi tanpa satu wilayah.\\
+\f{hasil\_perbandingan.csv}, \f{ringkasan\_perbandingan.csv} & Tabel perbandingan tiga metode dan jumlah fit yang berhasil.\\
+\f{hasil\_eksperimen.csv} & Pengaruh titik awal, toleransi, dan batas iterasi.\\
+\f{hasil\_validasi\_geeglm.csv} & Selisih koefisien, SE, dan $\alpha$ terhadap \f{geeglm()} dan MLE \f{glm()}.\\
+\f{hasil\_waktu.csv} & Waktu fungsi kelompok, \f{geeglm()}, dan \f{glm()} untuk satu fit, bootstrap, dan jackknife.\\
+\f{konvergensi\_quasi\_newton.png} & Grafik $\max|\mathbf{U}|$ per iterasi.\\
+\bottomrule
+\end{tabularx}}
+
+\section{Penjelasan Tiap Function}
+Setiap fungsi dijelaskan dengan urutan yang sama: kegunaan, input, output, contoh penggunaan, dan contoh keluaran. Sesudah itu kode fungsi ditampilkan per rentang baris, dan penjelasan rentang tersebut ada tepat di bawah kotak kodenya. Contoh keluaran berasal dari menjalankan script pada data asli.
+
+\subsection{estimasi\_quasi\_newton()}
+Fungsi utama script. Fungsi ini mencari $\boldsymbol\beta$ yang membuat persamaan estimasi GEE bernilai nol. Turunan $\mathbf{U}(\boldsymbol\beta)$ hanya dihitung sekali di titik awal. Setelah itu matriks pendekatan invers Jacobian $\mathbf{H}$ diperbarui dengan rumus Broyden dari selisih nilai $\mathbf{U}$ antara dua iterasi, sehingga fungsi tidak perlu membalik matriks informasi di setiap langkah. Korelasi kerja yang digunakan adalah \textit{independence}.
+
+\begin{io}{Input}
+\f{formula} & Formula model, boleh memuat \f{offset()}, misalnya \f{jumlah\_kasus \textasciitilde{} tahun + z\_kep + z\_air + z\_san + offset(log(jumlah\_penduduk))}.\\
+\f{data} & Data frame yang sudah diurutkan per klaster dan waktu (hasil \f{baca\_data()}).\\
+\f{id} & Nama kolom identitas klaster, berupa teks. Di script ini \f{"kode\_kabupaten\_kota"}.\\
+\f{corstr} & Korelasi kerja independen (\f{"independence"}).\\
+\f{start} & Nilai awal $\boldsymbol\beta$ pada skala asli. \f{NULL} memakai nilai awal bawaan.\\
+\f{tol} & Batas berhenti untuk $\max|\mathbf{U}|$ pada skala internal. Bawaan \f{1e-8}.\\
+\f{maxit} & Batas jumlah iterasi. Bawaan 100.\\
+\f{simpan} & \f{TRUE} menyimpan tabel hasil dan jejak iterasi ke subfolder hasil.\\
+\f{cetak} & \f{TRUE} mencetak ringkasan dan tabel ke console.\\
+\end{io}
+
+\begin{io}{Output (list)}
+\f{coefficients} & Taksiran $\boldsymbol\beta$ pada skala asli.\\
+\f{se\_robust}, \f{vcov} & Galat baku dan matriks kovarians \textit{sandwich} (robust).\\
+\f{se\_naif} & Galat baku berbasis model, sudah dikali $\phi$.\\
+\f{tabel} & Estimasi, \f{se\_robust}, $z$, \f{p\_value}, \textit{rate ratio} \f{rr}, serta batas 95\% \f{rr\_bawah} dan \f{rr\_atas}.\\
+\f{alpha}, \f{phi} & Taksiran parameter korelasi kerja (0 untuk \textit{independence}) dan dispersi.\\
+\f{status}, \f{pesan} & 0 = konvergen, 1 = batas iterasi tercapai, 2 = pencarian langkah gagal.\\
+\f{iterasi}, \f{norma\_U}, \f{tol} & Jumlah iterasi, $\max|\mathbf{U}|$ terakhir, dan toleransi yang dipakai.\\
+\f{jejak} & Data frame per iterasi: \f{iterasi}, \f{norma\_U}, \f{langkah}, \f{alpha}.\\
+\f{fitted}, \f{n}, \f{G}, \f{waktu} & Nilai $\boldsymbol\mu$, jumlah baris, jumlah klaster, dan lama proses (detik).\\
+\end{io}
+
+\begin{contoh}
+data  <- baca_data(lokasi_data)
+model <- jumlah_kasus ~ tahun + z_kep + z_air + z_san + offset(log(jumlah_penduduk))
+qn    <- estimasi_quasi_newton(model, data, id = "kode_kabupaten_kota",
+                               corstr = "independence", simpan = TRUE)
+qn$tabel
+\end{contoh}
+\keluaran{qn.txt}
+
+\kode{48}{57}
+Baris 48 dan 49 mendefinisikan argumen fungsi beserta nilai bawaannya. Baris 50 mencatat waktu mulai. Baris 51 memastikan \f{corstr} hanya independen. Baris 52 sampai 54 membentuk model frame dari formula, lalu mengambil vektor respons $\mathbf{y}$, matriks desain $\mathbf{X}$, jumlah koefisien $p$, jumlah baris $N$, dan \textit{offset} (log jumlah penduduk; diisi nol bila formula tidak memuat \textit{offset}).
+
+Baris 55 dan 56 menghentikan fungsi dengan pesan bila respons bukan bilangan cacah atau matriks desain tidak berpangkat penuh. Baris 57 membuat \f{kl}, yaitu list berisi nomor baris tiap klaster. Urutan klaster mengikuti urutan kemunculan di data, sehingga baris satu wilayah tetap berurutan menurut tahun.
+
+\kode{59}{65}
+Bagian ini mengatur skala internal supaya toleransi tidak bergantung pada satuan variabel. Setiap kolom selain intersep dipusatkan dan dibagi simpangan bakunya melalui matriks transformasi \f{Tm}, sehingga $\mathbf{Z}=\mathbf{X}\,\mathbf{T}$ dan $\boldsymbol\beta=\mathbf{T}\mathbf{g}$, dengan $\mathbf{g}$ parameter pada skala internal. Nilai $\mathbf{U}$ juga dibagi \f{sc}, yaitu total kasus, agar besarnya tidak bergantung pada jumlah kasus.
+
+\kode{67}{83}
+Pada setiap iterasi, fungsi menghitung rata-rata Poisson dan dispersi. Matriks korelasi kerja adalah matriks identitas. Kontribusi skor dijumlahkan per wilayah untuk menghitung galat baku sandwich.
+
+Baris 74 sampai 81 berulang per klaster. Untuk klaster $i$ dibentuk matriks korelasi $\mathbf{R}_i$, turunan $\mathbf{D}_i=\mathrm{diag}(\boldsymbol\mu_i)\mathbf{W}_i$, dan invers ragam kerja $\mathbf{V}_i^{-1}=(\mathbf{A}_i^{1/2}\mathbf{R}_i\mathbf{A}_i^{1/2})^{-1}$ dengan $\mathbf{A}_i=\mathrm{diag}(\boldsymbol\mu_i)$. Kontribusi klaster $\mathbf{u}_i=\mathbf{D}_i^\top\mathbf{V}_i^{-1}(\mathbf{y}_i-\boldsymbol\mu_i)$ dijumlahkan menjadi $\mathbf{U}$, $\mathbf{D}_i^\top\mathbf{V}_i^{-1}\mathbf{D}_i$ dijumlahkan menjadi matriks informasi $\mathbf{I}$, dan $\mathbf{u}_i\mathbf{u}_i^\top$ dijumlahkan menjadi $\mathbf{M}$ (bagian tengah \textit{sandwich}). Faktor $\phi$ tidak dimasukkan ke $\mathbf{V}_i$ karena nilainya sama untuk semua klaster sehingga tidak mengubah akar $\mathbf{U}(\boldsymbol\beta)=\mathbf{0}$. Argumen \f{W} memungkinkan perhitungan yang sama dipakai pada skala internal ($\mathbf{Z}$) maupun skala asli ($\mathbf{X}$).
+
+\kode{85}{92}
+Baris 85 sampai 87 menentukan titik awal. Bawaannya, intersep diisi $\log(\sum y/\sum N)$, yaitu laju kasus rata-rata, dan koefisien lain nol. Bila pengguna memberi \f{start}, nilainya diubah ke skala internal dengan \f{solve(Tm, start)}.
+
+Baris 88 dan 89 menghitung komponen di titik awal dan membentuk matriks awal $\mathbf{H}_0=(\mathbf{I}/\mathrm{sc})^{-1}$. Ini satu-satunya saat fungsi membalik matriks informasi, kecuali saat \textit{reset} di baris 105. Baris 91 mencatat iterasi ke-0 ke data frame \f{jejak}, dan baris 92 menyiapkan penghitung iterasi, status, dan penanda \textit{reset}.
+
+\kode{94}{113}
+Ini inti metode Quasi-Newton. Baris 95 dan 96 adalah syarat berhenti: konvergen bila $\max|\mathbf{U}|\le$ \f{tol} (status 0), atau berhenti bila iterasi sudah mencapai \f{maxit} (status 1). Baris 97 menghitung arah $\mathbf{d}=\mathbf{H}\mathbf{U}$, dan baris 98 membatasi elemen arah maksimal 5 agar langkah tidak terlalu jauh saat titik awal jauh dari solusi.
+
+Baris 99 sampai 104 adalah pencarian panjang langkah (\textit{backtracking}). Panjang langkah $a$ dimulai dari 1 lalu dibagi dua, paling banyak 40 kali, sampai $\|\mathbf{U}_{\text{baru}}\|^2\le(1-10^{-4}a)\|\mathbf{U}\|^2$. Baris 105 menangani kegagalan pertama dengan me-\textit{reset} $\mathbf{H}$ ke invers informasi di titik saat itu lalu mencoba lagi. Bila gagal lagi, baris 106 menghentikan iterasi dengan status 2.
+
+Baris 108 sampai 110 adalah pembaruan Broyden. Dengan $\mathbf{s}=a\mathbf{d}$ dan $\mathbf{y}=-(\mathbf{U}_{\text{baru}}-\mathbf{U})$, matriks diperbarui menjadi $\mathbf{H}+(\mathbf{s}-\mathbf{H}\mathbf{y})\mathbf{s}^\top\mathbf{H}/(\mathbf{s}^\top\mathbf{H}\mathbf{y})$. Pembaruan dilewati bila penyebutnya hampir nol. Baris 111 dan 112 memindahkan $\mathbf{g}$, $\mathbf{U}$, dan penghitung iterasi ke nilai baru, lalu mencatat $\max|\mathbf{U}|$, panjang langkah, dan $\alpha$ ke \f{jejak}.
+
+\kode{115}{129}
+Baris 115 mengembalikan parameter ke skala asli, $\boldsymbol\beta=\mathbf{T}\mathbf{g}$. Baris 116 menghitung ulang komponen dengan \f{W = X} supaya $\mathbf{I}$ dan $\mathbf{M}$ berada pada skala asli. Baris 117 sampai 119 membentuk matriks kovarians \textit{sandwich} $\mathbf{I}^{-1}\mathbf{M}\mathbf{I}^{-1}$, galat baku robust, dan galat baku naif $\sqrt{\mathrm{diag}(\mathbf{I}^{-1})\,\phi}$. Baris 120 menerjemahkan status menjadi pesan.
+
+Baris 121 sampai 124 menyusun tabel hasil: estimasi, galat baku robust, statistik $z=\hat\beta/\mathrm{SE}$, nilai-$p$ dari distribusi normal, \textit{rate ratio} $\exp(\hat\beta)$, dan interval 95\% $\exp(\hat\beta\pm1{,}96\,\mathrm{SE})$. Baris 125 sampai 129 mengumpulkan semua hasil ke dalam satu list.
+
+\kode{130}{141}
+Bila \f{cetak = TRUE}, fungsi mencetak keterangan model, status, jumlah iterasi, $\max|\mathbf{U}|$, $\alpha$, $\phi$, dan waktu, lalu tabel hasil (baris 130 sampai 135). Bila \f{simpan = TRUE}, tabel hasil dan jejak iterasi ditulis ke subfolder hasil dengan nama yang memuat jenis korelasi kerja (baris 136 sampai 139). Hasil dikembalikan dengan \f{invisible()} supaya tidak tercetak dua kali saat fungsi dipanggil tanpa disimpan ke objek.
+
+\subsection{estimasi\_bootstrap()}
+Fungsi ini menaksir ulang model pada $B$ sampel bootstrap klaster. Setiap sampel berisi $G$ wilayah yang diambil acak dengan pengembalian, dan setiap wilayah membawa ketiga barisnya. Dengan cara ini korelasi antartahun di dalam wilayah tetap terjaga. Simpangan baku estimasi replikasi menjadi galat baku bootstrap, dan kuantil 2,5\% dan 97,5\% menjadi interval persentil.
+
+\begin{io}{Input}
+\f{formula}, \f{data}, \f{id} & Sama dengan \f{estimasi\_quasi\_newton()}.\\
+\f{B} & Jumlah replikasi bootstrap. Bawaan 999.\\
+\f{seed} & \textit{Seed} acak supaya hasil bisa diulang. Bawaan 7007.\\
+\f{...} & Argumen tambahan yang diteruskan ke \f{estimasi\_quasi\_newton()}, misalnya \f{corstr}, \f{tol}, atau \f{maxit}.\\
+\f{penuh} & Hasil \f{estimasi\_quasi\_newton()} pada data lengkap. Bila \f{NULL}, fungsi memasang model penuh sendiri.\\
+\f{simpan}, \f{cetak} & Sama dengan \f{estimasi\_quasi\_newton()}.\\
+\end{io}
+
+\begin{io}{Output (list)}
+\f{tabel} & Per koefisien: \f{estimasi\_penuh}, \f{rerata\_boot}, \f{bias\_boot}, \f{se\_boot}, \f{ci\_bawah}, \f{ci\_atas}.\\
+\f{estimates} & Matriks $B\times p$ berisi estimasi tiap replikasi (\f{NA} bila gagal).\\
+\f{n\_sukses}, \f{n\_gagal} & Jumlah replikasi yang konvergen dan yang gagal.\\
+\f{B}, \f{seed}, \f{G}, \f{waktu} & Pengaturan yang dipakai, jumlah klaster, dan lama proses.\\
+\end{io}
+
+\begin{contoh}
+bt <- estimasi_bootstrap(model, data, id = "kode_kabupaten_kota",
+                         B = 999, seed = 7007, corstr = "independence", simpan = TRUE)
+bt$tabel
+\end{contoh}
+\keluaran{boot.txt}
+
+\kode{151}{166}
+Baris 153 sampai 157 mencatat waktu, memasang model penuh bila belum diberikan, mengambil $\hat{\boldsymbol\beta}$, dan membentuk daftar baris per klaster. Baris 158 menyiapkan matriks $B\times p$ berisi \f{NA}, dan baris 159 mengatur \textit{seed}.
+
+Di dalam perulangan (baris 160 sampai 166), \f{sample(G, G, replace = TRUE)} memilih nomor klaster dengan pengembalian, lalu semua baris klaster terpilih digabung menjadi data replikasi. Baris 163 memberi id baru 1 sampai $G$ pada data replikasi. Langkah ini penting untuk GEE: wilayah yang terambil dua kali harus menjadi dua klaster terpisah, bukan satu klaster berisi enam baris. Model kemudian dipasang ulang dengan \f{.fit\_ulang()}, dan estimasinya disimpan bila berhasil.
+
+\kode{167}{185}
+Baris 167 memilih replikasi yang berhasil. Baris 168 sampai 172 menghitung rata-rata replikasi, bias (rata-rata replikasi dikurangi estimasi penuh), galat baku bootstrap (simpangan baku replikasi), dan interval persentil 95\%. Sisa fungsi mengumpulkan hasil, mencetak ringkasan, dan menyimpan \f{hasil\_bootstrap.csv} serta \f{replikasi\_bootstrap.csv} bila diminta.
+
+\subsection{estimasi\_jackknife()}
+Fungsi ini memasang model $G$ kali, setiap kali tanpa satu wilayah. Dengan $T$ estimasi penuh dan $T_{(-i)}$ estimasi tanpa wilayah $i$, \textit{pseudo-value} $T_i=G\,T-(G-1)\,T_{(-i)}$ dipakai untuk menghitung estimasi jackknife, galat baku, bias, dan interval kepercayaan. Matriks $T_{(-i)}$ juga menunjukkan wilayah mana yang paling mengubah estimasi.
+
+\begin{io}{Input}
+\f{formula}, \f{data}, \f{id} & Sama dengan \f{estimasi\_quasi\_newton()}.\\
+\f{...} & Argumen tambahan yang diteruskan ke \f{estimasi\_quasi\_newton()}.\\
+\f{penuh} & Hasil model penuh. Bila \f{NULL}, fungsi memasang model penuh sendiri.\\
+\f{simpan}, \f{cetak} & Sama dengan \f{estimasi\_quasi\_newton()}.\\
+\end{io}
+
+\begin{io}{Output (list)}
+\f{tabel} & Per koefisien: \f{estimasi\_penuh}, \f{estimasi\_jack}, \f{bias\_jack}, \f{se\_jack}, \f{ci\_bawah}, \f{ci\_atas}.\\
+\f{estimates} & Matriks $G\times p$ berisi $T_{(-i)}$; nama baris adalah kode wilayah yang dihapus.\\
+\f{pseudo} & Matriks \textit{pseudo-value}.\\
+\f{n\_sukses}, \f{n\_gagal}, \f{G}, \f{waktu} & Jumlah fit berhasil dan gagal, jumlah klaster, dan lama proses.\\
+\end{io}
+
+\begin{contoh}
+jk <- estimasi_jackknife(model, data, id = "kode_kabupaten_kota",
+                         corstr = "independence", simpan = TRUE)
+jk$tabel
+head(jk$estimates)
+\end{contoh}
+\keluaran{jack.txt}
+
+\kode{187}{197}
+Bagian awal sama dengan bootstrap: mencatat waktu, memasang model penuh bila perlu, dan membentuk daftar baris per klaster. Baris 193 menyiapkan matriks $G\times p$ dengan nama baris berupa kode wilayah. Perulangan di baris 194 sampai 197 menghapus seluruh baris satu wilayah (tiga tahun), memasang ulang model dengan estimasi penuh sebagai titik awal cadangan, lalu menyimpan hasilnya.
+
+\kode{198}{219}
+Baris 199 menghitung \textit{pseudo-value} untuk semua wilayah. Baris 200 dan 201 menghitung estimasi jackknife (rata-rata \textit{pseudo-value}) dan galat baku $\sqrt{\sum_i(T_i-\bar T)^2/\{G(G-1)\}}$, memakai replikasi yang berhasil saja. Baris 202 sampai 205 menyusun tabel dengan bias = estimasi jackknife dikurangi estimasi penuh (konvensi Praktikum 12) dan interval $\bar T\pm t_{0{,}975;\,G-1}\,\mathrm{SE}$. Sisa fungsi mencetak hasil dan menyimpan \f{hasil\_jackknife.csv} serta \f{replikasi\_jackknife.csv}.
+
+\subsection{perbandingan\_estimasi()}
+Fungsi ini menjalankan ketiga metode dengan pengaturan yang sama dan menaruh hasilnya berdampingan. Model penuh hanya dipasang sekali, lalu hasilnya dipakai ulang oleh bootstrap dan jackknife, sehingga ketiga metode berangkat dari estimasi yang sama. Rasio galat baku bootstrap dan jackknife terhadap galat baku \textit{sandwich} menunjukkan seberapa jauh galat baku \textit{sandwich} meremehkan ketidakpastian bila jumlah klaster sedikit.
+
+\begin{io}{Input}
+\f{formula}, \f{data}, \f{id} & Sama dengan \f{estimasi\_quasi\_newton()}.\\
+\f{B}, \f{seed} & Diteruskan ke \f{estimasi\_bootstrap()}. Bawaan 999 dan 7007.\\
+\f{...} & Diteruskan ke ketiga fungsi, misalnya \f{corstr}.\\
+\f{simpan}, \f{cetak} & Diteruskan ke ketiga fungsi; tabel perbandingan juga disimpan bila \f{simpan = TRUE}.\\
+\end{io}
+
+\begin{io}{Output (list)}
+\f{tabel} & Per koefisien: \f{quasi\_newton}, \f{se\_sandwich}, \f{bootstrap}, \f{se\_bootstrap}, \f{jackknife}, \f{se\_jackknife}, \f{rasio\_se\_boot}, \f{rasio\_se\_jack}.\\
+\f{ringkas} & Per metode: jumlah fit berhasil, total fit, dan waktu (detik).\\
+\f{quasi\_newton}, \f{bootstrap}, \f{jackknife} & Hasil lengkap dari ketiga fungsi.\\
+\end{io}
+
+\begin{contoh}
+banding <- perbandingan_estimasi(model, data, id = "kode_kabupaten_kota",
+                                 B = 999, seed = 7007, corstr = "independence",
+                                 simpan = TRUE)
+banding$tabel
+banding$ringkas
+\end{contoh}
+\keluaran{banding.txt}
+
+\kode{221}{246}
+Baris 223 sampai 225 memanggil \f{estimasi\_quasi\_newton()}, lalu \f{estimasi\_bootstrap()} dan \f{estimasi\_jackknife()} dengan \f{penuh = qn}. Baris 226 sampai 231 menyusun tabel perbandingan estimasi dan galat baku ketiga metode, ditambah rasio galat baku resampling terhadap galat baku \textit{sandwich}. Baris 232 sampai 235 meringkas jumlah fit yang berhasil dan waktu tiap metode. Sisanya mencetak kedua tabel, menyimpannya bila diminta, dan mengembalikan semua hasil.
+
+\subsection{Fungsi Pendukung}
+\subsubsection*{baca\_data()}
+Input: \f{csv}, lokasi file data. Output: data frame 81 baris yang siap dipakai semua fungsi lain.
+\begin{contoh}
+data <- baca_data(lokasi_data)
+head(data[, c("kode_kabupaten_kota", "tahun", "jumlah_kasus", "jumlah_penduduk",
+              "z_kep", "z_air", "z_san")], 4)
+\end{contoh}
+\keluaran{data.txt}
+\kode{19}{29}
+Baris 20 membaca CSV dengan kode wilayah sebagai teks. Baris 21 mengurutkan baris menurut wilayah lalu tahun, karena fungsi GEE menganggap baris satu klaster berurutan. Baris 22 menjadikan tahun faktor dengan 2022 sebagai kategori acuan. Baris 23 sampai 26 membuat tiga prediktor terstandardisasi (log kepadatan, akses air minum layak, akses sanitasi layak) dengan rata-rata dan simpangan baku 81 baris, sehingga koefisiennya dibaca per satu simpangan baku.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsubsection*{.fit\_ulang()}
+Input: formula, data replikasi \f{d}, \f{id}, dan titik awal cadangan \f{awal}. Output: vektor koefisien bila konvergen, atau \f{NULL} bila gagal.
+\kode{143}{149}
+Fungsi ini dipakai oleh bootstrap dan jackknife. Model pertama-tama dipasang dari titik awal bawaan tanpa mencetak apa pun. Bila error atau tidak konvergen, model dicoba sekali lagi dari estimasi data penuh. Bila masih gagal, replikasi dicatat sebagai gagal (\f{NULL}) dan tidak dipakai dalam ringkasan.
+
+\subsection{Bagian Analisis}
+Bagian ini bukan fungsi. Bagian ini berjalan otomatis saat script di-\f{source()} dan memanggil fungsi-fungsi di atas secara berurutan.
+
+\kode{248}{262}
+Data dibaca, nama kolom klaster ditetapkan, dan model utama ditulis: jumlah kasus menurut tahun, log kepadatan, akses air minum layak, dan akses sanitasi layak (ketiganya terstandardisasi), dengan \textit{offset} log jumlah penduduk. Langkah 1 memasang model dengan korelasi \textit{independence}. Langkah 2 sampai 4 menjalankan bootstrap, jackknife, dan perbandingan.
+
+\kode{264}{275}
+Langkah 5 menguji algoritma dengan lima skenario: pengaturan bawaan, titik awal nol, titik awal jauh (intersep $-5$ dan koefisien lain 1), toleransi longgar $10^{-4}$, dan batas tiga iterasi. Untuk tiap skenario dicatat status, jumlah iterasi, $\max|\mathbf{U}|$, selisih koefisien terbesar dari hasil bawaan, dan waktu. Tabelnya disimpan ke \f{hasil\_eksperimen.csv}.
+\keluaran{eks.txt}
+
+\kode{277}{281}
+Grafik $\max|\mathbf{U}|$ terhadap iterasi dibuat dengan sumbu-$y$ logaritmik dan garis putus-putus pada batas toleransi, lalu disimpan sebagai \f{konvergensi\_quasi\_newton.png}.
+
+\kode{283}{298}
+Koefisien dan galat baku sandwich dibandingkan dengan \f{geeglm()}. Koefisien juga dibandingkan dengan MLE Poisson dari \f{glm()}. Hasil per koefisien tersedia di \f{hasil/hasil\_validasi\_geeglm.csv}.
+\kode{300}{315}
+Langkah 7 membandingkan waktu komputasi fungsi buatan kelompok dengan paket R. Satu kali fit hanya memerlukan beberapa milidetik, sehingga satu pengukuran saja tidak stabil. Karena itu \f{median\_waktu()} menjalankan ekspresi yang sama sebanyak \f{ulang} = 100 kali dengan \f{Sys.time()} dan mengambil mediannya. Ekspresi dievaluasi di lingkungan pemanggil (\f{parent.frame()}) supaya variabel \f{cs} terbaca. Untuk tiap struktur korelasi diukur \f{estimasi\_quasi\_newton()} dan \f{geeglm()}; \f{glm()} hanya untuk \textit{independence}, karena MLE Poisson tidak memakai korelasi kerja.
+
+\kode{317}{334}
+Bootstrap dan jackknife diulang dengan \f{geeglm()}. \textit{Seed} 7007 dipasang ulang dan urutan \f{sample()} sama dengan di \f{estimasi\_bootstrap()}, sehingga 999 sampel ulangnya identik dengan sampel yang dipakai fungsi kelompok. Wilayah yang terambil dua kali juga diberi id klaster baru. Jackknife menghapus satu wilayah per replikasi seperti di \f{estimasi\_jackknife()}. Waktu keduanya dicatat sebagai total waktu.
+
+\kode{336}{349}
+Semua waktu digabung ke satu tabel: satu fit independen, bootstrap 999 replikasi, dan jackknife 27 replikasi, beserta rasio waktu fungsi kelompok terhadap \f{geeglm()}. Waktu bootstrap dan jackknife fungsi kelompok diambil dari hasil \f{perbandingan\_estimasi()} di langkah 2 sampai 4. Baris 344 sampai 347 juga memeriksa bahwa galat baku bootstrap dan jackknife dari \f{geeglm()} sama dengan hasil fungsi kelompok. Untuk jackknife dipakai rumus yang setara dengan rumus \textit{pseudo-value}, yaitu $\sqrt{\tfrac{G-1}{G}\sum_i(T_{(-i)}-\bar T_{(\cdot)})^2}$. Tabel disimpan ke \f{hasil\_waktu.csv}, lalu lokasi folder hasil dicetak.
+\keluaran{waktu.txt}
+Waktu fit dilaporkan sebagai median 100 pengukuran, sedangkan waktu bootstrap dan jackknife merupakan total seluruh replikasi. Nilainya bergantung pada komputer.
+
+\clearpage
+\section{Pembuat Script}
+{\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Nama & NPM & Tugas\\
+\midrule
+Febrianggi Caesar Immanuel & 140610240077 & Menulis \f{estimasi\_quasi\_newton()}.\\
+Muhammad Fadhli Alfarizi & 140610240061 & Menulis \f{estimasi\_bootstrap()} dan \f{.fit\_ulang()}.\\
+Bijan Ramadhan Aditri & 140610240093 & Menulis \f{estimasi\_jackknife()}.\\
+Gregorius Adiyatma Pradana & 140610240065 & Menulis \f{perbandingan\_estimasi()}, \f{baca\_data()}, serta bagian analisis, eksperimen, dan validasi dengan \f{geeglm()}.\\
+\bottomrule
+\end{tabularx}}
+
+\section{Referensi}
+\begin{list}{}{\leftmargin=1.27cm \itemindent=-1.27cm \itemsep=4pt \parsep=0pt}
+\item Badan Pusat Statistik Provinsi Jawa Barat. (2025). \textit{Provinsi Jawa Barat dalam angka 2025}. Bandung, Indonesia: BPS Provinsi Jawa Barat. \url{https://jabar.bps.go.id/id/publication/2025/02/28/d906b36c4b300ab77908dfe2/provinsi-jawa-barat-dalam-angka-2025.html}
+\item Dinas Kesehatan Provinsi Jawa Barat. (2022--2024). \textit{Profil kesehatan Provinsi Jawa Barat tahun 2022, 2023, dan 2024} (Tabel 72). Bandung, Indonesia: Dinas Kesehatan Provinsi Jawa Barat. \url{https://diskes.jabarprov.go.id/profilkesehatan}
+\item Efron, B., \& Hastie, T. (2016). \textit{Computer age statistical inference: Algorithms, evidence, and data science}. Cambridge, Inggris: Cambridge University Press. \url{https://hastie.su.domains/CASI/}
+\item Halekoh, U., Højsgaard, S., \& Yan, J. (2006). The R package geepack for generalized estimating equations. \textit{Journal of Statistical Software}, \textit{15}(2), 1--11. \url{https://doi.org/10.18637/jss.v015.i02}
+\item Højsgaard, S., Halekoh, U., \& Yan, J. (2025). \textit{geepack: Generalized estimating equation package} (Versi 1.3.13) [Paket R]. Wina, Austria: CRAN. \url{https://cran.r-project.org/package=geepack}
+\item Kochenderfer, M. J., \& Wheeler, T. A. (2019). \textit{Algorithms for optimization}. Cambridge, Amerika Serikat: MIT Press. \url{https://algorithmsbook.com/optimization/}
+\item Liang, K.-Y., \& Zeger, S. L. (1986). Longitudinal data analysis using generalized linear models. \textit{Biometrika}, \textit{73}(1), 13--22. \url{https://doi.org/10.1093/biomet/73.1.13}
+\item MacKinnon, J. G., Nielsen, M. Ø., \& Webb, M. D. (2023). Cluster-robust inference: A guide to empirical practice. \textit{Journal of Econometrics}, \textit{232}(2), 272--299. \url{https://pure.au.dk/ws/portalfiles/portal/391370322/1-s2.0-S0304407622000781-main.pdf}
+\item McCullagh, P., \& Nelder, J. A. (1989). \textit{Generalized linear models} (Edisi ke-2). London, Inggris: Chapman and Hall.
+\item Nocedal, J., \& Wright, S. J. (2006). \textit{Numerical optimization} (Edisi ke-2). New York, Amerika Serikat: Springer. \url{https://doi.org/10.1007/978-0-387-40065-5}
+\item R Core Team. (2024). \textit{R: A language and environment for statistical computing} (Versi 4.3.3) [Perangkat lunak]. Wina, Austria: R Foundation for Statistical Computing. \url{https://www.R-project.org/}
+\item Zeger, S. L., \& Liang, K.-Y. (1986). Longitudinal data analysis for discrete and continuous outcomes. \textit{Biometrics}, \textit{42}(1), 121--130. \url{https://doi.org/10.2307/2531248}
+\end{list}
+
+\end{document}
