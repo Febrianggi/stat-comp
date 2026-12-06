@@ -1,8 +1,8 @@
-PWD d:/Tugas Anggi/anggi/Obsidian/Project/09 Outputs/Codex/2026-11-29 GEE Topik 3/Kelompok_7
+PWD d:/Tugas Anggi/anggi/Repos/stat-comp
 INPUT c:/Users/ThinkPad/AppData/Roaming/TinyTeX/texmf.cnf
 INPUT c:/Users/ThinkPad/AppData/Roaming/TinyTeX/texmf-dist/web2c/texmf.cnf
 INPUT c:/Users/ThinkPad/AppData/Roaming/TinyTeX/texmf-var/web2c/xetex/xelatex.fmt
-INPUT d:/Tugas Anggi/anggi/Obsidian/Project/09 Outputs/Codex/2026-11-29 GEE Topik 3/Kelompok_7/Laporan_Kelompok 7.tex
+INPUT d:/Tugas Anggi/anggi/Repos/stat-comp/Laporan_Kelompok 7.tex
 OUTPUT Laporan_Kelompok 7.log
 INPUT c:/Users/ThinkPad/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/report.cls
 INPUT c:/Users/ThinkPad/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/report.cls
