@@ -4,6 +4,8 @@
 
 A regency/city panel analysis in West Java Province comparing whether access to proper drinking water or access to proper sanitation is more strongly and consistently associated with recorded Dengue Hemorrhagic Fever (DHF) case rates over 2022–2024. Modeling uses Poisson Generalized Estimating Equations (GEE) with a custom Quasi-Newton Broyden estimator implemented directly in R, validated against `geepack::geeglm()` and `stats::glm()`, and checked for inference consistency with cluster bootstrap and jackknife resampling.
 
+**Interactive dashboard:** https://febrianggi.github.io/stat-comp/dashboard/ (served from [`dashboard/index.html`](dashboard/index.html))
+
 **Key documents & data:** [Full Report (PDF)](laporan_script.pdf) · [Script Documentation (PDF)](dokumentasi_script.pdf) · [Dataset CSV](Data_Kelompok%207.csv) · [Data Dictionary](Kamus%20Data_Kelompok%207.csv) · [Changelog](CHANGELOG.md)
 
 ---
@@ -143,7 +145,31 @@ All **999/999** *bootstrap* replications and **27/27** *jackknife* fits of model
 
 ---
 
+## How to Read the Dashboard
+
+Use the control pill in the top right (**ID / EN** and the circular moon/sun theme toggle) to switch language and theme. The hero card summarizes the core Combined Model M3 contrast (Proper Sanitation IRR 0.779 vs Proper Drinking Water IRR 1.395 per 1 SD), and five analytical tabs organize the exploration:
+
+1. **Overview & Dengue Trends:** filter by **Year scope** (`2022–2024` or single year), **Region type** (Regencies or Cities), and **Highlight regency/city** to inspect any of the 27 regions alongside the 2022–2024 incidence trajectory chart, WASH and density scatter explorer, and clickable 27-region ranking bar chart.
+2. **GEE Models & IRR:** inspect the standardized log-scale IRR forest plot (single-predictor M1/M2 vs combined M3), dispersion-adjusted QIC comparison and formal magnitude equality test, the **Model M3 Associative Scenario Calculator (Practical Units)** with sliders and quick presets (`+10 pp Sanitation`, `+5.22 pp Water (1 SD)`), and the interactive `M0`–`M3` parameter table.
+3. **Resampling & Sensitivity:** explore all 999 cluster bootstrap replications (`Water vs Sanitation`, `|b| Difference`, `Density`), compare 95% confidence intervals across Sandwich ($t_{26}$), Bootstrap, and Jackknife, and inspect all 27 leave-one-cluster-out jackknife shifts sorted by **Sort by largest shift** or **Sort by BPS code**.
+4. **Quasi-Newton & Validation:** trace `max |U(beta)|` convergence across iterations 0–12 against the `1e-8` tolerance line, review the 5 starting-value/tolerance/iteration experiments, verify coefficient and standard error parity against `geepack::geeglm()` and `stats::glm()`, and compare runtimes.
+5. **Data Explorer:** search by region name or BPS code, filter by year or region type, sort all 81 panel observations, click any row to jump to its regional spotlight, and press **Download view as CSV** to export the filtered table.
+
+URL query parameters preserve the active language, tab, model, and selected region.
+
+---
+
 ## How to Reproduce the Analysis
+
+### Local Dashboard Server
+
+Because the dashboard loads `data/dashboard_data.json` via `fetch()`, serve the repository root over HTTP rather than opening HTML files directly (`file://`):
+
+```bash
+python -m http.server 8000
+```
+
+Open http://localhost:8000/dashboard/ (http://localhost:8000 redirects there automatically). Stop the server with `Ctrl+C`.
 
 ### Prerequisites
 
@@ -178,6 +204,8 @@ All **999/999** *bootstrap* replications and **27/27** *jackknife* fits of model
 
 | File / Folder | Description |
 |---|---|
+| `index.html` & `dashboard/` | Root redirect and interactive bilingual dashboard (`dashboard/index.html`, `styles.css`, `app.js`) |
+| `data/dashboard_data.json` | Verified JSON payload generated from `Data_Kelompok 7.csv` and `hasil/` outputs for the dashboard |
 | `Data_Kelompok 7.csv` | Balanced 81-row panel dataset (27 West Java regencies/cities, 2022–2024) |
 | `Kamus Data_Kelompok 7.csv` | Variable definitions, units, ranges, and data source notes |
 | `kelompok 7_script.R` | Core Quasi-Newton Broyden Poisson GEE implementation, cluster *bootstrap*, *jackknife*, and validation |

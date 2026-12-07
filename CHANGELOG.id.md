@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-07 — Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas](#2026-12-07-memperbarui-catatan-perubahan-dengan-daftar-isi-dan-penjelasan-berkas)
+- [2026-12-07 — Menambahkan dasbor interaktif dwibahasa GEE Poisson dan memperbarui dokumentasi](#2026-12-07-menambahkan-dasbor-interaktif-dwibahasa-gee-poisson-dan-memperbarui-dokumentasi)
+- [`a5ac091` · 2026-12-07 — Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas](#a5ac091-2026-12-07-memperbarui-catatan-perubahan-dengan-daftar-isi-dan-penjelasan-berkas)
 - [`4c2d454` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa dan README bahasa Inggris](#4c2d454-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-dan-readme-bahasa-inggris)
 - [`d4e3095` · 2026-11-29 — Menambahkan README bahasa Indonesia dan daftar kontributor](#d4e3095-2026-11-29-menambahkan-readme-bahasa-indonesia-dan-daftar-kontributor)
 - [`65d7eab` · 2026-11-29 — Mengganti nama berkas laporan dan skrip serta menyesuaikan analisis](#65d7eab-2026-11-29-mengganti-nama-berkas-laporan-dan-skrip-serta-menyesuaikan-analisis)
@@ -17,7 +18,32 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`018dda4` · 2026-11-29 — Menambahkan tautan berkas GitHub pada laporan dan dokumentasi skrip](#018dda4-2026-11-29-menambahkan-tautan-berkas-github-pada-laporan-dan-dokumentasi-skrip)
 - [`74c4c93` · 2026-11-29 — Unggahan awal skrip GEE Poisson DBD, dataset, keluaran, dan laporan](#74c4c93-2026-11-29-unggahan-awal-skrip-gee-poisson-dbd-dataset-keluaran-dan-laporan)
 
-## 2026-12-07: Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas
+## 2026-12-07: Menambahkan dasbor interaktif dwibahasa GEE Poisson dan memperbarui dokumentasi
+
+Membangun dasbor interaktif dwibahasa (Indonesia dan Inggris) bertema terang dan gelap yang dirancang khusus untuk epidemiologi WASH DBD Jawa Barat dan komputasi GEE Quasi-Newton dalam lima tab fokus analisis berbekal data JSON terverifikasi dari keluaran repositori, sekaligus mengisi hash commit `a5ac091` pada kedua catatan perubahan.
+
+### Ringkasan perubahan
+
+- **Dasbor interaktif 5 tab (`dashboard/index.html`, `dashboard/styles.css`, `dashboard/app.js`, `index.html`):** Menambahkan palet warna epidemiologi WASH (hijau sanitasi, biru air minum, merah vektor DBD, indigo Quasi-Newton), tajuk gelap dengan kartu fokus kontras IRR, tombol penukar bahasa/tema, serta lima tab analisis: Ringkasan & Tren DBD, Model GEE & IRR (termasuk kalkulator skenario praktis M3), Resampling & Sensitivitas (999 replikasi *bootstrap* dan 27 klaster *jackknife*), Quasi-Newton & Validasi, dan Penjelajah Data dengan ekspor CSV.
+- **Data dasbor terverifikasi (`data/dashboard_data.json`):** Menyusun seluruh 81 observasi panel, estimasi M0–M3 dan galat baku *sandwich*, 999 replikasi *bootstrap*, 27 pergeseran *jackknife*, jejak iterasi Broyden, eksperimen numerik, dan benchmark waktu langsung dari `Data_Kelompok 7.csv` serta folder `hasil/`.
+- **Pembaruan dokumentasi dan catatan perubahan (`README.md`, `README.id.md`, `CHANGELOG.md`, `CHANGELOG.id.md`):** Mendokumentasikan tautan dasbor, panduan membaca tiap tab, cara menjalankan server HTTP lokal, dan struktur repositori dalam dua bahasa, serta mengisi hash commit `a5ac091`.
+
+<details>
+<summary>Berkas berubah (9)</summary>
+
+- `M` `CHANGELOG.id.md` — Mengisi hash commit `a5ac091` dan menambahkan entri rilis dasbor berbahasa Indonesia
+- `M` `CHANGELOG.md` — Mengisi hash commit `a5ac091` dan menambahkan entri rilis dasbor berbahasa Inggris
+- `M` `README.id.md` — Menambahkan tautan dasbor interaktif, panduan membaca, cara menjalankan server lokal, dan pembaruan struktur repositori
+- `M` `README.md` — Menambahkan tautan dasbor interaktif, panduan membaca bahasa Inggris, perintah server lokal, dan pembaruan struktur repositori
+- `A` `dashboard/app.js` — Mengimplementasikan antarmuka dwibahasa, sinkronisasi tema/URL, grafik SVG interaktif, kalkulator skenario M3, dan ekspor CSV
+- `A` `dashboard/index.html` — Menambahkan struktur semantik dasbor 5 tab dengan kontrol aksesibel dan kartu fokus IRR
+- `A` `dashboard/styles.css` — Menambahkan sistem desain epidemiologi WASH mode terang/gelap serta tata letak responsif
+- `A` `data/dashboard_data.json` — Menambahkan payload JSON terverifikasi yang disusun dari `Data_Kelompok 7.csv` dan folder `hasil/`
+- `A` `index.html` — Menambahkan halaman pengalihan root ke `dashboard/` untuk GitHub Pages dan server HTTP lokal
+
+</details>
+
+## `a5ac091` (2026-12-07): Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas
 
 Merombak kedua catatan perubahan dwibahasa untuk mengisi commit `4c2d454` yang belum tercatat, menambahkan daftar isi yang dapat diklik, memperluas penjelasan setiap commit dengan ringkasan naratif dan poin perubahan, serta memberi keterangan pada tiap berkas.
 

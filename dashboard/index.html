@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEE Poisson DBD Jawa Barat (2022–2024) | Air Minum vs Sanitasi</title>
+<meta name="description" content="Dasbor interaktif perbandingan asosiasi akses air minum layak dan akses sanitasi layak dengan laju DBD di 27 kabupaten/kota Jawa Barat (2022–2024) menggunakan GEE Poisson Quasi-Newton Broyden.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230E1D1B%27/%3E%3Cline x1=%2716%27 y1=%276%27 x2=%2716%27 y2=%2726%27 stroke=%27%236D8B84%27 stroke-width=%271.5%27 stroke-dasharray=%272 2%27/%3E%3Cline x1=%277%27 y1=%2711%27 x2=%2715%27 y2=%2711%27 stroke=%27%2334D399%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%273%27 fill=%27%2334D399%27/%3E%3Cline x1=%2717%27 y1=%2721%27 x2=%2725%27 y2=%2721%27 stroke=%27%234EAEEB%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2721%27 cy=%2721%27 r=%273%27 fill=%27%234EAEEB%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Sans:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content" data-i18n="skip_link">Loncat ke konten utama</a>
+
+<div class="utility-dock">
+  <div class="wrap topbar">
+    <div class="brand-group">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32">
+          <rect width="32" height="32" rx="7" fill="#132A27"/>
+          <line x1="16" y1="5" x2="16" y2="27" stroke="#6E948C" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <line x1="6" y1="11.5" x2="15" y2="11.5" stroke="#34D399" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="10.5" cy="11.5" r="3" fill="#34D399"/>
+          <line x1="17" y1="20.5" x2="26" y2="20.5" stroke="#54B4F0" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="21.5" cy="20.5" r="3" fill="#54B4F0"/>
+        </svg>
+      </span>
+      <div>
+        <span class="brand" data-i18n="brand_title">GEE Poisson DBD Jawa Barat</span>
+        <span class="brand-sub" data-i18n="brand_sub">27 Kabupaten/Kota (2022–2024) · Quasi-Newton Broyden</span>
+      </div>
+    </div>
+
+    <div class="toggles">
+      <div class="control-pill">
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="id" aria-pressed="true">ID</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Ganti tema gelap atau terang">
+          <span class="theme-icons" aria-hidden="true">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="masthead">
+  <svg class="mast-backdrop" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="epi-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+        <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(162,209,198,0.065)" stroke-width="1"/>
+      </pattern>
+      <linearGradient id="wave-red" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F26D5B" stop-opacity="0.06"/>
+        <stop offset="60%" stop-color="#F26D5B" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#F26D5B" stop-opacity="0.04"/>
+      </linearGradient>
+      <linearGradient id="wave-green" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#34D399" stop-opacity="0.05"/>
+        <stop offset="50%" stop-color="#34D399" stop-opacity="0.20"/>
+        <stop offset="100%" stop-color="#54B4F0" stop-opacity="0.16"/>
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="420" fill="url(#epi-grid)"/>
+    <path d="M0 290 C 260 270, 420 330, 680 250 C 920 175, 1140 120, 1440 155 L 1440 420 L 0 420 Z" fill="url(#wave-red)"/>
+    <path d="M0 320 C 310 350, 560 295, 860 315 C 1100 330, 1280 265, 1440 280 L 1440 420 L 0 420 Z" fill="url(#wave-green)"/>
+    <path d="M0 290 C 260 270, 420 330, 680 250 C 920 175, 1140 120, 1440 155" fill="none" stroke="rgba(242,109,91,0.34)" stroke-width="1.5"/>
+    <path d="M0 320 C 310 350, 560 295, 860 315 C 1100 330, 1280 265, 1440 280" fill="none" stroke="rgba(52,211,153,0.32)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 data-i18n="hero_title">Air Minum Layak vs Sanitasi Layak pada Laju DBD Jawa Barat</h1>
+      <p class="hero-lead" data-i18n="hero_lead">Analisis panel 27 kabupaten/kota (2022–2024, 81 observasi) menggunakan GEE Poisson dengan estimasi Quasi-Newton Broyden, bootstrap klaster 999 replikasi, dan jackknife hapus-satu-klaster.</p>
+      <div class="hero-links">
+        <a class="hero-btn hero-btn-primary" href="../laporan_script.pdf" target="_blank" rel="noopener noreferrer" data-i18n="link_report">Laporan Lengkap (PDF)</a>
+        <a class="hero-btn hero-btn-ghost" href="https://github.com/Febrianggi/stat-comp" target="_blank" rel="noopener noreferrer" data-i18n="link_repo">Repositori GitHub</a>
+        <a class="hero-btn hero-btn-ghost" href="../dokumentasi_script.pdf" target="_blank" rel="noopener noreferrer" data-i18n="link_docs">Dokumentasi Skrip</a>
+      </div>
+    </div>
+
+    <aside class="hero-focal" aria-label="Ringkasan IRR Model Gabungan M3">
+      <div class="focal-head">
+        <span class="focal-title" data-i18n="focal_title">Model Gabungan M3: IRR per 1 SD</span>
+        <span class="focal-tag" data-i18n="focal_tag">IK 95% (t26)</span>
+      </div>
+      <div class="focal-pair">
+        <div class="focal-metric is-san">
+          <div class="focal-row">
+            <span class="dot dot-san"></span>
+            <span class="focal-name" data-i18n="lbl_sanitation">Sanitasi Layak (Z3)</span>
+          </div>
+          <div class="focal-val">0.779 <span class="focal-pct">(-22.1%)</span></div>
+          <div class="focal-sub" data-i18n="focal_san_sub">p &lt; 0.001 · Konsisten di 3 metode</div>
+        </div>
+        <div class="focal-metric is-wat">
+          <div class="focal-row">
+            <span class="dot dot-wat"></span>
+            <span class="focal-name" data-i18n="lbl_water">Air Minum Layak (Z2)</span>
+          </div>
+          <div class="focal-val">1.395 <span class="focal-pct">(+39.5%)</span></div>
+          <div class="focal-sub" data-i18n="focal_wat_sub">p = 0.025 · Sensitif pada jackknife</div>
+        </div>
+      </div>
+      <div class="focal-axis" id="hero-irr-svg" aria-hidden="true"></div>
+      <p class="focal-foot" data-i18n="focal_foot">Per +10 poin persen sanitasi layak berasosiasi dengan laju DBD 0.854x (-14.6%). Validasi terhadap geeglm: selisih maks 1.18e-8.</p>
+    </aside>
+  </div>
+</header>
+
+<nav class="tab-shell" aria-label="Fokus analisis">
+  <div class="wrap">
+    <div class="tablist" role="tablist" id="main-tablist">
+      <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">
+        <span class="tab-dot dot-dng"></span>
+        <span data-i18n="tab_overview">Ringkasan &amp; Tren DBD</span>
+      </button>
+      <button type="button" role="tab" id="tab-models" aria-controls="panel-models" aria-selected="false" data-tab="models">
+        <span class="tab-dot dot-san"></span>
+        <span data-i18n="tab_models">Model GEE &amp; IRR</span>
+      </button>
+      <button type="button" role="tab" id="tab-resampling" aria-controls="panel-resampling" aria-selected="false" data-tab="resampling">
+        <span class="tab-dot dot-wat"></span>
+        <span data-i18n="tab_resampling">Resampling &amp; Sensitivitas</span>
+      </button>
+      <button type="button" role="tab" id="tab-computation" aria-controls="panel-computation" aria-selected="false" data-tab="computation">
+        <span class="tab-dot dot-cmp"></span>
+        <span data-i18n="tab_computation">Quasi-Newton &amp; Validasi</span>
+      </button>
+      <button type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" data-tab="data">
+        <span class="tab-dot dot-ink"></span>
+        <span data-i18n="tab_data">Penjelajah Data</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content" class="wrap main-wrap">
+  <div id="state-banner" class="state-banner" role="status" aria-live="polite">
+    <p data-i18n="loading_text">Memuat data analisis GEE Poisson Jawa Barat...</p>
+  </div>
+
+  <!-- TAB 1: OVERVIEW & TRENDS -->
+  <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" class="tab-panel" hidden>
+    <div class="toolbar">
+      <div class="ctrl">
+        <label for="ov-year" data-i18n="ctrl_year">Periode tahun</label>
+        <select id="ov-year">
+          <option value="all" data-i18n="opt_all_years">Semua (2022–2024)</option>
+          <option value="2022">2022</option>
+          <option value="2023">2023</option>
+          <option value="2024">2024</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label for="ov-type" data-i18n="ctrl_type">Tipe wilayah</label>
+        <select id="ov-type">
+          <option value="all" data-i18n="opt_all_types">Semua (27 wilayah)</option>
+          <option value="Kabupaten" data-i18n="opt_kab">Kabupaten (18)</option>
+          <option value="Kota" data-i18n="opt_kota">Kota (9)</option>
+        </select>
+      </div>
+      <div class="ctrl ctrl-grow">
+        <label for="ov-region" data-i18n="ctrl_region">Sorot kabupaten/kota</label>
+        <select id="ov-region"></select>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="ov-kpis"></div>
+
+    <div class="spotlight-card" id="region-spotlight"></div>
+
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-i18n="chart_trend_title">Lintasan Laju DBD 2022–2024</h2>
+            <p class="card-sub" data-i18n="chart_trend_sub">24 dari 27 wilayah mengikuti pola turun di 2023 lalu melonjak pada 2024. Klik garis wilayah untuk menyorot.</p>
+          </div>
+          <div class="legend-inline">
+            <span><i class="swatch sw-dng"></i><span data-i18n="leg_prov">Jawa Barat</span></span>
+            <span><i class="swatch sw-wat"></i><span data-i18n="leg_sel">Wilayah terpilih</span></span>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-trajectory"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-i18n="chart_scatter_title">Hubungan Indikator WASH, Kepadatan, dan Laju DBD</h2>
+            <p class="card-sub" data-i18n="chart_scatter_sub">81 observasi panel diberi warna per tahun. Korelasi air dengan log kepadatan mencapai r = 0.620 (VIF maks 2.17).</p>
+          </div>
+          <div class="seg-compact" role="group" aria-label="Pilihan sumbu sebaran">
+            <button type="button" data-scatter="san_rate" aria-pressed="true" data-i18n="sc_san">Sanitasi vs Laju</button>
+            <button type="button" data-scatter="wat_rate" aria-pressed="false" data-i18n="sc_wat">Air vs Laju</button>
+            <button type="button" data-scatter="den_wat" aria-pressed="false" data-i18n="sc_den">Kepadatan vs Air</button>
+            <button type="button" data-scatter="wat_san" aria-pressed="false" data-i18n="sc_ws">Air vs Sanitasi</button>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-scatter"></div>
+        <div class="diag-strip" id="corr-strip"></div>
+      </article>
+    </div>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2 data-i18n="chart_rank_title">Peringkat 27 Kabupaten/Kota Jawa Barat</h2>
+          <p class="card-sub" data-i18n="chart_rank_sub">Klik batang wilayah untuk membuka profil lengkap dan sensitivitas jackknife di kartu sorotan atas.</p>
+        </div>
+        <div class="seg-compact" role="group" aria-label="Metrik peringkat">
+          <button type="button" data-rank="rate" aria-pressed="true" data-i18n="rk_rate">Laju / 100rb</button>
+          <button type="button" data-rank="cases" aria-pressed="false" data-i18n="rk_cases">Total Kasus</button>
+          <button type="button" data-rank="sanitation" aria-pressed="false" data-i18n="rk_san">Sanitasi (%)</button>
+          <button type="button" data-rank="water" aria-pressed="false" data-i18n="rk_wat">Air Minum (%)</button>
+        </div>
+      </div>
+      <div class="chart-box" id="chart-ranking"></div>
+    </article>
+  </section>
+
+  <!-- TAB 2: GEE MODELS & IRR -->
+  <section id="panel-models" role="tabpanel" aria-labelledby="tab-models" class="tab-panel" hidden>
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-i18n="forest_title">Forest Plot IRR per 1 Simpangan Baku (Skala Log)</h2>
+            <p class="card-sub" data-i18n="forest_sub">Saat masuk terpisah (M1, M2) asosiasi lemah; saat digabung (M3) kedua indikator menguat ke arah berlawanan.</p>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-forest"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-i18n="qic_title">Kecocokan Model (QIC Terkoreksi Dispersi) &amp; Uji Besaran</h2>
+            <p class="card-sub" data-i18n="qic_sub">Penambahan sanitasi menurunkan delta QIC/phi lebih besar (8.43) dibanding air minum (12.37), dengan M3 terbaik (0.00).</p>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-qic"></div>
+        <div class="insight-box" id="magnitude-box"></div>
+      </article>
+    </div>
+
+    <article class="card sim-card">
+      <div class="card-head">
+        <div>
+          <h2 data-i18n="sim_title">Kalkulator Implikasi Asosiatif Model M3 (Satuan Praktis)</h2>
+          <p class="card-sub" data-i18n="sim_sub">Hitung perubahan laju DBD relatif yang tersirat oleh koefisien M3 untuk perubahan akses sanitasi, akses air minum, dan kepadatan penduduk. Bersifat asosiatif, bukan prediksi kausal.</p>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="pill-btn" data-preset="san10" data-i18n="pre_san10">+10 pp Sanitasi</button>
+          <button type="button" class="pill-btn" data-preset="wat5" data-i18n="pre_wat5">+5.22 pp Air (1 SD)</button>
+          <button type="button" class="pill-btn" data-preset="reset" data-i18n="pre_reset">Reset</button>
+        </div>
+      </div>
+      <div class="sim-grid">
+        <div class="sim-controls">
+          <div class="slider-group">
+            <div class="slider-label">
+              <label for="sl-san" data-i18n="sl_san_lbl">Perubahan akses sanitasi layak</label>
+              <output id="out-san" class="mono-val">+10.0 pp</output>
+            </div>
+            <input type="range" id="sl-san" min="-20" max="20" step="0.5" value="10">
+            <span class="slider-hint" data-i18n="sl_san_hint">1 SD = 15.81 poin persen (beta = -0.2498)</span>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <label for="sl-wat" data-i18n="sl_wat_lbl">Perubahan akses air minum layak</label>
+              <output id="out-wat" class="mono-val">0.0 pp</output>
+            </div>
+            <input type="range" id="sl-wat" min="-10" max="10" step="0.5" value="0">
+            <span class="slider-hint" data-i18n="sl_wat_hint">1 SD = 5.22 poin persen (beta = +0.3332)</span>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <label for="sl-den" data-i18n="sl_den_lbl">Faktor kepadatan penduduk</label>
+              <output id="out-den" class="mono-val">1.00x</output>
+            </div>
+            <input type="range" id="sl-den" min="0.5" max="3.0" step="0.05" value="1.0">
+            <span class="slider-hint" data-i18n="sl_den_hint">1 SD log kepadatan = 3.03x lipat (beta = +0.2511)</span>
+          </div>
+        </div>
+        <div class="sim-result" id="sim-output"></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2 data-i18n="coef_table_title">Tabel Koefisien Estimasi GEE Poisson</h2>
+          <p class="card-sub" id="model-formula-line"></p>
+        </div>
+        <div class="seg-compact" role="group" aria-label="Pilih model GEE">
+          <button type="button" data-model="M0" aria-pressed="false">M0</button>
+          <button type="button" data-model="M1" aria-pressed="false">M1</button>
+          <button type="button" data-model="M2" aria-pressed="false">M2</button>
+          <button type="button" data-model="M3" aria-pressed="true">M3</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="model-table-wrap"></div>
+    </article>
+  </section>
+
+  <!-- TAB 3: RESAMPLING & SENSITIVITY -->
+  <section id="panel-resampling" role="tabpanel" aria-labelledby="tab-resampling" class="tab-panel" hidden>
+    <div class="kpi-grid" id="rs-kpis"></div>
+
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-i18n="boot_title">Distribusi 999 Replikasi Bootstrap Klaster</h2>
+            <p class="card-sub" data-i18n="boot_sub">Seluruh 999/999 replikasi (seed = 7007) konvergen. Sanitasi negatif pada 98.8% sampel ulang; air positif pada 99.3%.</p>
+          </div>
+          <div class="seg-compact" role="group" aria-label="Variabel bootstrap">
+            <button type="button" data-boot="both" aria-pressed="true" data-i18n="bt_both">Air vs Sanitasi</button>
+            <button type="button" data-boot="d_abs" aria-pressed="false" data-i18n="bt_diff">Selisih |b|</button>
+            <button type="button" data-boot="z_kep" aria-pressed="false" data-i18n="bt_kep">Kepadatan</button>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-bootstrap"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-i18n="ci_title">Perbandingan Interval Kepercayaan 95% (3 Metode)</h2>
+            <p class="card-sub" data-i18n="ci_sub">Sanitasi tetap signifikan di ketiga metode. Interval jackknife untuk air minum [-0.050, 0.643] memotong nol.</p>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-ci-compare"></div>
+      </article>
+    </div>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2 data-i18n="jack_title">Sensitivitas Jackknife Hapus-Satu-Klaster (27 Kabupaten/Kota)</h2>
+          <p class="card-sub" data-i18n="jack_sub">Setiap titik menunjukkan estimasi beta saat satu kabupaten/kota dikeluarkan. Sanitasi rapat di bawah nol (-0.288 s.d. -0.215); air melonjak saat Kab. Garut dihapus.</p>
+        </div>
+        <div class="seg-compact" role="group" aria-label="Urutan jackknife">
+          <button type="button" data-jacksort="influence" aria-pressed="true" data-i18n="jk_inf">Urut pengaruh terbesar</button>
+          <button type="button" data-jacksort="code" aria-pressed="false" data-i18n="jk_code">Urut kode BPS</button>
+        </div>
+      </div>
+      <div class="chart-box" id="chart-jackknife"></div>
+    </article>
+
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-i18n="se_table_title">Galat Baku &amp; Bias: Sandwich, Bootstrap, Jackknife</h2>
+            <p class="card-sub" data-i18n="se_table_sub">Perbandingan kestabilan inferensi klaster kecil (G = 27) pada Model M3.</p>
+          </div>
+        </div>
+        <div class="table-wrap" id="resampling-table-wrap"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-i18n="top_inf_title">5 Wilayah Paling Berpengaruh (Jackknife)</h2>
+            <p class="card-sub" data-i18n="top_inf_sub">Perubahan estimasi koefisien (delta) relatif terhadap estimasi penuh M3.</p>
+          </div>
+        </div>
+        <div class="table-wrap" id="top-influence-wrap"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TAB 4: QUASI-NEWTON & VALIDATION -->
+  <section id="panel-computation" role="tabpanel" aria-labelledby="tab-computation" class="tab-panel" hidden>
+    <div class="kpi-grid" id="cp-kpis"></div>
+
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-i18n="conv_title">Jejak Konvergensi Quasi-Newton Broyden (Model M3)</h2>
+            <p class="card-sub" data-i18n="conv_sub">Norma gradien terskala max|U(beta)| turun cepat dari 0.394 ke 2.94e-9 dalam 12 iterasi (batas toleransi 10^-8).</p>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-convergence"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-i18n="runtime_title">Benchmark Waktu Komputasi (M3)</h2>
+            <p class="card-sub" data-i18n="runtime_sub">Implementasi R murni sekitar 2.7x hingga 3.1x waktu paket C/C++ geepack::geeglm() dengan akurasi identik hingga 10^-8.</p>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-runtime"></div>
+      </article>
+    </div>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2 data-i18n="exp_title">Eksperimen Titik Awal, Toleransi, dan Batas Iterasi</h2>
+          <p class="card-sub" data-i18n="exp_sub">Pengujian sensitivitas solver Broyden pada Model M3 dibandingkan solusi bawaan.</p>
+        </div>
+      </div>
+      <div class="table-wrap" id="exp-table-wrap"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2 data-i18n="val_title">Validasi Numerik: Quasi-Newton Broyden vs geepack::geeglm() &amp; stats::glm()</h2>
+          <p class="card-sub" data-i18n="val_sub">Seluruh estimasi koefisien dan galat baku sandwich pada Model M3 cocok hingga ketelitian 1.12e-8 dan 4.08e-10.</p>
+        </div>
+      </div>
+      <div class="table-wrap" id="val-table-wrap"></div>
+    </article>
+  </section>
+
+  <!-- TAB 5: DATA EXPLORER -->
+  <section id="panel-data" role="tabpanel" aria-labelledby="tab-data" class="tab-panel" hidden>
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2 data-i18n="data_title">Tabel Panel 81 Observasi (27 Kabupaten/Kota x 3 Tahun)</h2>
+          <p class="card-sub" data-i18n="data_sub">Klik judul kolom untuk mengurutkan. Klik baris wilayah untuk melompat ke profil wilayah di tab Ringkasan.</p>
+        </div>
+        <button type="button" class="action-btn" id="btn-csv" data-i18n="btn_csv">Unduh tampilan sebagai CSV</button>
+      </div>
+
+      <div class="toolbar toolbar-tight">
+        <div class="ctrl ctrl-grow">
+          <label for="dt-search" data-i18n="dt_search_lbl">Cari wilayah atau kode BPS</label>
+          <input type="search" id="dt-search" placeholder="Contoh: Garut, Kota Bandung, 3273">
+        </div>
+        <div class="ctrl">
+          <label for="dt-year" data-i18n="ctrl_year">Tahun</label>
+          <select id="dt-year">
+            <option value="all" data-i18n="opt_all_years">Semua (2022–2024)</option>
+            <option value="2022">2022</option>
+            <option value="2023">2023</option>
+            <option value="2024">2024</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label for="dt-type" data-i18n="ctrl_type">Tipe</label>
+          <select id="dt-type">
+            <option value="all" data-i18n="opt_all_types">Semua (27 wilayah)</option>
+            <option value="Kabupaten" data-i18n="opt_kab">Kabupaten (18)</option>
+            <option value="Kota" data-i18n="opt_kota">Kota (9)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-meta" id="dt-count"></div>
+      <div class="table-wrap" id="data-table-wrap"></div>
+    </article>
+
+    <div class="grid-2">
+      <article class="card">
+        <h2 data-i18n="dict_title">Kamus Variabel &amp; Sumber Data</h2>
+        <div class="table-wrap" id="dict-wrap"></div>
+      </article>
+      <article class="card">
+        <h2 data-i18n="lim_title">Keterbatasan &amp; Catatan Interpretasi</h2>
+        <ul class="clean-list" id="lim-list"></ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div id="chart-tooltip" class="tooltip" role="tooltip" hidden></div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p data-i18n="footer_src">Sumber data: Profil Kesehatan Provinsi Jawa Barat 2022–2024 (Tabel 72, Dinkes Jabar) &amp; BPS Provinsi Jawa Barat Dalam Angka 2025 (Susenas Tabel 4.3.8 &amp; 4.3.9).</p>
+    <p class="footer-links">
+      <a href="../README.id.md" data-i18n="ft_readme_id">README (ID)</a>
+      <span>·</span>
+      <a href="../README.md" data-i18n="ft_readme_en">README (EN)</a>
+      <span>·</span>
+      <a href="../Data_Kelompok%207.csv" download data-i18n="ft_csv">Dataset CSV</a>
+      <span>·</span>
+      <a href="https://github.com/Febrianggi/stat-comp" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

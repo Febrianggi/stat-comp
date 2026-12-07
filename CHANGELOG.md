@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-07 — Overhaul changelogs with Table of Contents and annotated file lists](#2026-12-07-overhaul-changelogs-with-table-of-contents-and-annotated-file-lists)
+- [2026-12-07 — Add interactive bilingual Poisson GEE dashboard and update docs](#2026-12-07-add-interactive-bilingual-poisson-gee-dashboard-and-update-docs)
+- [`a5ac091` · 2026-12-07 — Overhaul changelogs with Table of Contents and annotated file lists](#a5ac091-2026-12-07-overhaul-changelogs-with-table-of-contents-and-annotated-file-lists)
 - [`4c2d454` · 2026-12-06 — Add bilingual changelogs and English README](#4c2d454-2026-12-06-add-bilingual-changelogs-and-english-readme)
 - [`d4e3095` · 2026-11-29 — Add Indonesian README and contributor credits](#d4e3095-2026-11-29-add-indonesian-readme-and-contributor-credits)
 - [`65d7eab` · 2026-11-29 — Rename report and script files and adjust analysis](#65d7eab-2026-11-29-rename-report-and-script-files-and-adjust-analysis)
@@ -17,7 +18,32 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`018dda4` · 2026-11-29 — Add GitHub file hyperlinks to report and script documentation](#018dda4-2026-11-29-add-github-file-hyperlinks-to-report-and-script-documentation)
 - [`74c4c93` · 2026-11-29 — Initial upload of dengue Poisson GEE scripts, dataset, outputs, and reports](#74c4c93-2026-11-29-initial-upload-of-dengue-poisson-gee-scripts-dataset-outputs-and-reports)
 
-## 2026-12-07: Overhaul changelogs with Table of Contents and annotated file lists
+## 2026-12-07: Add interactive bilingual Poisson GEE dashboard and update docs
+
+Built a standalone interactive bilingual (Indonesian and English) dashboard with light and dark themes tailored to West Java dengue WASH epidemiology and Quasi-Newton GEE statistical computing, structured into five analytical tabs backed by verified JSON data extracted from the repository outputs, and backfilled commit `a5ac091` into both changelogs.
+
+### What changed
+
+- **Interactive 5-tab dashboard (`dashboard/index.html`, `dashboard/styles.css`, `dashboard/app.js`, `index.html`):** Added an epidemiological WASH color system (Sanitary Pine, Piped Cerulean, Vector Crimson, Broyden Indigo), nocturnal masthead with an IRR contrast focal card, language/theme toggle pill, and five focused tabs: Overview & Dengue Trends (27-region trajectory, scatter explorer, ranking bars, regional spotlight), GEE Models & IRR (log-scale forest plot, dispersion-adjusted QIC, M3 practical-unit scenario calculator, M0–M3 table), Resampling & Sensitivity (999-replication bootstrap histograms, 3-method CI comparison, 27-cluster jackknife influence plot), Quasi-Newton & Validation (log-scale convergence trace, experiment table, `geeglm`/`glm` validation, runtime benchmark), and Data Explorer (searchable/sortable 81-row panel with CSV export).
+- **Verified dashboard data (`data/dashboard_data.json`):** Compiled all 81 panel observations, exact M0–M3 Poisson GEE estimates and sandwich SEs, 999 bootstrap replications, 27 jackknife cluster shifts, Broyden iteration trace, experiment scenarios, and runtime benchmarks directly from `Data_Kelompok 7.csv` and `hasil/`.
+- **Documentation and changelog updates (`README.md`, `README.id.md`, `CHANGELOG.md`, `CHANGELOG.id.md`):** Documented the dashboard URL, tab-by-tab reading guide, local HTTP server command, and repository structure in both languages, and backfilled commit `a5ac091` in both changelogs.
+
+<details>
+<summary>Changed files (9)</summary>
+
+- `M` `CHANGELOG.id.md` — Backfilled commit `a5ac091` hash and added dashboard release entry in Indonesian
+- `M` `CHANGELOG.md` — Backfilled commit `a5ac091` hash and added dashboard release entry in English
+- `M` `README.id.md` — Added interactive dashboard link, Indonesian reading guide, local server instructions, and updated repository table
+- `M` `README.md` — Added interactive dashboard link, English reading guide, local server instructions, and updated repository table
+- `A` `dashboard/app.js` — Implemented bilingual UI, theme/URL state sync, interactive SVG visualizations, M3 scenario calculator, and CSV export
+- `A` `dashboard/index.html` — Added semantic 5-tab dashboard markup with accessible controls and focal IRR summary card
+- `A` `dashboard/styles.css` — Added domain-tailored clinical WASH light/dark design system and responsive layouts
+- `A` `data/dashboard_data.json` — Added verified JSON dataset compiled from `Data_Kelompok 7.csv` and `hasil/` outputs
+- `A` `index.html` — Added root redirect to `dashboard/` for GitHub Pages and local HTTP serving
+
+</details>
+
+## `a5ac091` (2026-12-07): Overhaul changelogs with Table of Contents and annotated file lists
 
 Restructured both bilingual changelogs to back-fill commit `4c2d454`, add a clickable Table of Contents, expand commit entries with narrative overviews and structured change bullets, and annotate every modified file.
 
