@@ -1,0 +1,12 @@
+Comparison of Quasi-Newton, bootstrap, and jackknife estimates:
+ coefficient quasi_newton se_sandwich bootstrap se_bootstrap jackknife se_jackknife se_ratio_boot se_ratio_jack
+ (Intercept)      -7.2513     0.10963   -7.2725      0.11739   -7.2349      0.12062         1.071         1.100
+   tahun2023      -0.6618     0.11355   -0.6550      0.11364   -0.6657      0.12065         1.001         1.063
+   tahun2024       0.4431     0.10048    0.4564      0.10344    0.4410      0.10849         1.029         1.080
+       z_kep       0.2511     0.09891    0.2440      0.11709    0.2598      0.11358         1.184         1.148
+       z_air       0.3332     0.14017    0.3469      0.16792    0.2967      0.16851         1.198         1.202
+       z_san      -0.2498     0.06704   -0.2543      0.09468   -0.2327      0.07835         1.412         1.169
+       method succeeded total time_seconds
+ quasi_newton         1     1        0.012
+    bootstrap       999   999       10.842
+    jackknife        27    27        0.270

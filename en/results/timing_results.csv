@@ -1,0 +1,4 @@
+"process","group_functions","geeglm","glm","ratio_geeglm"
+"Fit independence",0.00936317443847656,0.00352954864501953,0.0014265775680542,2.65279654147528
+"Bootstrap 999 replicates",9.727,3.875,NA,2.5101935483871
+"Jackknife 27 replicates",0.25,0.105999999999998,NA,2.35849056603778

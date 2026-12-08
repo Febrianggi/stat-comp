@@ -1,0 +1,90 @@
+
+===== 1. Quasi-Newton estimation (independence GEE) =====
+Poisson GEE, working correlation independence | N = 81, clusters = 27
+Status: converged, iterations = 12, max|U| = 2.94e-09, alpha = 0.0000, phi = 395.252, time = 0.015 s
+ coefficient estimate se_robust       z   p_value        rr  rr_lower  rr_upper
+ (Intercept)  -7.2513   0.10963 -66.142 0.000e+00 0.0007093 0.0005721 0.0008793
+   tahun2023  -0.6618   0.11355  -5.828 5.604e-09 0.5159200 0.4129757 0.6445258
+   tahun2024   0.4431   0.10048   4.410 1.032e-05 1.5575782 1.2791531 1.8966063
+       z_kep   0.2511   0.09891   2.539 1.111e-02 1.2854997 1.0589665 1.5604926
+       z_air   0.3332   0.14017   2.377 1.744e-02 1.3954541 1.0602310 1.8366679
+       z_san  -0.2498   0.06704  -3.726 1.946e-04 0.7789729 0.6830579 0.8883562
+
+===== 2-4. Bootstrap, jackknife, and comparison =====
+Poisson GEE, working correlation independence | N = 81, clusters = 27
+Status: converged, iterations = 12, max|U| = 2.94e-09, alpha = 0.0000, phi = 395.252, time = 0.012 s
+ coefficient estimate se_robust       z   p_value        rr  rr_lower  rr_upper
+ (Intercept)  -7.2513   0.10963 -66.142 0.000e+00 0.0007093 0.0005721 0.0008793
+   tahun2023  -0.6618   0.11355  -5.828 5.604e-09 0.5159200 0.4129757 0.6445258
+   tahun2024   0.4431   0.10048   4.410 1.032e-05 1.5575782 1.2791531 1.8966063
+       z_kep   0.2511   0.09891   2.539 1.111e-02 1.2854997 1.0589665 1.5604926
+       z_air   0.3332   0.14017   2.377 1.744e-02 1.3954541 1.0602310 1.8366679
+       z_san  -0.2498   0.06704  -3.726 1.946e-04 0.7789729 0.6830579 0.8883562
+Cluster bootstrap: B = 999, succeeded = 999, failed = 0, seed = 7007, time = 10.8 s
+ coefficient full_estimate boot_mean bias_boot se_boot ci_lower ci_upper
+ (Intercept)       -7.2513   -7.2725 -0.021237 0.11739 -7.49643 -7.05203
+   tahun2023       -0.6618   -0.6550  0.006844 0.11364 -0.88297 -0.43796
+   tahun2024        0.4431    0.4564  0.013224 0.10344  0.24363  0.63897
+       z_kep        0.2511    0.2440 -0.007172 0.11709  0.01475  0.47263
+       z_air        0.3332    0.3469  0.013713 0.16792  0.06175  0.72655
+       z_san       -0.2498   -0.2543 -0.004555 0.09468 -0.43464 -0.05835
+Delete-one-cluster jackknife: G = 27, succeeded = 27, failed = 0, time = 0.3 s
+ coefficient full_estimate jack_estimate bias_jack se_jack ci_lower ci_upper
+ (Intercept)       -7.2513       -7.2349  0.016382 0.12062 -7.48283 -6.98694
+   tahun2023       -0.6618       -0.6657 -0.003878 0.12065 -0.91369 -0.41768
+   tahun2024        0.4431        0.4410 -0.002104 0.10849  0.21802  0.66404
+       z_kep        0.2511        0.2598  0.008661 0.11358  0.02635  0.49327
+       z_air        0.3332        0.2967 -0.036483 0.16851 -0.04964  0.64311
+       z_san       -0.2498       -0.2327  0.017100 0.07835 -0.39373 -0.07163
+
+Comparison of Quasi-Newton, bootstrap, and jackknife estimates:
+ coefficient quasi_newton se_sandwich bootstrap se_bootstrap jackknife se_jackknife se_ratio_boot se_ratio_jack
+ (Intercept)      -7.2513     0.10963   -7.2725      0.11739   -7.2349      0.12062         1.071         1.100
+   tahun2023      -0.6618     0.11355   -0.6550      0.11364   -0.6657      0.12065         1.001         1.063
+   tahun2024       0.4431     0.10048    0.4564      0.10344    0.4410      0.10849         1.029         1.080
+       z_kep       0.2511     0.09891    0.2440      0.11709    0.2598      0.11358         1.184         1.148
+       z_air       0.3332     0.14017    0.3469      0.16792    0.2967      0.16851         1.198         1.202
+       z_san      -0.2498     0.06704   -0.2543      0.09468   -0.2327      0.07835         1.412         1.169
+       method succeeded total time_seconds
+ quasi_newton         1     1        0.012
+    bootstrap       999   999       10.842
+    jackknife        27    27        0.270
+
+===== 5. Experiments with starting values, tolerance, and iteration limit =====
+   scenario                  status iteration     max_U max_difference time_seconds
+    default               converged        12 2.936e-09      0.000e+00        0.009
+ zero_start               converged        28 2.289e-09      6.232e-09        0.044
+  far_start               converged        27 3.268e-10      9.861e-09        0.043
+  loose_tol               converged         8 1.736e-05      6.974e-05        0.007
+    maxit_3 iteration limit reached         3 3.095e-02      7.274e-02        0.006
+
+===== 6. Validation against geepack::geeglm (and glm MLE for independence correlation) =====
+       corstr coefficient quasi_newton  geeglm mle_glm coef_difference se_sandwich se_geeglm se_difference alpha
+ independence (Intercept)      -7.2513 -7.2513 -7.2513       3.317e-09     0.10963   0.10963     1.789e-10     0
+ independence   tahun2023      -0.6618 -0.6618 -0.6618       1.121e-08     0.11355   0.11355     5.874e-11     0
+ independence   tahun2024       0.4431  0.4431  0.4431       7.620e-09     0.10048   0.10048     9.797e-11     0
+ independence       z_kep       0.2511  0.2511  0.2511       1.293e-09     0.09891   0.09891     2.608e-10     0
+ independence       z_air       0.3332  0.3332  0.3332       1.194e-09     0.14017   0.14017     4.084e-10     0
+ independence       z_san      -0.2498 -0.2498 -0.2498       6.495e-10     0.06704   0.06704     2.141e-10     0
+ alpha_geeglm
+            0
+            0
+            0
+            0
+            0
+            0
+
+Max coefficient difference = 1.12e-08, max SE difference = 4.08e-10
+
+===== 7. Computing time compared with R packages =====
+Time for one fit (median of 100 repetitions, seconds):
+       corstr quasi_newton   geeglm      glm
+ independence      0.01107 0.004338 0.001724
+
+Timing summary (seconds; single fit = median, resampling = total):
+                  process group_functions   geeglm      glm ratio_geeglm
+         Fit independence         0.01107 0.004338 0.001724        2.551
+ Bootstrap 999 replicates        10.84200 4.300000       NA        2.521
+  Jackknife 27 replicates         0.27000 0.110000       NA        2.455
+Max SE difference, bootstrap = 6.44e-10, jackknife = 2.02e-08 (own R implementation vs geeglm)
+All results are saved in en/results.

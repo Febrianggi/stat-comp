@@ -1,0 +1,345 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\setmonofont{Latin Modern Mono}
+\usepackage{unicode-math}
+\IfFontExistsTF{TeX Gyre Termes Math}{\setmathfont{TeX Gyre Termes Math}}{}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{listings}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage[english]{babel}
+
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\titleformat{\section}{\normalfont\fontsize{14}{17}\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{15}\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\fontsize{12}{15}\bfseries\itshape}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{2pt}
+
+\lstset{
+  basicstyle=\ttfamily\fontsize{7.5}{9}\selectfont,
+  numbers=left, numberstyle=\ttfamily\fontsize{6.5}{9}\selectfont, numbersep=6pt,
+  frame=single, rulecolor=\color{black}, framesep=4pt, xleftmargin=18pt, framexleftmargin=0pt,
+  breaklines=true, breakatwhitespace=false, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, upquote=true, aboveskip=4pt, belowskip=6pt,
+  literate={-}{-}1
+}
+\lstdefinestyle{keluar}{numbers=none, xleftmargin=0pt}
+\newcommand{\kode}[2]{\par\needspace{6\baselineskip}\noindent\href{https://github.com/Febrianggi/stat-comp/blob/main/en/group7_script.R\#L#1-L#2}{\textit{Lines #1 to #2}}\par\nopagebreak
+  \lstinputlisting[language=R,firstline=#1,lastline=#2,firstnumber=#1]{group7_script.R}}
+\newcommand{\keluaran}[1]{\par\needspace{6\baselineskip}\noindent\href{https://github.com/Febrianggi/stat-comp/blob/main/en/output/#1}{\textit{Example console output (#1)}}\par\nopagebreak
+  \lstinputlisting[style=keluar]{output/#1}}
+\newcommand{\labelcontoh}{\par\needspace{5\baselineskip}\noindent\textit{Example}\par\nopagebreak}
+\lstnewenvironment{contoh}{\labelcontoh\lstset{style=keluar,language=R}}{}
+\newcommand{\f}[1]{{\ttfamily\fontsize{10.5}{13}\selectfont #1}}
+\setlength{\emergencystretch}{3em}
+\newenvironment{io}[1]{\par\needspace{6\baselineskip}\noindent\textit{#1}\par\nopagebreak\renewcommand{\arraystretch}{1.2}%
+  \tabularx{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}X@{}}\toprule Name & Description\\\midrule}%
+  {\bottomrule\endtabularx\par}
+
+\begin{document}
+
+\begin{center}
+{\fontsize{16}{20}\selectfont\bfseries Poisson GEE Estimation Script: Documentation\par}
+\end{center}
+\vspace{6pt}
+
+\section{Script Description}
+The script \href{https://github.com/Febrianggi/stat-comp/blob/main/en/group7_script.R}{\f{en/group7\_script.R}} (the English version of \href{https://github.com/Febrianggi/stat-comp/blob/main/kelompok\%207_script.R}{\f{kelompok 7\_script.R}}, with the same code on the same line numbers) estimates the parameters of a Poisson \textit{Generalized Estimating Equations} (GEE) model with a log link and a log-population \textit{offset}. The data are the recorded dengue (DBD) cases in the 27 regencies and cities of West Java Province from 2022 to 2024 (81 rows, three years per region). Each regency or city is one cluster, because three yearly observations from the same region are correlated.
+
+The parameters are found by solving the GEE estimating equation $\mathbf{U}(\boldsymbol\beta)=\sum_i \mathbf{D}_i^\top\mathbf{V}_i^{-1}(\mathbf{y}_i-\boldsymbol\mu_i)=\mathbf{0}$ with Broyden's Quasi-Newton algorithm, together with \textit{sandwich} standard errors. The uncertainty of the estimates is then recomputed with a cluster bootstrap and a delete-one-cluster jackknife, and the three results are compared in one table. The \f{geepack} package is used only at the end, to validate the coefficients and standard errors and to compare computing time.
+
+The script has four main functions, two helper functions, and an analysis section that calls them all.
+
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}lX@{}}
+\toprule
+Function & Lines & Purpose\\
+\midrule
+\f{estimate\_quasi\_newton()} & 48--141 & Solves the GEE equations with Broyden's Quasi-Newton method and computes the \textit{sandwich} standard errors, $\alpha$, and $\phi$.\\
+\f{estimate\_bootstrap()} & 151--185 & Cluster bootstrap: refits the model on $B$ samples of regions drawn with replacement.\\
+\f{estimate\_jackknife()} & 187--219 & Delete-one-cluster jackknife with \textit{pseudo-values}.\\
+\f{compare\_estimates()} & 221--246 & Runs the three functions above and builds a comparison table of estimates and standard errors.\\
+\f{read\_data()} & 19--29 & Reads the CSV, sorts rows by region and year, and builds the standardised variables.\\
+
+
+\f{.refit()} & 143--149 & Refits the model for one bootstrap or jackknife sample.\\
+Analysis section & 248--349 & Reads the data, runs every function, the experiments, the plot, the validation with \f{geeglm()}, and the timing comparison with R packages.\\
+\bottomrule
+\end{tabularx}}
+
+\subsubsection*{How to run}
+\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=2pt]
+\item Install the validation package once: \f{install.packages("geepack")}.
+\item Set the repository root, which holds \href{https://github.com/Febrianggi/stat-comp/blob/main/Data_Kelompok\%207.csv}{\f{Data\_Kelompok 7.csv}} and the \href{https://github.com/Febrianggi/stat-comp/tree/main/en}{\f{en/}} folder, as the working directory.
+\item Run \href{https://github.com/Febrianggi/stat-comp/blob/main/en/group7_script.R}{\f{source("en/group7\_script.R")}}. Results are written to \href{https://github.com/Febrianggi/stat-comp/tree/main/en/results}{\f{en/results/}}.
+\end{enumerate}
+The data location is set on line 17 (\f{data\_path}); by default it is \href{https://github.com/Febrianggi/stat-comp/blob/main/Data_Kelompok\%207.csv}{\texttt{Data\_Kelompok 7.csv}} in the working directory. If the CSV file moves, change only that line. The columns used are \f{kode\_kabupaten\_kota} (region code), \f{tahun} (year), \f{jumlah\_kasus} (cases), \f{jumlah\_penduduk} (population), \f{kepadatan\_penduduk} (population density), \f{persen\_air\_minum\_layak} (\% with proper drinking water), and \f{persen\_sanitasi\_layak} (\% with proper sanitation). The column names stay in Indonesian because they come from the data file.
+
+\subsubsection*{Files produced}
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{6.8cm}X@{}}
+\toprule
+File & Contents\\
+\midrule
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/quasi_newton_results_independence.csv}{\f{quasi\_newton\_results\_\allowbreak independence.csv}} & Estimates, \textit{sandwich} SE, $z$, $p$-values, and \textit{rate ratios} for the independence working correlation.\\
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/iteration_trace_independence.csv}{\f{iteration\_trace\_independence.csv}} & $\max|\mathbf{U}|$, step length, and $\alpha$ at every iteration.\\
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/bootstrap_results.csv}{\f{bootstrap\_results.csv}}, \href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/bootstrap_replicates.csv}{\f{bootstrap\_replicates.csv}} & Bootstrap summary and the 999 rows of replicate estimates.\\
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/jackknife_results.csv}{\f{jackknife\_results.csv}}, \href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/jackknife_replicates.csv}{\f{jackknife\_replicates.csv}} & Jackknife summary and the 27 leave-one-region-out estimates.\\
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/comparison_results.csv}{\f{comparison\_results.csv}}, \href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/comparison_summary.csv}{\f{comparison\_summary.csv}} & Comparison table of the three methods and the number of successful fits.\\
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/experiment_results.csv}{\f{experiment\_results.csv}} & Effect of the starting values, the tolerance, and the iteration limit.\\
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/geeglm_validation_results.csv}{\f{geeglm\_validation\_results.csv}} & Differences in coefficients, SE, and $\alpha$ against \f{geeglm()} and the \f{glm()} MLE.\\
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/timing_results.csv}{\f{timing\_results.csv}} & Time of the R implementation, \f{geeglm()}, and \f{glm()} for one fit, the bootstrap, and the jackknife.\\
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/quasi_newton_convergence.png}{\f{quasi\_newton\_convergence.png}} & Plot of $\max|\mathbf{U}|$ per iteration.\\
+\bottomrule
+\end{tabularx}}
+
+\section{Function Reference}
+Every function is described in the same order: purpose, input, output, an example, and example output. After that the function code is shown in line ranges, and each range is explained right below its code box. The example outputs come from running the script on the real data.
+
+\subsection{estimate\_quasi\_newton()}
+The main function of the script. It finds the $\boldsymbol\beta$ that sets the GEE estimating equation to zero. The derivative of $\mathbf{U}(\boldsymbol\beta)$ is computed only once, at the starting point. After that the approximation $\mathbf{H}$ of the inverse Jacobian is updated with Broyden's formula from the change in $\mathbf{U}$ between two iterations, so the function does not invert the information matrix at every step. The working correlation is \textit{independence}.
+
+\begin{io}{Input}
+\f{formula} & Model formula, may include \f{offset()}, for example \f{jumlah\_kasus \textasciitilde{} tahun + z\_kep + z\_air + z\_san + offset(log(jumlah\_penduduk))}.\\
+\f{data} & Data frame sorted by cluster and time (the output of \f{read\_data()}).\\
+\f{id} & Name of the cluster identifier column, as text. In this script \f{"kode\_kabupaten\_kota"}.\\
+\f{corstr} & Independence working correlation (\f{"independence"}).\\
+\f{start} & Starting values of $\boldsymbol\beta$ on the original scale. \f{NULL} uses the default start.\\
+\f{tol} & Stopping threshold for $\max|\mathbf{U}|$ on the internal scale. Default \f{1e-8}.\\
+\f{maxit} & Maximum number of iterations. Default 100.\\
+\f{save} & \f{TRUE} saves the result table and the iteration trace to \f{en/results}.\\
+\f{verbose} & \f{TRUE} prints a summary and the table to the console.\\
+\end{io}
+
+\begin{io}{Output (list)}
+\f{coefficients} & Estimates of $\boldsymbol\beta$ on the original scale.\\
+\f{se\_robust}, \f{vcov} & \textit{Sandwich} (robust) standard errors and covariance matrix.\\
+\f{se\_naive} & Model-based standard errors, already multiplied by $\phi$.\\
+\f{table} & Estimate, \f{se\_robust}, $z$, \f{p\_value}, \textit{rate ratio} \f{rr}, and its 95\% limits \f{rr\_lower} and \f{rr\_upper}.\\
+\f{alpha}, \f{phi} & Estimated working-correlation parameter (0 for \textit{independence}) and dispersion.\\
+\f{status}, \f{status\_msg} & 0 = converged, 1 = iteration limit reached, 2 = line search failed.\\
+\f{iteration}, \f{norm\_U}, \f{tol} & Number of iterations, the last $\max|\mathbf{U}|$, and the tolerance used.\\
+\f{trace\_df} & Data frame per iteration: \f{iteration}, \f{norm\_U}, \f{step}, \f{alpha}.\\
+\f{fitted}, \f{n}, \f{G}, \f{time} & Fitted $\boldsymbol\mu$, number of rows, number of clusters, and run time (seconds).\\
+\end{io}
+
+\begin{contoh}
+data  <- read_data(data_path)
+model <- jumlah_kasus ~ tahun + z_kep + z_air + z_san + offset(log(jumlah_penduduk))
+qn    <- estimate_quasi_newton(model, data, id = "kode_kabupaten_kota",
+                               corstr = "independence", save = TRUE)
+qn$table
+\end{contoh}
+\keluaran{qn.txt}
+
+\kode{48}{57}
+Lines 48 and 49 define the arguments and their defaults. Line 50 records the start time. Line 51 makes sure \f{corstr} is independence. Lines 52 to 54 build the model frame from the formula and take the response vector $\mathbf{y}$, the design matrix $\mathbf{X}$, the number of coefficients $p$, the number of rows $N$, and the \textit{offset} (log population; zero when the formula has no \textit{offset}).
+
+Lines 55 and 56 stop the function with a message when the response is not a count or the design matrix is not of full rank. Line 57 builds \f{kl}, a list with the row numbers of each cluster. Clusters keep their order of appearance in the data, so the rows of one region stay in year order.
+
+\kode{59}{65}
+This part sets an internal scale so that the tolerance does not depend on the units of the variables. Every column except the intercept is centred and divided by its standard deviation through the transformation matrix \f{Tm}, so $\mathbf{Z}=\mathbf{X}\,\mathbf{T}$ and $\boldsymbol\beta=\mathbf{T}\mathbf{g}$, where $\mathbf{g}$ are the parameters on the internal scale. $\mathbf{U}$ is also divided by \f{sc}, the total number of cases, so its size does not depend on the case count.
+
+\kode{67}{83}
+At every iteration the function computes the Poisson means and the dispersion. The working correlation matrix is the identity. Score contributions are summed per region to build the sandwich standard errors.
+
+Lines 74 to 81 loop over the clusters. For cluster $i$ the function builds the correlation matrix $\mathbf{R}_i$, the derivative $\mathbf{D}_i=\mathrm{diag}(\boldsymbol\mu_i)\mathbf{W}_i$, and the inverse working variance $\mathbf{V}_i^{-1}=(\mathbf{A}_i^{1/2}\mathbf{R}_i\mathbf{A}_i^{1/2})^{-1}$ with $\mathbf{A}_i=\mathrm{diag}(\boldsymbol\mu_i)$. The cluster contribution $\mathbf{u}_i=\mathbf{D}_i^\top\mathbf{V}_i^{-1}(\mathbf{y}_i-\boldsymbol\mu_i)$ is added to $\mathbf{U}$, $\mathbf{D}_i^\top\mathbf{V}_i^{-1}\mathbf{D}_i$ is added to the information matrix $\mathbf{I}$, and $\mathbf{u}_i\mathbf{u}_i^\top$ is added to $\mathbf{M}$ (the middle of the \textit{sandwich}). The factor $\phi$ is left out of $\mathbf{V}_i$ because it is the same for every cluster, so it does not move the root of $\mathbf{U}(\boldsymbol\beta)=\mathbf{0}$. The argument \f{W} lets the same computation run on the internal scale ($\mathbf{Z}$) and on the original scale ($\mathbf{X}$).
+
+\kode{85}{92}
+Lines 85 to 87 set the starting point. By default the intercept is $\log(\sum y/\sum N)$, the average case rate, and the other coefficients are zero. When the user gives \f{start}, it is moved to the internal scale with \f{solve(Tm, start)}.
+
+Lines 88 and 89 compute the components at the starting point and build the initial matrix $\mathbf{H}_0=(\mathbf{I}/\mathrm{sc})^{-1}$. This is the only time the function inverts the information matrix, apart from the \textit{reset} on line 105. Line 91 records iteration 0 in the data frame \f{trace\_df}, and line 92 prepares the iteration counter, the status, and the \textit{reset} flag.
+
+\kode{94}{113}
+This is the core of the Quasi-Newton method. Lines 95 and 96 are the stopping rules: converged when $\max|\mathbf{U}|\le$ \f{tol} (status 0), or stop when the iterations reach \f{maxit} (status 1). Line 97 computes the direction $\mathbf{d}=\mathbf{H}\mathbf{U}$, and line 98 caps each element of the direction at 5 so the step does not go too far when the start is far from the solution.
+
+Lines 99 to 104 are the step-length search (\textit{backtracking}). The step $a$ starts at 1 and is halved, at most 40 times, until $\|\mathbf{U}_{\text{new}}\|^2\le(1-10^{-4}a)\|\mathbf{U}\|^2$. Line 105 handles a first failure by \textit{resetting} $\mathbf{H}$ to the inverse information at the current point and trying again. If it fails again, line 106 stops with status 2.
+
+Lines 108 to 110 are the Broyden update. With $\mathbf{s}=a\mathbf{d}$ and $\mathbf{y}=-(\mathbf{U}_{\text{new}}-\mathbf{U})$ the matrix becomes $\mathbf{H}+(\mathbf{s}-\mathbf{H}\mathbf{y})\mathbf{s}^\top\mathbf{H}/(\mathbf{s}^\top\mathbf{H}\mathbf{y})$. The update is skipped when the denominator is almost zero. Lines 111 and 112 move $\mathbf{g}$, $\mathbf{U}$, and the counter to the new values and record $\max|\mathbf{U}|$, the step length, and $\alpha$ in \f{trace\_df}.
+
+\kode{115}{129}
+Line 115 brings the parameters back to the original scale, $\boldsymbol\beta=\mathbf{T}\mathbf{g}$. Line 116 recomputes the components with \f{W = X} so that $\mathbf{I}$ and $\mathbf{M}$ are on the original scale. Lines 117 to 119 build the \textit{sandwich} covariance matrix $\mathbf{I}^{-1}\mathbf{M}\mathbf{I}^{-1}$, the robust standard errors, and the naive standard errors $\sqrt{\mathrm{diag}(\mathbf{I}^{-1})\,\phi}$. Line 120 turns the status into a message.
+
+Lines 121 to 124 build the result table: estimate, robust standard error, $z=\hat\beta/\mathrm{SE}$, the $p$-value from the normal distribution, the \textit{rate ratio} $\exp(\hat\beta)$, and the 95\% interval $\exp(\hat\beta\pm1.96\,\mathrm{SE})$. Lines 125 to 129 collect every result in one list.
+
+\kode{130}{141}
+With \f{verbose = TRUE} the function prints the model, the status, the number of iterations, $\max|\mathbf{U}|$, $\alpha$, $\phi$, and the time, then the result table (lines 130 to 135). With \f{save = TRUE} the result table and the iteration trace are written to \f{en/results} under names that include the working correlation (lines 136 to 139). The result is returned with \f{invisible()} so it is not printed twice when the function is called without assigning it.
+
+\subsection{estimate\_bootstrap()}
+This function refits the model on $B$ cluster bootstrap samples. Each sample holds $G$ regions drawn at random with replacement, and each region brings all three of its rows. This keeps the correlation between years inside a region. The standard deviation of the replicate estimates is the bootstrap standard error, and the 2.5\% and 97.5\% quantiles form the percentile interval.
+
+\begin{io}{Input}
+\f{formula}, \f{data}, \f{id} & As in \f{estimate\_quasi\_newton()}.\\
+\f{B} & Number of bootstrap replicates. Default 999.\\
+\f{seed} & Random \textit{seed} so results can be repeated. Default 7007.\\
+\f{...} & Extra arguments passed to \f{estimate\_quasi\_newton()}, for example \f{corstr}, \f{tol}, or \f{maxit}.\\
+\f{full} & Output of \f{estimate\_quasi\_newton()} on the full data. With \f{NULL} the function fits the full model itself.\\
+\f{save}, \f{verbose} & As in \f{estimate\_quasi\_newton()}.\\
+\end{io}
+
+\begin{io}{Output (list)}
+\f{table} & Per coefficient: \f{full\_estimate}, \f{boot\_mean}, \f{bias\_boot}, \f{se\_boot}, \f{ci\_lower}, \f{ci\_upper}.\\
+\f{estimates} & $B\times p$ matrix with the estimate of every replicate (\f{NA} when a fit failed).\\
+\f{n\_success}, \f{n\_failed} & Number of replicates that converged and that failed.\\
+\f{B}, \f{seed}, \f{G}, \f{time} & Settings used, number of clusters, and run time.\\
+\end{io}
+
+\begin{contoh}
+bt <- estimate_bootstrap(model, data, id = "kode_kabupaten_kota",
+                         B = 999, seed = 7007, corstr = "independence", save = TRUE)
+bt$table
+\end{contoh}
+\keluaran{boot.txt}
+
+\kode{151}{166}
+Lines 153 to 157 record the time, fit the full model when it was not given, take $\hat{\boldsymbol\beta}$, and build the list of rows per cluster. Line 158 prepares a $B\times p$ matrix of \f{NA}, and line 159 sets the \textit{seed}.
+
+Inside the loop (lines 160 to 166), \f{sample(G, G, replace = TRUE)} draws cluster numbers with replacement, and all rows of the drawn clusters are stacked into the replicate data. Line 163 gives the replicate data new ids 1 to $G$. This matters for GEE: a region drawn twice must become two separate clusters, not one cluster of six rows. The model is then refitted with \f{.refit()}, and the estimate is stored when the fit succeeds.
+
+\kode{167}{185}
+Line 167 keeps the replicates that succeeded. Lines 168 to 172 compute the replicate mean, the bias (replicate mean minus full estimate), the bootstrap standard error (standard deviation of the replicates), and the 95\% percentile interval. The rest of the function collects the results, prints a summary, and saves \href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/bootstrap_results.csv}{\f{bootstrap\_results.csv}} and \href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/bootstrap_replicates.csv}{\f{bootstrap\_replicates.csv}} when asked.
+
+\subsection{estimate\_jackknife()}
+This function fits the model $G$ times, each time without one region. With $T$ the full estimate and $T_{(-i)}$ the estimate without region $i$, the \textit{pseudo-value} $T_i=G\,T-(G-1)\,T_{(-i)}$ gives the jackknife estimate, standard error, bias, and confidence interval. The matrix of $T_{(-i)}$ also shows which regions move the estimate the most.
+
+\begin{io}{Input}
+\f{formula}, \f{data}, \f{id} & As in \f{estimate\_quasi\_newton()}.\\
+\f{...} & Extra arguments passed to \f{estimate\_quasi\_newton()}.\\
+\f{full} & Output of the full model. With \f{NULL} the function fits the full model itself.\\
+\f{save}, \f{verbose} & As in \f{estimate\_quasi\_newton()}.\\
+\end{io}
+
+\begin{io}{Output (list)}
+\f{table} & Per coefficient: \f{full\_estimate}, \f{jack\_estimate}, \f{bias\_jack}, \f{se\_jack}, \f{ci\_lower}, \f{ci\_upper}.\\
+\f{estimates} & $G\times p$ matrix of $T_{(-i)}$; row names are the codes of the deleted regions.\\
+\f{pseudo} & Matrix of \textit{pseudo-values}.\\
+\f{n\_success}, \f{n\_failed}, \f{G}, \f{time} & Number of successful and failed fits, number of clusters, and run time.\\
+\end{io}
+
+\begin{contoh}
+jk <- estimate_jackknife(model, data, id = "kode_kabupaten_kota",
+                         corstr = "independence", save = TRUE)
+jk$table
+head(jk$estimates)
+\end{contoh}
+\keluaran{jack.txt}
+
+\kode{187}{197}
+The start is the same as in the bootstrap: record the time, fit the full model when needed, and build the list of rows per cluster. Line 193 prepares a $G\times p$ matrix whose row names are the region codes. The loop on lines 194 to 197 removes every row of one region (three years), refits the model with the full estimate as the fallback start, and stores the result.
+
+\kode{198}{219}
+Line 199 computes the \textit{pseudo-values} for every region. Lines 200 and 201 compute the jackknife estimate (the mean of the \textit{pseudo-values}) and the standard error $\sqrt{\sum_i(T_i-\bar T)^2/\{G(G-1)\}}$, using only the replicates that succeeded. Lines 202 to 205 build the table with bias = jackknife estimate minus full estimate (the convention of Practicum 12) and the interval $\bar T\pm t_{0.975;\,G-1}\,\mathrm{SE}$. The rest of the function prints the results and saves \href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/jackknife_results.csv}{\f{jackknife\_results.csv}} and \href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/jackknife_replicates.csv}{\f{jackknife\_replicates.csv}}.
+
+\subsection{compare\_estimates()}
+This function runs the three methods with the same settings and puts the results side by side. The full model is fitted once and reused by the bootstrap and the jackknife, so the three methods start from the same estimate. The ratio of the bootstrap and jackknife standard errors to the \textit{sandwich} standard error shows how much the \textit{sandwich} underestimates the uncertainty when there are few clusters.
+
+\begin{io}{Input}
+\f{formula}, \f{data}, \f{id} & As in \f{estimate\_quasi\_newton()}.\\
+\f{B}, \f{seed} & Passed to \f{estimate\_bootstrap()}. Defaults 999 and 7007.\\
+\f{...} & Passed to the three functions, for example \f{corstr}.\\
+\f{save}, \f{verbose} & Passed to the three functions; the comparison tables are also saved when \f{save = TRUE}.\\
+\end{io}
+
+\begin{io}{Output (list)}
+\f{table} & Per coefficient: \f{quasi\_newton}, \f{se\_sandwich}, \f{bootstrap}, \f{se\_bootstrap}, \f{jackknife}, \f{se\_jackknife}, \f{se\_ratio\_boot}, \f{se\_ratio\_jack}.\\
+\f{summary\_tab} & Per method: successful fits, total fits, and time (seconds).\\
+\f{quasi\_newton}, \f{bootstrap}, \f{jackknife} & Full output of the three functions.\\
+\end{io}
+
+\begin{contoh}
+comparison <- compare_estimates(model, data, id = "kode_kabupaten_kota",
+                                B = 999, seed = 7007, corstr = "independence",
+                                save = TRUE)
+comparison$table
+comparison$summary_tab
+\end{contoh}
+\keluaran{comparison.txt}
+
+\kode{221}{246}
+{\sloppy Lines 223 to 225 call \f{estimate\_quasi\_newton()}, then \f{estimate\_bootstrap()} and \f{estimate\_jackknife()} with \f{full = qn}. Lines 226 to 231 build the comparison table of estimates and standard errors of the three methods, plus the ratio of the resampling standard errors to the \textit{sandwich} standard error. Lines 232 to 235 summarise the number of successful fits and the time of each method. The rest prints both tables, saves them when asked, and returns every result.\par}
+
+\subsection{Helper Functions}
+\subsubsection*{read\_data()}
+Input: \f{csv}, the location of the data file. Output: an 81-row data frame ready for every other function.
+\begin{contoh}
+data <- read_data(data_path)
+head(data[, c("kode_kabupaten_kota", "tahun", "jumlah_kasus", "jumlah_penduduk",
+              "z_kep", "z_air", "z_san")], 4)
+\end{contoh}
+\keluaran{data.txt}
+\kode{19}{29}
+Line 20 reads the CSV with the region code as text. Line 21 sorts the rows by region and then by year, because the GEE function expects the rows of one cluster to be consecutive. Line 22 makes the year a factor with 2022 as the reference category. Lines 23 to 26 build the three standardised predictors (log density, proper drinking water access, proper sanitation access) with the mean and standard deviation of the 81 rows, so each coefficient is read per one standard deviation.
+
+\subsubsection*{.refit()}
+Input: the formula, the replicate data \f{d}, \f{id}, and the fallback start \f{start\_values}. Output: the coefficient vector when the fit converges, or \f{NULL} when it fails.
+\kode{143}{149}
+The bootstrap and the jackknife use this function. The model is first fitted from the default start without printing anything. On an error or no convergence, it is tried once more from the full-data estimate. If it still fails, the replicate is recorded as failed (\f{NULL}) and left out of the summaries.
+
+\subsection{Analysis Section}
+This part is not a function. It runs automatically when the script is \f{source()}d and calls the functions above in order.
+
+\kode{248}{262}
+The data are read, the cluster column is named, and the main model is written: case count by year, log density, proper drinking water access, and proper sanitation access (all three standardised), with a log-population \textit{offset}. Step 1 fits the model with \textit{independence} correlation. Steps 2 to 4 run the bootstrap, the jackknife, and the comparison.
+
+\kode{264}{275}
+Step 5 tests the algorithm with five scenarios: the default settings, a zero start, a far start (intercept $-5$ and the other coefficients 1), a loose tolerance of $10^{-4}$, and a limit of three iterations. For each scenario the status, the number of iterations, $\max|\mathbf{U}|$, the largest coefficient difference from the default result, and the time are recorded. The table is saved to \href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/experiment_results.csv}{\f{experiment\_results.csv}}.
+\keluaran{experiments.txt}
+
+\kode{277}{281}
+The plot of $\max|\mathbf{U}|$ against the iteration uses a logarithmic $y$-axis and a dashed line at the tolerance, and is saved as \href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/quasi_newton_convergence.png}{\f{quasi\_newton\_convergence.png}}.
+
+\kode{283}{298}
+The coefficients and sandwich standard errors are compared with \f{geeglm()}. The coefficients are also compared with the Poisson MLE from \f{glm()}. The per-coefficient result is in \href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/geeglm_validation_results.csv}{\f{en/results/geeglm\_validation\_results.csv}}.
+\kode{300}{315}
+Step 7 compares the computing time of the independence model with \f{estimate\_quasi\_newton()}, \f{geeglm()}, and \f{glm()}. One fit takes only a few milliseconds, so a single measurement is unstable. \f{median\_time()} therefore runs the same expression \f{reps} = 100 times with \f{Sys.time()} and takes the median. The expression is evaluated in the caller's environment (\f{parent.frame()}) so the variable \f{cs} is found.
+
+\kode{317}{334}
+The bootstrap and the jackknife are repeated with \f{geeglm()}. The seed 7007 is set again and the \f{sample()} calls are in the same order as in \f{estimate\_bootstrap()}, so the 999 resamples are identical to those of the main estimate. A region drawn twice also gets a new cluster id. The jackknife deletes one region per replicate, as in \f{estimate\_jackknife()}. The time of both is recorded as a total.
+
+\kode{336}{349}
+All times are put in one table: one independence fit, the bootstrap with 999 replicates, and the jackknife with 27 replicates, with the ratio of the R implementation's time to \f{geeglm()}. The script's bootstrap and jackknife times come from \f{compare\_estimates()} in steps 2 to 4. Lines 344 to 347 also check that the bootstrap and jackknife standard errors from \f{geeglm()} equal those of the script. For the jackknife this uses the formula equivalent to the \textit{pseudo-value} formula, $\sqrt{\tfrac{G-1}{G}\sum_i(T_{(-i)}-\bar T_{(\cdot)})^2}$. The table is saved to \href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/timing_results.csv}{\f{timing\_results.csv}}, and the location of the results folder is printed.
+\keluaran{timing.txt}
+Fit times are the median of 100 measurements, while the bootstrap and jackknife times are totals over all replicates. The values depend on the computer.
+
+\clearpage
+\section{Contributors}
+{\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Name & Student ID & Contribution\\
+\midrule
+Febrianggi Caesar Immanuel & 140610240077 & Wrote \f{estimate\_quasi\_newton()}.\\
+Muhammad Fadhli Alfarizi & 140610240061 & Wrote \f{estimate\_bootstrap()} and \f{.refit()}.\\
+Bijan Ramadhan Aditri & 140610240093 & Wrote \f{estimate\_jackknife()}.\\
+Gregorius Adiyatma Pradana & 140610240065 & Wrote \f{compare\_estimates()}, \f{read\_data()}, and the analysis, experiment, and \f{geeglm()} validation sections.\\
+\bottomrule
+\end{tabularx}}
+
+\section{References}
+\begin{list}{}{\leftmargin=1.27cm \itemindent=-1.27cm \itemsep=4pt \parsep=0pt}
+\item Badan Pusat Statistik Provinsi Jawa Barat. (2025). \textit{Provinsi Jawa Barat dalam angka 2025} [West Java Province in figures 2025]. Bandung, Indonesia: BPS Provinsi Jawa Barat. \url{https://jabar.bps.go.id/id/publication/2025/02/28/d906b36c4b300ab77908dfe2/provinsi-jawa-barat-dalam-angka-2025.html}
+\item Dinas Kesehatan Provinsi Jawa Barat. (2022--2024). \textit{Profil kesehatan Provinsi Jawa Barat tahun 2022, 2023, dan 2024} [West Java health profile 2022, 2023, and 2024] (Table 72). Bandung, Indonesia: Dinas Kesehatan Provinsi Jawa Barat. \url{https://diskes.jabarprov.go.id/profilkesehatan}
+\item Efron, B., \& Hastie, T. (2016). \textit{Computer age statistical inference: Algorithms, evidence, and data science}. Cambridge, UK: Cambridge University Press. \url{https://hastie.su.domains/CASI/}
+\item Halekoh, U., Højsgaard, S., \& Yan, J. (2006). The R package geepack for generalized estimating equations. \textit{Journal of Statistical Software}, \textit{15}(2), 1--11. \url{https://doi.org/10.18637/jss.v015.i02}
+\item Højsgaard, S., Halekoh, U., \& Yan, J. (2025). \textit{geepack: Generalized estimating equation package} (Version 1.3.13) [R package]. Vienna, Austria: CRAN. \url{https://cran.r-project.org/package=geepack}
+\item Kochenderfer, M. J., \& Wheeler, T. A. (2019). \textit{Algorithms for optimization}. Cambridge, MA, USA: MIT Press. \url{https://algorithmsbook.com/optimization/}
+\item Liang, K.-Y., \& Zeger, S. L. (1986). Longitudinal data analysis using generalized linear models. \textit{Biometrika}, \textit{73}(1), 13--22. \url{https://doi.org/10.1093/biomet/73.1.13}
+\item MacKinnon, J. G., Nielsen, M. Ø., \& Webb, M. D. (2023). Cluster-robust inference: A guide to empirical practice. \textit{Journal of Econometrics}, \textit{232}(2), 272--299. \url{https://pure.au.dk/ws/portalfiles/portal/391370322/1-s2.0-S0304407622000781-main.pdf}
+\item McCullagh, P., \& Nelder, J. A. (1989). \textit{Generalized linear models} (2nd ed.). London, UK: Chapman and Hall.
+\item Nocedal, J., \& Wright, S. J. (2006). \textit{Numerical optimization} (2nd ed.). New York, NY, USA: Springer. \url{https://doi.org/10.1007/978-0-387-40065-5}
+\item R Core Team. (2024). \textit{R: A language and environment for statistical computing} (Version 4.3.3) [Computer software]. Vienna, Austria: R Foundation for Statistical Computing. \url{https://www.R-project.org/}
+\item Zeger, S. L., \& Liang, K.-Y. (1986). Longitudinal data analysis for discrete and continuous outcomes. \textit{Biometrics}, \textit{42}(1), 121--130. \url{https://doi.org/10.2307/2531248}
+\end{list}
+
+\end{document}

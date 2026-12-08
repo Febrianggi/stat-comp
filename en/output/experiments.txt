@@ -1,0 +1,6 @@
+   scenario                  status iteration     max_U max_difference time_seconds
+    default               converged        12 2.936e-09      0.000e+00        0.009
+ zero_start               converged        28 2.289e-09      6.232e-09        0.044
+  far_start               converged        27 3.268e-10      9.861e-09        0.043
+  loose_tol               converged         8 1.736e-05      6.974e-05        0.007
+    maxit_3 iteration limit reached         3 3.095e-02      7.274e-02        0.006

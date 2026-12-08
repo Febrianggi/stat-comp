@@ -1,0 +1,888 @@
+% Poisson GEE analysis of dengue cases in West Java, 2022--2024 (English version of laporan_script.tex)
+% Compile with XeLaTeX from the en/ folder: latexmk -xelatex report.tex
+% Tables and figures: Rscript en/analysis_water_vs_sanitation.R . en/results (from the repository root)
+\documentclass[12pt,a4paper]{report}
+
+% ---------- Page and fonts ----------
+\usepackage[left=4cm,top=4cm,right=3cm,bottom=3cm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage{unicode-math}
+\IfFontExistsTF{TeX Gyre Termes Math}{\setmathfont{TeX Gyre Termes Math}}{}
+\linespread{1.15}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx,booktabs,longtable,array,tabularx}
+\usepackage{caption}
+\usepackage{adjustbox}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{tocloft}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{float}
+\usepackage{indentfirst}
+\usepackage[authoryear,round]{natbib}
+\setcitestyle{aysep={,}}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,filecolor=black,
+            pdftitle={Proper Drinking Water Access, Proper Sanitation Access, and the Dengue Rate in West Java},
+            pdfauthor={Febrianggi Caesar Immanuel, Muhammad Fadhli Alfarizi, Gregorius Adiyatma Pradana, Bijan Ramadhan Aditri}]{hyperref}
+\usepackage{xurl}
+\urlstyle{same}
+
+% Chapter titles 14 pt, bold, centred: "CHAPTER I" then the chapter title on the next line
+\titleformat{\chapter}[display]{\centering\bfseries\fontsize{14}{17}\selectfont}
+  {CHAPTER \Roman{chapter}}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\titleformat{\section}{\bfseries\normalsize}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\bfseries\normalsize}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titleformat{name=\chapter,numberless}[block]{\centering\bfseries\fontsize{14}{17}\selectfont}{}{0pt}{}
+\newcommand{\babtanpanomor}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+
+% Contents, tables, figures
+\AtBeginDocument{\renewcommand{\contentsname}{CONTENTS}\renewcommand{\listtablename}{LIST OF TABLES}%
+  \renewcommand{\listfigurename}{LIST OF FIGURES}\renewcommand{\bibname}{REFERENCES}%
+  \renewcommand{\tablename}{Table}\renewcommand{\figurename}{Figure}}
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\fontsize{14}{17}\selectfont}\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\fontsize{14}{17}\selectfont}\renewcommand{\cftafterlottitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\fontsize{14}{17}\selectfont}\renewcommand{\cftafterloftitle}{\hfill}
+\setlength{\cftbeforetoctitleskip}{0pt}\setlength{\cftbeforelottitleskip}{0pt}\setlength{\cftbeforeloftitleskip}{0pt}
+\renewcommand{\cftchappresnum}{CHAPTER }
+\setlength{\cftchapnumwidth}{6em}
+\renewcommand{\cftchapaftersnum}{.}
+\renewcommand{\cftdotsep}{0.9}
+\renewcommand{\cftchapdotsep}{\cftdotsep}
+\renewcommand{\cftchapleader}{\normalfont\cftdotfill{\cftchapdotsep}}
+\renewcommand{\cftchapfont}{\normalfont}\renewcommand{\cftchappagefont}{\normalfont}
+\renewcommand{\cfttabpresnum}{Table }\setlength{\cfttabnumwidth}{5em}
+\renewcommand{\cftfigpresnum}{Figure }\setlength{\cftfignumwidth}{5.8em}
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+\renewcommand{\theequation}{\arabic{chapter}.\arabic{equation}}
+
+\captionsetup{labelfont=bf,labelsep=space,font=normalsize,justification=centering,skip=6pt}
+\captionsetup[table]{position=above}
+\renewcommand{\tablename}{Table}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{3pt}
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\LTcapwidth}{\textwidth}
+
+\pagestyle{fancy}\fancyhf{}\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true,
+  numbers=left,numberstyle=\tiny\color{gray},frame=single,rulecolor=\color{gray!60},
+  commentstyle=\color{gray!70!black},showstringspaces=false,inputencoding=utf8,
+  literate={²}{{$^2$}}1}
+
+% Table bodies are read verbatim from the R output files
+\makeatletter
+\newcommand{\isi}[1]{\@@input results/#1.tex }
+\makeatother
+\input{results/numbers.tex}
+\newcommand{\catat}[1]{\par\vspace{2pt}{\footnotesize #1\par}}
+
+% APA references, hanging indent
+\renewcommand{\bibname}{REFERENCES}
+\setlength{\bibsep}{6pt}
+\setlength{\bibhang}{1.25cm}
+\newcommand{\tautan}[1]{\url{#1}}
+
+% Contents, tables, figures in Word style: the number is followed directly by the title, even line spacing
+\makeatletter
+\renewcommand{\numberline}[1]{\@cftbsnum #1\@cftasnum\ \@cftasnumb}
+\makeatother
+\renewcommand{\cftchapaftersnum}{}
+\setlength{\cftchapindent}{0pt}\setlength{\cftsecindent}{1.2em}\setlength{\cftsubsecindent}{2.4em}
+\setlength{\cfttabindent}{0pt}\setlength{\cftfigindent}{0pt}
+\setlength{\cftbeforechapskip}{4pt}\setlength{\cftbeforesecskip}{4pt}\setlength{\cftbeforesubsecskip}{4pt}
+\setlength{\cftbeforetabskip}{4pt}\setlength{\cftbeforefigskip}{4pt}
+\setlength{\cftaftertoctitleskip}{18pt}\setlength{\cftafterlottitleskip}{18pt}\setlength{\cftafterloftitleskip}{18pt}
+\cftsetpnumwidth{1.6em}
+
+% Long lines in the lists of tables/figures: left aligned, continuation without a deep indent
+\setlength{\cfttabnumwidth}{0pt}\setlength{\cftfignumwidth}{0pt}
+\makeatletter\renewcommand{\@tocrmarg}{2.55em plus 1fil}\makeatother
+
+\begin{document}
+
+
+% ======================= COVER =======================
+\begin{titlepage}
+\centering
+{\bfseries\fontsize{14}{18}\selectfont Comparing the Associations of Proper Drinking Water Access and Proper Sanitation Access with the Dengue Haemorrhagic Fever Rate in the Regencies and Cities of West Java Province, 2022--2024\par}
+\vspace{0.4cm}
+{\itshape Submitted for the Statistical Computing Course, Class C\par}
+\vspace{1.1cm}
+\href{https://github.com/Febrianggi/stat-comp/blob/main/hasil/logo_unpad.png}{\includegraphics[width=9cm]{../hasil/logo_unpad.png}}\par
+\vspace{1.1cm}
+{\bfseries Prepared by: Group 7\par}
+\vspace{0.2cm}
+\begin{tabular}{ll}
+Febrianggi Caesar Immanuel & (140610240077)\\
+Muhammad Fadhli Alfarizi & (140610240061)\\
+Gregorius Adiyatma Pradana & (140610240065)\\
+Bijan Ramadhan Aditri & (140610240093)\\
+\end{tabular}\par
+\vspace{0.8cm}
+{\bfseries Lecturer:\par}
+\vspace{0.2cm}
+Dr. Defi Yusti Faidah, S.Si., M.Si.\par
+\vfill
+{\bfseries BACHELOR'S PROGRAMME IN STATISTICS\\
+FACULTY OF MATHEMATICS AND NATURAL SCIENCES\\
+UNIVERSITAS PADJADJARAN\\
+JATINANGOR\\
+2026\par}
+\end{titlepage}
+
+% ======================= FRONT MATTER =======================
+\pagenumbering{roman}
+\setcounter{page}{1}
+\phantomsection\addcontentsline{toc}{chapter}{CONTENTS}
+\tableofcontents
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{LIST OF TABLES}
+\begingroup\renewcommand{\addvspace}[1]{}\listoftables\endgroup
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+\begingroup\renewcommand{\addvspace}[1]{}\listoffigures\endgroup
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ======================= CHAPTER I =======================
+\chapter{INTRODUCTION}
+
+\section{Background}\label{sec:latar}
+Dengue haemorrhagic fever (DBD) is a disease caused by the dengue virus and transmitted by \textit{Aedes} mosquitoes. Most cases are mild, but severe dengue can be fatal, and transmission is highest in fast-growing urban settlements \citep{who2025}. In Indonesia, dengue has appeared every year since it was first recorded and surges in certain years \citep{harapan2019}. The timing of the peak also differs between provinces, and in West Java the peak tends to come later than in the provinces of northern Sumatra \citep{djaafara2026}.
+
+West Java shows a sharp rise-and-fall pattern. According to the West Java Provincial Health Profile, the provincial dengue rate fell from \lajua{} per 100,000 population in 2022 to \lajub{} in 2023, then jumped to \lajuc{} in 2024, equal to 61,423 cases in one year \citep{dinkes}. Surges like this load health centres and hospitals within a short time. The burden is also uneven: the three-year mean rate in \wTinggi{} reached \wTinggiL{} per 100,000 population, while in \wRendah{} it was only \wRendahL{}.
+
+\textit{Aedes} mosquitoes lay eggs in relatively clean standing water, mainly in man-made containers such as bathroom tubs, buckets, water jars, and discarded items \citep{who2025,bowman2014}. Household water and sanitation are therefore often named as part of dengue prevention. Two indicators available for every regency and city each year are the percentage of households with access to proper drinking water and the percentage of households with access to proper sanitation \citep{bps2025}. Both are also development targets that take up local budgets.
+
+The problem is that the direction of the link between these two indicators and dengue is unclear. Proper drinking water can reduce the need to store water, but households with a proper water source and an irregular supply still keep water in containers \citep{degroote2018}. Good sanitation should reduce standing water, but poorly maintained drains and septic tanks can become mosquito breeding sites \citep{rahmawati2025}. A systematic review of dengue and poverty also found that most studies that measured water and sanitation access found no clear relationship \citep{mulligan2015}. In West Java itself, the regions with the best drinking water access are often dense cities with high rates.
+
+This raises a simple question that matters to local governments: with a limited budget, which improvement is more closely tied to a lower dengue rate, proper drinking water access or proper sanitation access? If the question is not answered with data, prevention programmes risk relying on assumptions that may not hold in West Java. Funds could go to programmes weakly linked to dengue, while the regions at highest risk still face a surge of cases the following year.
+
+\section{Problem Identification}
+This study answers four questions using data from 27 regencies and cities in West Java for 2022--2024.
+\begin{enumerate}
+\item How does the Poisson GEE estimation with Broyden's Quasi-Newton method converge when the starting point, the tolerance, and the iteration limit change, and how close is the result to \texttt{geeglm()}?
+\item What are the direction and size of the association of proper drinking water access and proper sanitation access with the dengue rate after accounting for population density and year?
+\item Do the associations of the two indicators per one standard deviation differ in size, and how do the models compare in fit by QIC?
+\item How consistent are the associations of the two indicators when the uncertainty is computed with \textit{sandwich} standard errors, the cluster bootstrap, and the jackknife?
+\end{enumerate}
+
+\section{Aims and Objectives}
+This study aims to compare the associations of the two indicators with the dengue rate using a Poisson GEE. The analysis covers the evaluation of convergence and validation of the estimates, the measurement of the direction and size of the associations, the comparison of model fit, and a check of the consistency of the associations with three inference methods.
+
+\section{Benefits}
+For local governments and the Health Office, the results give early input on which environmental indicator is more consistently linked to the dengue rate at the regency and city level, which can inform the choice of water- and sanitation-based prevention programmes. The results are associational and need field confirmation before they are used as a basis for policy.
+
+For the authors, this study trains the application of models for repeated count data, writing an optimisation algorithm by hand and validating it against a package, and reporting uncertainty with several inference methods.
+
+For further research, the attached R scripts can be reused for other regencies and cities or for a longer period.
+
+\section{Scope and Limitations}
+\begin{enumerate}
+\item The case data are the recorded cases in the West Java Provincial Health Profile. Differences in reporting coverage between regions are reflected in the observed rates.
+\item The observation period is only three years (2022--2024) and the units are 27 regencies and cities, so the number of clusters for inference is limited.
+\item Environmental factors are represented by two Susenas indicators, proper drinking water access and proper sanitation access. These indicators measure the type of water source and sanitation facility, not the regularity of the water supply, water-storage habits, or the presence of larvae. Other indicators common in dengue studies, such as rainfall, temperature, humidity, the larva-free index, and poverty, are not included.
+\item The Susenas indicators come from a sample survey, so they carry sampling error that is not modelled.
+\item The analysis is at the regional level. The results cannot be applied directly to households or individuals, and cannot be read as cause and effect.
+\item Spatial dependence between neighbouring regions is not modelled.
+\end{enumerate}
+
+% ======================= CHAPTER II =======================
+\chapter{THEORETICAL BACKGROUND}
+
+\section{Household Environmental Factors and Dengue}
+\textit{Aedes aegypti} lives close to people and breeds in man-made water containers. The species thrives in dense settlements where people store water, sanitation is poor, and discarded containers are common \citep{bowman2014}. Population density, the way households obtain and store water, and the management of waste and standing water are therefore often studied as determinants of dengue risk \citep{who2025,degroote2018}.
+
+The empirical evidence is mixed. \citet{mulligan2015} reviewed studies of dengue and poverty and found that of five studies that measured water and sanitation access, four found no relationship. They also noted that the measures varied and usually used only water supply as a proxy. In Indonesia, a panel study of 34 provinces over 2017--2022 found that population density and proper sanitation access were both positively associated with dengue cases. The authors read the positive direction of sanitation as a result of poorly maintained infrastructure \citep{rahmawati2025}. At the regency and city level in West Java for 2018--2023, \citet{danarwindu2024} modelled the number of dengue cases with a two-way random-effects panel regression. In their table, proper sanitation has a significant negative coefficient, while clean water access has a $p$-value of about 0.05--0.08.
+
+This review shows three gaps. First, existing studies estimate water and sanitation in one model but do not formally compare the size of their associations on an equal scale. Second, \citet{danarwindu2024} used a linear model for the number of cases without accounting for different population sizes as exposure, although case counts are count data. Third, inference on data with few regions has not been checked with cluster resampling methods. This study fills these three gaps for West Java in 2022--2024.
+
+\section{GEE Models for Repeated Count Data}\label{sec:teorigee}
+
+\subsection{Count Data and Poisson Regression}\label{sec:poisson}
+Count data are the number of events in one unit of observation, taking the values $0,1,2,\dots$. Ordinary linear regression suits such data poorly because it can predict negative values and assumes constant variance, while the variance of count data usually grows with the mean \citep{cameron2013}. Poisson regression is a \textit{generalized linear model} (GLM) with three components \citep{mccullagh1989}: a Poisson response $Y_i$ with $E(Y_i)=\mu_i$ and $\mathrm{Var}(Y_i)=\mu_i$; a linear predictor $\eta_i=\mathbf{x}_i^\top\boldsymbol\beta$; and the log link, $\log\mu_i=\eta_i$.
+
+When units have different exposure, for example population $N_i$, the rate $\mu_i/N_i$ is modelled. This is done by adding $\log N_i$ as an \textit{offset}, a term whose coefficient is fixed at one:
+\begin{equation}
+\log\mu_i=\log N_i+\mathbf{x}_i^\top\boldsymbol\beta .
+\end{equation}
+In this form $\exp(\beta_j)$ is the \textit{incidence rate ratio} (IRR), the ratio of rates when $x_j$ rises by one unit with the other predictors fixed \citep{cameron2013}. The parameters $\boldsymbol\beta$ are estimated by maximising the log-likelihood
+\begin{equation}
+\ell(\boldsymbol\beta)=\sum_i\{y_i\eta_i-\mu_i-\log(y_i!)\},
+\end{equation}
+whose derivative with respect to $\boldsymbol\beta$ is the score equation $\sum_i\mathbf{x}_i(y_i-\mu_i)=\mathbf{0}$.
+
+\subsection{Overdispersion and Alternative Models}\label{sec:overdisp}
+Overdispersion occurs when the variance of the data exceeds the mean. Poisson coefficients then remain consistent as long as the mean model is correct, but model-based standard errors become too small \citep{cameron2013}. Two routes are common.
+
+The first is negative binomial regression, which adds a dispersion parameter so that $\mathrm{Var}(Y)=\mu+\alpha\mu^2$ \citep{hilbe2011}. This model requires the whole response distribution to be correct, and its standard version still assumes independent observations. With repeated data, random effects or a standard-error correction must be added.
+
+The second is the quasi-likelihood approach, which only specifies the mean-variance relationship, $\mathrm{Var}(Y)=\phi\mu$, without a full distribution \citep{mccullagh1989}. The dispersion parameter $\phi$ is estimated from Pearson residuals. This approach underlies the GEE in Section~\ref{sec:gee}. This study first considered the negative binomial model but did not use it as the main model, because the main issue is the correlation between years, and \textit{sandwich} standard errors already handle overdispersion without extra distributional assumptions.
+
+\subsection{Models for Longitudinal Data}\label{sec:longit}
+Longitudinal data are repeated observations on the same units. Observations within one unit (cluster) tend to be correlated, while observations from different units are independent. Three approaches were considered.
+\begin{enumerate}
+\item Linear panel regression (fixed or random effects), as in \citet{danarwindu2024}. It is easy to interpret, but treats the case count as a continuous response. It is not used for the reasons in Section~\ref{sec:poisson}.
+\item The \textit{generalized linear mixed model} (GLMM) adds a random effect per cluster to a GLM. Its coefficients are \textit{subject-specific}, the effect within one particular region, and estimation requires a distributional assumption for the random effects \citep{fitzmaurice2011}. The research question concerns the population average of regencies and cities, so this interpretation fits poorly. With only three observations per region, the distributional assumption for the random effects is also hard to check.
+\item \textit{Generalized Estimating Equations} (GEE) model the marginal (\textit{population-averaged}) mean and treat the within-cluster correlation as a nuisance \citep{liang1986,zeger1986}. Their coefficients compare the average of regions with different covariates, which matches the research question. This approach is used.
+\end{enumerate}
+
+\subsection{Generalized Estimating Equations}\label{sec:gee}
+Let cluster $i=1,\dots,G$ have $n_i$ observations with response $\mathbf{y}_i$, design matrix $\mathbf{X}_i$, and mean $\boldsymbol\mu_i$. GEE needs only three specifications \citep{liang1986}: the mean model $g(\boldsymbol\mu_i)=\mathbf{X}_i\boldsymbol\beta$, the variance function $\mathrm{Var}(Y_{it})=\phi\,v(\mu_{it})$, and the working correlation matrix $\mathbf{R}_i(\alpha)$. The working variance matrix of cluster $i$ is
+\begin{equation}
+\mathbf{V}_i=\phi\,\mathbf{A}_i^{1/2}\mathbf{R}_i(\alpha)\mathbf{A}_i^{1/2},\qquad \mathbf{A}_i=\mathrm{diag}\{v(\mu_{i1}),\dots,v(\mu_{in_i})\},
+\end{equation}
+and $\boldsymbol\beta$ solves the estimating equation
+\begin{equation}
+\mathbf{U}(\boldsymbol\beta)=\sum_{i=1}^{G}\mathbf{D}_i^\top\mathbf{V}_i^{-1}(\mathbf{y}_i-\boldsymbol\mu_i)=\mathbf{0},\qquad \mathbf{D}_i=\partial\boldsymbol\mu_i/\partial\boldsymbol\beta^\top .
+\end{equation}
+
+The independence working correlation sets $\mathbf{R}_i=\mathbf{I}$. The sandwich standard errors account for the grouping of three yearly observations per region. For a Poisson model with a log link and \textit{independence} working correlation, $\mathbf{D}_i^\top\mathbf{V}_i^{-1}=\phi^{-1}\mathbf{X}_i^\top$, so the estimating equation equals the Poisson score equation in Section~\ref{sec:poisson}.
+
+The variance of $\hat{\boldsymbol\beta}$ is estimated with the \textit{sandwich} estimator
+\begin{equation}
+\widehat{\mathrm{Var}}(\hat{\boldsymbol\beta})=\mathbf{B}^{-1}\mathbf{M}\mathbf{B}^{-1},\quad
+\mathbf{B}=\sum_i\mathbf{D}_i^\top\mathbf{V}_i^{-1}\mathbf{D}_i,\quad
+\mathbf{M}=\sum_i\mathbf{D}_i^\top\mathbf{V}_i^{-1}\hat{\mathbf{e}}_i\hat{\mathbf{e}}_i^\top\mathbf{V}_i^{-1}\mathbf{D}_i,
+\end{equation}
+with $\hat{\mathbf{e}}_i=\mathbf{y}_i-\hat{\boldsymbol\mu}_i$. Because $\mathbf{M}$ uses the actual residuals of each cluster, the estimator stays valid even when $\mathbf{R}_i$ and $\phi$ are wrong, as long as the number of clusters is large \citep{zeger1986}. With few clusters these standard errors tend to be too small \citep{mancl2001,gallis2020}.
+
+For model selection, GEE has no full likelihood, so AIC cannot be used. \citet{pan2001} proposed the \textit{quasi-likelihood under the independence model criterion} (QIC), $\mathrm{QIC}=-2Q(\hat{\boldsymbol\beta})+2\,\mathrm{tr}(\hat{\boldsymbol\Omega}_I\hat{\mathbf{V}}_R)$, where $Q$ is the quasi-likelihood under independence. A smaller QIC is preferred. For a Poisson model $Q=\sum(y\log\mu-\mu)/\phi$, so its scale depends on $\phi$.
+
+\subsection{Inference with Few Clusters}\label{sec:inferensi}
+With few clusters, \textit{sandwich} standard errors can be too small and the normal distribution for Wald statistics becomes too optimistic. Recommended corrections include the $t$ distribution with $G-1$ degrees of freedom, a bias-corrected \textit{sandwich} \citep{mancl2001}, and resampling at the cluster level \citep{mackinnon2023}.
+
+The cluster bootstrap draws $G$ clusters at random with replacement and refits the model on every resample. The standard deviation of the replicates estimates the standard error, and the 2.5\% and 97.5\% quantiles form the percentile interval \citep{efron2016}. The delete-one-cluster jackknife fits the model $G$ times, each time without one cluster. With $T$ the full estimate and $T_{(-i)}$ the estimate without cluster $i$, the pseudo-value $T_i=GT-(G-1)T_{(-i)}$ gives the estimate $\bar T$ and the variance $\sum_i(T_i-\bar T)^2/\{G(G-1)\}$ \citep{efron2016}. The cluster jackknife is closely related to the CV3 cluster variance estimator recommended for few clusters \citep{mackinnon2023}. The jackknife also shows which cluster moves the estimate the most.
+
+\subsection{Comparing the Size of Two Associations}\label{sec:banding}
+The coefficients of two predictors cannot be compared directly when their units or spreads differ. The usual solution is standardisation, $Z=(X-\bar X)/s_X$, so that $\exp(\beta)$ becomes the IRR for a one-standard-deviation increase. A one-standard-deviation increase represents a ``typical'' difference between units \citep{cameron2013}. A formal comparison uses the Wald test for the linear combination $\mathbf{c}^\top\boldsymbol\beta$:
+\begin{equation}
+T=\frac{\mathbf{c}^\top\hat{\boldsymbol\beta}}{\sqrt{\mathbf{c}^\top\widehat{\mathrm{Var}}(\hat{\boldsymbol\beta})\mathbf{c}}}.
+\end{equation}
+When the two coefficients have opposite signs, the hypothesis of equal size, $|\beta_a|=|\beta_b|$, is equivalent to $\beta_a+\beta_b=0$, so $\mathbf{c}$ holds 1 in both positions. The bootstrap can complement this test with the proportion of replicates in which $|\hat\beta_a^*|>|\hat\beta_b^*|$. Because the two predictors are correlated, both must enter the same model. Multicollinearity is checked with the \textit{variance inflation factor} (VIF); values below 5 are usually considered unproblematic.
+
+\section{Quasi-Newton Theory}\label{sec:teoriqn}
+
+\subsection{The Estimating Equation as a Root-Finding Problem}
+The GEE estimating equation $\mathbf{U}(\boldsymbol\beta)=\mathbf{0}$ in Section~\ref{sec:gee} has no closed-form solution, so its root is found iteratively. For this model, the algorithm solves the Poisson estimating equation with Broyden updates.
+
+\subsection{Newton-Raphson and Fisher Scoring}
+Newton-Raphson (known in GEE as Fisher scoring) updates $\boldsymbol\beta^{(k+1)}=\boldsymbol\beta^{(k)}-\mathbf{J}_k^{-1}\mathbf{U}_k$, where $\mathbf{J}_k=\partial\mathbf{U}/\partial\boldsymbol\beta^\top$ is approximated by $-\mathbf{B}_k=-\sum_i\mathbf{D}_i^\top\mathbf{V}_i^{-1}\mathbf{D}_i$ \citep{liang1986}. The method converges fast, but it must build and invert that $p\times p$ matrix at every iteration, and for non-\textit{independence} GEE the derivatives with respect to $\alpha$ and $\phi$ are ignored.
+
+\subsection{Broyden's Quasi-Newton Update}\label{sec:broyden}
+The Quasi-Newton method for systems of equations, Broyden's method, replaces $-\mathbf{J}_k^{-1}$ with an approximation $\mathbf{H}_k$ that is updated from values of $\mathbf{U}$ only \citep{nocedal2006}. With $\mathbf{s}_k=\boldsymbol\beta^{(k+1)}-\boldsymbol\beta^{(k)}$ and $\mathbf{y}_k=-(\mathbf{U}_{k+1}-\mathbf{U}_k)$, the new matrix must satisfy the secant equation $\mathbf{H}_{k+1}\mathbf{y}_k=\mathbf{s}_k$. Broyden's ("good") update of the inverse is
+\begin{equation}
+\mathbf{H}_{k+1}=\mathbf{H}_k+\frac{(\mathbf{s}_k-\mathbf{H}_k\mathbf{y}_k)\,\mathbf{s}_k^\top\mathbf{H}_k}{\mathbf{s}_k^\top\mathbf{H}_k\mathbf{y}_k}.
+\label{eq:broyden}
+\end{equation}
+Broyden's method converges superlinearly near the root \citep{nocedal2006}. Its weakness is that it needs more iterations than Newton-Raphson and is sensitive to the scale of the variables and to the starting point.
+
+\subsection{Search Direction, Step Length, and Stopping Rule}\label{sec:langkah}
+The search direction is $\mathbf{d}_k=\mathbf{H}_k\mathbf{U}_k$, and the step length $a_k$ is chosen by \textit{backtracking}: start at $a=1$ and halve it until $\|\mathbf{U}(\boldsymbol\beta^{(k)}+a\mathbf{d}_k)\|^2\le(1-c\,a)\|\mathbf{U}_k\|^2$ \citep{kochenderfer2019}. The initial matrix $\mathbf{H}_0=\mathbf{B}_0^{-1}$ is computed once at the starting point; after that no derivative is computed again, unless the step search fails and $\mathbf{H}$ is \textit{reset} to $\mathbf{B}^{-1}$ at the current point. Iteration stops when the largest element of $|\mathbf{U}(\boldsymbol\beta^{(k)})|$ is no larger than the set tolerance, or when the iteration limit is reached.
+
+\subsection{Relation to the Maximum Likelihood Estimate}\label{sec:mle}
+For a Poisson model with \textit{independence} working correlation, $\mathbf{U}(\boldsymbol\beta)$ equals the Poisson score equation (Sections~\ref{sec:poisson} and \ref{sec:gee}), so the \textit{independence} GEE point estimate equals the Poisson maximum likelihood estimate (MLE). What sets GEE apart is its marginal interpretation, the dispersion $\phi$, and the \textit{sandwich} standard errors that account for the correlation within clusters.
+
+% ======================= CHAPTER III =======================
+\chapter{RESEARCH METHODOLOGY}
+
+\section{Data Description}\label{sec:deskripsi}
+
+\subsection{Data and Variables}\label{sec:data}
+The data are a balanced panel of the 27 regencies and cities of West Java Province (18 regencies and 9 cities) in 2022, 2023, and 2024, giving $27\times3=81$ rows. The variables and the reasons for choosing them are summarised in Table~\ref{tab:variabel}.
+\begin{itemize}
+\item The number of dengue cases is taken from the male and female case columns of Table 72 of the West Java Provincial Health Profile, 2022, 2023, and 2024 editions \citep{dinkes}. The total of the 27 rows in each year equals the published provincial total.
+\item Population and population density (people/km$^2$) are taken from the population tables of BPS West Java \citep{bps2025}. Density is used as a control because high density eases transmission between people, and studies in Indonesia found a positive association between density and dengue cases \citep{rahmawati2025}.
+\item Proper drinking water access is the percentage of households whose main drinking water source is classed as proper by BPS, for example piped water, bore wells/pumps, protected wells, and protected springs. Proper sanitation access is the percentage of households that use their own or a shared toilet facility with a gooseneck toilet and final disposal to a septic tank or a waste treatment system. Both come from Susenas in the publication \textit{Provinsi Jawa Barat dalam Angka 2025}, Tables 4.3.8 and 4.3.9 \citep{bps2025}. Both were chosen because they relate to water storage containers and standing water, the breeding sites of \textit{Aedes} \citep{who2025,bowman2014}, and because earlier studies gave results in different directions \citep{mulligan2015,rahmawati2025,danarwindu2024}.
+\end{itemize}
+Region names from the Health Office were matched to BPS region names by region type (regency or city), name, and year. The full data are in Appendix~1.
+
+\begin{table}[H]
+\centering
+\caption{Research variables and their form in the model}\label{tab:variabel}
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+Variable & Symbol & Role and form in the model \\
+\midrule
+Dengue cases & $Y_{it}$ & Count response \\
+Population & $N_{it}$ & Exposure, enters as the \textit{offset} $\log N_{it}$ \\
+Population density & $X_1$ & Control; $Z_1$ = standardised log density \\
+Proper drinking water access (\%) & $X_2$ & Predictor being compared; $Z_2$ = standardised value \\
+Proper sanitation access (\%) & $X_3$ & Predictor being compared; $Z_3$ = standardised value \\
+Year & $D_{2023},D_{2024}$ & Control for the yearly pattern, reference 2022 \\
+Regency/city & $i$ & Cluster identifier (BPS region code), $G=27$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Descriptive Statistics and Exploratory Data Analysis}
+Checks during data preparation show that the data hold 81 rows for 27 regions, every region has exactly three years, no region-year pair is duplicated, and the number of missing values is \nNA. No imputation is therefore needed. Descriptive statistics of the five variables are given in Table~\ref{tab:deskriptif}.
+
+\begin{table}[H]
+\centering
+\caption{Descriptive statistics of the research variables (81 region-year observations)}\label{tab:deskriptif}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Variable & Min & Q1 & Median & Mean & Q3 & Max & SD \\
+\midrule
+\isi{descriptive}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:deskriptif} shows a mean of \rataY{} cases per region per year with a variance of \ragamY, about \rasioRagam{} times the mean. This points to strong overdispersion. Part of it comes from differences in population, which the \textit{offset} handles. Proper drinking water access is already high and narrowly spread (median 96\%), while proper sanitation access varies much more (44.8\% to 99.1\%). The distributions of case counts and rates are shown in Figure~\ref{fig:distribusi}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/case_distribution.pdf}{\includegraphics[width=\textwidth]{results/case_distribution.pdf}}
+\caption{Distribution of dengue case counts (left) and the dengue rate per 100,000 population (right)}\label{fig:distribusi}
+\end{figure}
+
+Figure~\ref{fig:distribusi} shows that both case counts and rates are right-skewed. About 80\% of region-year observations recorded fewer than 2,000 cases and a rate below 150 per 100,000 population, while a few observations are much higher. The yearly summary is given in Table~\ref{tab:pertahun}.
+
+\begin{table}[H]
+\centering
+\caption{Cases, dengue rate, and mean water and sanitation access per year}\label{tab:pertahun}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Year & Total cases & Total population & Rate per 100,000 & Mean water (\%) & Mean sanitation (\%) \\
+\midrule
+\isi{per_year}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:pertahun} shows that the provincial rate fell from \lajua{} to \lajub{} per 100,000 population in 2023, then rose to \lajuc{} in 2024. Mean water and sanitation access rose only slightly from year to year, so their differences are mainly between regions, not between years. The rate of each region is shown in Figure~\ref{fig:tren}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/yearly_trend.pdf}{\includegraphics[width=\textwidth]{results/yearly_trend.pdf}}
+\caption{Dengue rate per 100,000 population for each regency/city and for West Java, 2022--2024}\label{fig:tren}
+\end{figure}
+
+In Figure~\ref{fig:tren}, \nPola{} of the 27 regions follow the pattern of a fall in 2023 and a rise in 2024, like the provincial rate. Because almost every region shares this pattern, year must enter the model as a control. The mean rates of the regions are compared in Figure~\ref{fig:wilayah}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/regional_rates.pdf}{\includegraphics[width=0.95\textwidth]{results/regional_rates.pdf}}
+\caption{Mean dengue rate per 100,000 population by regency/city, 2022--2024}\label{fig:wilayah}
+\end{figure}
+
+Figure~\ref{fig:wilayah} shows the highest rate in \wTinggi{} (\wTinggiL{} per 100,000 population) and the lowest in \wRendah{} (\wRendahL). Dense cities dominate the top, but Sumedang Regency and Pangandaran Regency, which have low density, are also among the regions with the highest rates. The full regional figures are in Appendix~2. Linear relationships between the variables are summarised in Table~\ref{tab:korelasi}.
+
+\begin{table}[H]
+\centering
+\caption{Pearson correlations of the dengue rate and the three predictors ($n=81$)}\label{tab:korelasi}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Dengue rate & log density & Drinking water & Sanitation \\
+\midrule
+\isi{correlation}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:korelasi} shows that the dengue rate is positively correlated with proper drinking water access ($r=\rAirLaju$) and negatively with proper sanitation access ($r=\rSanLaju$). Water access is also strongly correlated with log density ($r=\rAirKep$) and moderately with sanitation ($r=\rAirSan$), while sanitation is almost uncorrelated with density ($r=\rSanKep$). These correlations do not adjust for year and treat the 81 rows as independent, so they are only descriptive. The scatter is shown in Figure~\ref{fig:pencar}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/water_sanitation_rate.pdf}{\includegraphics[width=\textwidth]{results/water_sanitation_rate.pdf}}
+\caption{Dengue rate against proper drinking water access (left) and proper sanitation access (right). The dashed line is a simple regression line}\label{fig:pencar}
+\end{figure}
+
+Figure~\ref{fig:pencar} shows opposite directions for the two indicators. In the left panel the highest rates cluster in regions with water access above 95\%, while observations with water access below 95\% mostly have low rates (median about 40 per 100,000). In the right panel the regression line slopes gently down and the points spread widely, so the link between sanitation and the rate is weak when no other variable is considered. To make sure the three predictors can enter the model together, multicollinearity is checked with the VIF in Table~\ref{tab:vif}.
+
+\begin{table}[H]
+\centering
+\caption{\textit{Variance inflation factor} (VIF) of the three predictors}\label{tab:vif}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Predictor & VIF \\
+\midrule
+\isi{vif}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The largest VIF in Table~\ref{tab:vif} is \vifMaks, far below 5. The three predictors can enter one model together without serious multicollinearity. The relationships between the predictors are shown in Figure~\ref{fig:antarprediktor}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/water_vs_sanitation.pdf}{\includegraphics[width=\textwidth]{results/water_vs_sanitation.pdf}}
+\caption{Proper sanitation access against proper drinking water access (left) and proper drinking water access against population density (right)}\label{fig:antarprediktor}
+\end{figure}
+
+Figure~\ref{fig:antarprediktor} shows that regions with high water access also tend to have good sanitation, but the spread is wide. The link between water access and density is much tighter: every region with density above 5,000 people/km$^2$ has water access above 97\%. Part of the positive correlation between water and the dengue rate in Table~\ref{tab:korelasi} may therefore reflect density, and density must be controlled in the model.
+
+\section{The GEE Model of This Study}\label{sec:model}
+The general model is the Poisson GEE
+\begin{equation}\label{eq:model}
+\log\mu_{it}=\log N_{it}+\beta_0+\beta_1D_{2023,t}+\beta_2D_{2024,t}+\beta_3Z_{1,it}+\beta_4Z_{2,it}+\beta_5Z_{3,it},
+\end{equation}
+with $\mathrm{Var}(Y_{it})=\phi\mu_{it}$ and an \textit{independence} working correlation. Four models are fitted to the same 81 rows: M0 (base model, $\beta_4=\beta_5=0$), M1 (water only, $\beta_5=0$), M2 (sanitation only, $\beta_4=0$), and M3 (combined model, the full equation~\ref{eq:model}). M3 is the main model for comparing water and sanitation.
+
+In short, the dengue rate is modelled with a log-link Poisson GEE and a log-population \textit{offset} (Sections~\ref{sec:poisson} and \ref{sec:gee}), with the \textit{independence} working correlation as the main model. Inference uses \textit{sandwich} standard errors with the $t_{G-1}$ distribution, the cluster bootstrap, and the delete-one-cluster jackknife (Section~\ref{sec:inferensi}). Water and sanitation are compared with standardised coefficients in one joint model, a Wald test of a linear combination, and QIC (Section~\ref{sec:banding}). Linear panel regression, GLMM, and the negative binomial model are not used, for the reasons in Sections~\ref{sec:overdisp} and \ref{sec:longit}. How the parameters are estimated is explained in Sections~\ref{sec:teoriqn} and \ref{sec:algo}.
+
+\section{Algorithm and Implementation in R}\label{sec:algo}
+
+\subsection{Quasi-Newton Algorithm for GEE}\label{sec:algoritma}
+The steps in Section~\ref{sec:teoriqn} form the following algorithm. Its inputs are the data sorted by cluster and time, the model formula with an \textit{offset}, the cluster identifier, the working correlation structure, the starting point $\boldsymbol\beta^{(0)}$, the tolerance, and the iteration limit.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item At $\boldsymbol\beta^{(0)}$, compute $\boldsymbol\mu$, the Pearson residuals $r_{it}$, and $\hat\phi$, with $\alpha=0$, then build $\mathbf{U}_0$ and $\mathbf{B}_0=\sum_i\mathbf{D}_i^\top\mathbf{V}_i^{-1}\mathbf{D}_i$. Set $\mathbf{H}_0=\mathbf{B}_0^{-1}$ and $k=0$.
+\item If $\max|\mathbf{U}_k|$ is no larger than the tolerance, stop with status converged. If $k$ has reached the iteration limit, stop with status iteration limit reached.
+\item Compute the direction $\mathbf{d}_k=\mathbf{H}_k\mathbf{U}_k$. If its largest element exceeds 5 (on the internal scale), shrink the direction so the step does not go too far.
+\item Starting at $a=1$, halve $a$ until $\|\mathbf{U}(\boldsymbol\beta^{(k)}+a\mathbf{d}_k)\|^2\le(1-10^{-4}a)\|\mathbf{U}_k\|^2$, at most 40 times. If this fails, replace $\mathbf{H}_k$ with $\mathbf{B}^{-1}$ at the current point and repeat step 3. If it fails again, stop with status line search failed.
+\item Set $\mathbf{s}_k=a\mathbf{d}_k$ and $\boldsymbol\beta^{(k+1)}=\boldsymbol\beta^{(k)}+\mathbf{s}_k$. Compute $\mathbf{U}_{k+1}$ with the independence working correlation and the dispersion recomputed at the new point, then $\mathbf{y}_k=-(\mathbf{U}_{k+1}-\mathbf{U}_k)$.
+\item Update $\mathbf{H}_{k+1}$ with equation~(\ref{eq:broyden}), increase $k$ by one, and return to step 2.
+\item After stopping, compute the \textit{sandwich} standard errors $\mathbf{B}^{-1}\mathbf{M}\mathbf{B}^{-1}$, the model-based standard errors, and the \textit{rate ratios} with their intervals.
+\end{enumerate}
+The bootstrap and the jackknife run the same algorithm on every resample. When a replicate does not converge from the default start, it is tried once more from the full-data estimate; if it still fails, the replicate is recorded as failed.
+
+\subsection{Implementation in R}\label{sec:implementasi}
+The algorithm is implemented in \href{https://github.com/Febrianggi/stat-comp/blob/main/en/group7_script.R}{\texttt{en/group7\_script.R}} (Appendix~4; the English version of \texttt{kelompok 7\_script.R}), which holds the four main functions and the helper functions in Table~\ref{tab:fungsi}. The \texttt{geepack} package is used only for validation and timing comparisons.
+
+\begin{table}[H]
+\centering
+\caption[Functions in \texttt{en/group7\_script.R}]{Functions in \href{https://github.com/Febrianggi/stat-comp/blob/main/en/group7_script.R}{\texttt{en/group7\_script.R}}}\label{tab:fungsi}
+\small
+\begin{tabularx}{\textwidth}{@{}p{4.6cm}X@{}}
+\toprule
+Function & Purpose \\
+\midrule
+\texttt{estimate\_quasi\_newton()} & Solves the GEE equations with Broyden's Quasi-Newton method; returns the coefficients, \textit{sandwich} standard errors, $\hat\alpha$, $\hat\phi$, the number of iterations, and the iteration trace. \\
+\texttt{estimate\_bootstrap()} & Cluster bootstrap: draws $G$ regions with replacement, gives a new cluster id to regions drawn more than once, and refits the model. \\
+\texttt{estimate\_jackknife()} & Delete-one-cluster jackknife with \textit{pseudo-values}. \\
+\texttt{compare\_estimates()} & Runs the three functions above from the same full fit and builds a comparison table of estimates, standard errors, and times. \\
+\texttt{read\_data()} & Reads the data, sorts it by region and year, and builds the standardised predictors. \\
+
+\texttt{.refit()} & Refits the model for one bootstrap or jackknife sample. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The defaults of \texttt{estimate\_quasi\_newton()} are as follows. The starting intercept is $\log(\sum y/\sum N)$ and the other coefficients are zero. The design columns are centred and scaled inside the function, and $\mathbf{U}$ is divided by $\sum y$, so the tolerance $\max|\mathbf{U}|\le10^{-8}$ does not depend on the units of the variables. The iteration limit is 100. The analysis script uses this function for estimation and \texttt{geeglm()} for validation.
+
+\subsection{Analysis Steps}\label{sec:tahapan}
+The analysis steps from data to interpretation are as follows.
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+\item Data preparation. The data are read and sorted by region code and then by year, because \texttt{geeglm()} assumes the rows of one cluster are consecutive \citep{halekoh2006}. The region-year key is checked for uniqueness, every region must have exactly three years, and missing values are checked. Density is log-transformed because its distribution is very skewed. Then $\log X_1$, $X_2$, and $X_3$ are standardised once with the mean and standard deviation of the 81 rows. The same standardisation is used in every fit and resample.
+\item Exploratory data analysis. This step computes descriptive statistics, total cases and rates per year, the mean rate per region, histograms, scatter plots of the rate against water and sanitation, the Pearson correlation matrix, and the VIF of the three predictors.
+\item Model specification. The formulas M0--M3 are built with the \textit{offset} $\log N_{it}$, year effects, and the region code as the cluster identifier.
+\item Quasi-Newton estimation and validation. Every model is estimated with \texttt{estimate\_quasi\_newton()} using the settings in Section~\ref{sec:implementasi}. The effect of the starting point, the tolerance, and the iteration limit is tested on model M3 (Section~\ref{sec:hasil}). The coefficients and standard errors are checked against \texttt{geeglm()} and, for \textit{independence}, against the Poisson MLE from \texttt{glm()}. Computing time is also compared with the packages: one fit is measured as the median of \nUlang{} repetitions, while the bootstrap and the jackknife are measured as total time on the same resamples (Section~\ref{sec:valid}).
+\item Inference and the water--sanitation comparison. Every coefficient is tested with the Wald statistic $T=\hat\beta/\mathrm{SE}$. $p$-values are computed from the $t_{26}$ distribution because $G=27$, and from the standard normal for comparison. The IRR and its 95\% confidence interval are computed as $\exp\{\hat\beta\pm t_{0.975;26}\mathrm{SE}\}$ with $t_{0.975;26}=\tkrit$. The sizes of the water and sanitation associations are compared in M3 with the test $H_0\colon\beta_4+\beta_5=0$ (Section~\ref{sec:banding}), and the fit of the four models is compared with QIC.
+\item Cluster bootstrap and jackknife. Model M3 is refitted on 999 cluster bootstrap samples with \textit{seed} 7007, and on 27 jackknife samples, each without one regency or city (78 rows). From both, the standard errors, the bias, the 95\% confidence intervals (percentile for the bootstrap, $\bar T\pm t_{0.975;26}\mathrm{SE}$ for the jackknife), the proportion of bootstrap replicates with the same sign, and the proportion of replicates with $|\hat\beta_4^*|>|\hat\beta_5^*|$ are computed. The regions that change the coefficients the most are recorded from the jackknife.
+
+\item Interpretation. Coefficients are read as IRRs per one standard deviation. Which predictor is more closely tied to the dengue rate is judged from three sides: the size of the coefficient, the test of the difference, and the consistency of the results in steps 5 and 6.
+\end{enumerate}
+
+% ======================= CHAPTER IV =======================
+\chapter{RESULTS AND DISCUSSION}
+
+\section{Computational Experiment Results}\label{sec:hasil}
+
+\subsection{Convergence of the Quasi-Newton Estimation}\label{sec:konvergensi}
+Convergence diagnostics of the four models are given in Table~\ref{tab:diagnostik}. The columns with differences from \texttt{geeglm()} are discussed in Section~\ref{sec:valid}.
+
+\begin{table}[H]
+\centering
+\caption{Quasi-Newton convergence diagnostics and differences from \texttt{geeglm()} (\textit{independence}, tolerance $10^{-8}$, limit of 100 iterations)}\label{tab:diagnostik}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lcrcccr@{}}
+\toprule
+Model & Status & Iterations & scaled max$|\mathbf{U}|$ & Max. diff. $\hat\beta$ & Max. diff. SE & $\hat\phi$ \\
+\midrule
+\isi{diagnostics}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:diagnostik} shows that all four models converge with status 0, and the combined model M3 needs \iterGab{} iterations. The last $\max|\mathbf{U}|$ values are all below the tolerance of $10^{-8}$. The dispersion $\hat\phi$ ranges from \phiMin{} to \phiMaks, far above 1, so pure Poisson standard errors are not usable and all inference below uses \textit{sandwich} or resampling standard errors. The iterations of model M3 are shown in Figure~\ref{fig:konvergensi}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/qn_convergence.pdf}{\includegraphics[width=\textwidth]{results/qn_convergence.pdf}}
+\caption{Convergence of model M3 by the norm of the estimating equation at each iteration}\label{fig:konvergensi}
+\end{figure}
+
+Figure~\ref{fig:konvergensi} shows that $\max|\mathbf{U}|$ falls almost steadily until it passes the $10^{-8}$ threshold at iteration \iterGab. The fall steepens in the last iterations, consistent with the superlinear convergence of Broyden's method once its approximation is close to the inverse Jacobian.
+
+\subsection{Experiments with Starting Point, Tolerance, and Iteration Limit}
+The effect of the algorithm settings on model M3 is given in Table~\ref{tab:eksperimen}.
+
+\begin{table}[H]
+\centering
+\caption{Quasi-Newton settings experiment on model M3 (\textit{independence})}\label{tab:eksperimen}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llrcc@{}}
+\toprule
+Scenario & Status & Iterations & scaled max$|\mathbf{U}|$ & Max. diff. from default \\
+\midrule
+\isi{experiments}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:eksperimen} shows that distant starting points still converge to the same solution, but need more iterations (\iterNol{} and \iterJauh{} iterations, against \iterGab{} from the default start). A tolerance of $10^{-4}$ stops after \iterLonggar{} iterations with coefficients that still differ in the fifth decimal, while the limit of three iterations stops before convergence. A start close to the solution saves iterations, and a tight tolerance is needed so that the numerical differences are far smaller than the standard errors.
+
+\subsection{Models with One Environmental Indicator}
+The models with water only (M1) or sanitation only (M2) are given in Table~\ref{tab:tunggal}. Year coefficients are not shown.
+
+\begin{table}[H]
+\centering
+\caption{Standardised coefficients in models M1 and M2 (\textit{sandwich} standard errors)}\label{tab:tunggal}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llrrrrrc@{}}
+\toprule
+Model & Predictor & $\hat\beta$ & SE & $p$ (normal) & $p$ ($t_{26}$) & IRR & 95\% CI of IRR \\
+\midrule
+\isi{single_models}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+In M1 (Table~\ref{tab:tunggal}), a one-standard-deviation rise in water access (\sdair{} percentage points) is associated with a dengue rate \irrairair{} times as high (95\% CI \loairair--\hiairair, $p=\pairair$), so it is not significant. In M2, a one-standard-deviation rise in sanitation access (\sdsan{} percentage points) is associated with a rate \irrsansan{} times as high, about \pctsansan\% lower. Its $p$-value is \pzsansan{} with the normal distribution and \psansan{} with $t_{26}$, right at the 5\% boundary. Used on their own, neither environmental indicator shows a convincing association.
+
+\subsection{The Combined Water and Sanitation Model}
+The results of model M3, which holds water and sanitation together, are given in Table~\ref{tab:gabungan}.
+
+\begin{table}[H]
+\centering
+\caption{Poisson GEE estimates of the combined model M3 with Quasi-Newton and \textit{sandwich} standard errors}\label{tab:gabungan}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrc@{}}
+\toprule
+Coefficient & $\hat\beta$ & SE & $T$ & $p$ (normal) & $p$ ($t_{26}$) & IRR & 95\% CI of IRR \\
+\midrule
+\isi{combined_model}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:gabungan} shows that once water and sanitation enter together, both become significant with opposite directions. At the same density and year, a one-standard-deviation rise in sanitation access is associated with a dengue rate \irrgabsan{} times as high (95\% CI \logabsan--\higabsan, $p=\pgabsan$ with $t_{26}$), about \pctgabsan\% lower. In a more practical unit, a 10-percentage-point rise in sanitation is associated with a rate \irrSanSepuluh{} times as high, or \pctSanSepuluh\% lower. In contrast, a one-standard-deviation rise in water access is associated with a rate \irrgabair{} times as high (95\% CI \logabair--\higabair, $p=\pgabair$), about \pctgabair\% higher. Density stays positively associated (IRR \irrgabkep{}, $p=\pgabkep$). The 2023 rate is about half the 2022 rate, and the 2024 rate about 1.56 times the 2022 rate. The change in the water and sanitation IRRs from the single models to the combined model is shown in Figure~\ref{fig:forest}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/forest_irr.pdf}{\includegraphics[width=\textwidth]{results/forest_irr.pdf}}
+\caption{IRR per one standard deviation for water and sanitation access in the single models (M1, M2) and the combined model (M3)}\label{fig:forest}
+\end{figure}
+
+Figure~\ref{fig:forest} shows that when they enter together, both IRRs move away from 1. The largest change is for water: its interval in M1 contains 1, while in M3 it lies entirely above 1. The sanitation interval in M2 touches 1, while in M3 it lies entirely below 1.
+
+\subsection{Cluster Bootstrap and Jackknife}\label{sec:resampling}
+All \nBoot{} bootstrap replicates and all \nJack{} jackknife fits of model M3 converged. The standard errors and the bias from the three methods are given in Table~\ref{tab:resampling-se}.
+
+\begin{table}[H]
+\centering
+\caption{Standard errors and bias of the M3 coefficients by method}\label{tab:resampling-se}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Coefficient & $\hat\beta$ & \textit{Sandwich} SE & Bootstrap SE & Jackknife SE & Bootstrap bias & Jackknife bias \\
+\midrule
+\isi{resampling_se}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:resampling-se} shows that the bootstrap and jackknife standard errors for water and sanitation are larger than the \textit{sandwich} standard errors, in line with the tendency of the \textit{sandwich} to be too small with 27 clusters. The bias of every coefficient is small relative to its standard error. The confidence intervals from the three methods are given in Table~\ref{tab:resampling-ci}.
+
+\begin{table}[H]
+\centering
+\caption{95\% confidence intervals of the M3 coefficients (log rate ratio scale, per one standard deviation)}\label{tab:resampling-ci}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Coefficient & \textit{Sandwich} Wald ($t_{26}$) & Bootstrap percentile & Jackknife ($t_{26}$) \\
+\midrule
+\isi{resampling_ci}
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:resampling-ci}, all three intervals for sanitation lie below zero. For water, the \textit{sandwich} and bootstrap intervals lie above zero, but the jackknife interval [\jciLoair; \jciHiair] contains zero. The spread of the coefficients over the replicates is shown in Figure~\ref{fig:resampling}.
+
+\begin{figure}[H]
+\centering
+\href{https://github.com/Febrianggi/stat-comp/blob/main/en/results/resampling_spread.pdf}{\includegraphics[width=\textwidth]{results/resampling_spread.pdf}}
+\caption{Spread of the water and sanitation coefficients over 999 bootstrap replicates (left) and 27 jackknife fits (right). Dotted lines are the full estimates}\label{fig:resampling}
+\end{figure}
+
+Figure~\ref{fig:resampling} shows that \psignsan\% of the bootstrap replicates for sanitation are negative and \psignair\% of the replicates for water are positive. The bootstrap spread of water is wider than that of sanitation. In the jackknife panel the water coefficient ranges from \jAirMin{} to \jAirMaks, while sanitation is tighter, from \jSanMin{} to \jSanMaks. The signs of the two coefficients never change. The regions that change the coefficients the most when deleted are given in Table~\ref{tab:jackpengaruh}.
+
+\begin{table}[H]
+\centering
+\caption{The five regencies/cities that change the M3 coefficients the most when deleted (jackknife)}\label{tab:jackpengaruh}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Region deleted & $\hat\beta_{Z_1}$ & $\hat\beta_{Z_2}$ (water) & Change in water & $\hat\beta_{Z_3}$ (sanitation) & Change in sanitation \\
+\midrule
+\isi{jack_influence}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:jackpengaruh} shows that the water coefficient is more sensitive to the set of regions. Without \jTop, the water coefficient rises to \jTopAir, while the sanitation coefficient barely changes (\jTopSan). For all five regions, the change in the water coefficient is always larger than the change in the sanitation coefficient.
+
+\subsection{Comparing the Size of the Associations and Model Fit}\label{sec:hasil-banding}
+In model M3, the difference between the absolute water and sanitation coefficients per one standard deviation is \dAbs. The Wald test gives $p=\pDelta$, and the 95\% bootstrap percentile interval for this difference is [\dAbsLo{} to \dAbsHi]. This interval contains zero.
+
+The fit of the four models is compared with QIC in Table~\ref{tab:qic}.
+
+\begin{table}[H]
+\centering
+\caption{QIC of the four models (\textit{independence} working correlation)}\label{tab:qic}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Parameters & QIC & QICu & QIC/$\hat\phi_{M3}$ & $\Delta$(QIC/$\hat\phi_{M3}$) \\
+\midrule
+\isi{qic}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:qic} shows that the combined model M3 has the smallest QIC. Of the single-indicator models, M2 (sanitation) beats M1 (water): on the dispersion-corrected scale, the difference from M3 is \qsSan{} for M2 and \qsAir{} for M1, while M0 without either is \qsDasar. Adding sanitation to the base model improves the fit more than adding water.
+
+\section{Validation of the Results}\label{sec:valid}
+\subsection{Coefficients and Standard Errors}\label{sec:validasi}
+The difference columns in Table~\ref{tab:diagnostik} show that the largest coefficient difference between \texttt{estimate\_quasi\_newton()} and \texttt{geeglm()} across the four models is \difMaks, and the largest \textit{sandwich} standard error difference is \difSEMaks. For M3, the largest coefficient difference from the Poisson MLE of \texttt{glm()} is \difMLE, in line with the equality of the \textit{independence} estimating equation and the Poisson score equation (Section~\ref{sec:mle}).
+
+\subsection{Bootstrap and Jackknife}
+The bootstrap and the jackknife were also rerun with \texttt{geeglm()}. The seed and the sampling order are the same, so its 999 bootstrap samples and 27 jackknife samples are identical to those of the main estimate. The largest difference in bootstrap standard errors is \dSEBootPaket{} and the largest difference in jackknife standard errors is \dSEJackPaket. The resampling results in Section~\ref{sec:resampling} therefore do not depend on the choice between \texttt{estimate\_quasi\_newton()} and the package.
+
+\subsection{Computing Time}\label{sec:waktu}
+Table~\ref{tab:waktu} compares the time for estimating and resampling model M3 with the script's functions and the reference functions in R.
+
+\begin{table}[H]
+\centering
+\caption{Computing time for estimating and resampling model M3}\label{tab:waktu}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Process & R implementation & \texttt{geeglm()} & \texttt{glm()} & Ratio / \texttt{geeglm()} \\
+\midrule
+\isi{timing}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:waktu} compares the median time of one fit and the total time of the bootstrap and the jackknife. For the bootstrap, the R implementation needs \wBootQN{} seconds and the package \wBootGee{} seconds.
+
+\section{Discussion and Interpretation}\label{sec:bahas}
+All four models reach the convergence tolerance, and their coefficients are close to the results of \texttt{geeglm()} (Table~\ref{tab:diagnostik}). The experiments on M3 show that a more distant start needs more iterations. A loose tolerance stops sooner at the cost of precision, while a limit of three iterations stops the estimation before convergence (Table~\ref{tab:eksperimen}).
+
+In the combined model, water access is positively and sanitation access negatively associated with the dengue rate (Table~\ref{tab:gabungan}). The Wald test and the bootstrap interval do not yet show that the two associations differ in size (Section~\ref{sec:hasil-banding}). QIC measures model fit. By this measure, sanitation improves the fit of the base model more than water does, and the combined model fits best of the four models tested (Table~\ref{tab:qic}).
+
+The negative direction of sanitation is consistent across the three inference methods. For water, the jackknife interval contains zero and deleting \jTop{} changes its estimate (Tables~\ref{tab:resampling-ci} and \ref{tab:jackpengaruh}). This shows that the sanitation association is more consistent in the regional data analysed.
+
+% ======================= CHAPTER V =======================
+\chapter{CONCLUSIONS AND RECOMMENDATIONS}
+
+\section{Conclusions}
+\begin{enumerate}
+\item With the default settings, all four Poisson GEE models converge. For M3, alternative starting points add iterations, a loose tolerance reduces precision, and a limit of three iterations is not enough to converge. The largest coefficient difference from \texttt{geeglm()} is \difMaks.
+\item In the combined model, a one-standard-deviation rise in proper drinking water access is associated with a dengue rate \irrgabair{} times as high, while a one-standard-deviation rise in proper sanitation access is associated with a rate \irrgabsan{} times as high, after accounting for population density and year.
+\item The evidence is not yet enough to say that the two associations differ in size ($p=\pDelta$ and the 95\% bootstrap interval contains zero). The combined model has the lowest QIC. Of the single-indicator models, the sanitation model has a lower QIC than the water model.
+\item The negative association of sanitation is consistent across \textit{sandwich} inference, the cluster bootstrap, and the jackknife. The positive association of water is more sensitive to the inference method and to the set of regions. Its jackknife interval contains zero, and deleting \jTop{} changes its estimate.
+\end{enumerate}
+
+\section{Recommendations}
+\begin{enumerate}
+\item For local governments and the Health Office, dengue risk monitoring should use the sanitation indicator, while the proper drinking water indicator should be complemented by measures closer to water-storage behaviour, such as the regularity of the water supply and the larva-free index. These results should be confirmed by field studies before they are used to allocate budgets.
+\item For further research, the observation period can be extended and the unit of analysis reduced to the district level to increase the number of clusters. Climate covariates (rainfall, temperature, humidity), poverty, and vector indicators should be added to test whether the positive association of water disappears once urban characteristics are controlled more fully.
+\item On the method side, the standard errors can be corrected for small samples, for example with the correction of \citet{mancl2001} or the wild cluster bootstrap \citep{mackinnon2023}. Spatial dependence between neighbouring regions can also be modelled. The Quasi-Newton implementation can be extended with a small-cluster standard-error correction inside the same function, and sped up by computing residual pairs for $\alpha$ once per iteration or by moving the per-cluster loop to compiled code.
+\end{enumerate}
+
+% ======================= REFERENCES =======================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{REFERENCES}
+\begin{thebibliography}{99}
+
+\bibitem[{Badan Pusat Statistik Provinsi Jawa Barat}(2025)]{bps2025}
+Badan Pusat Statistik Provinsi Jawa Barat. (2025). \textit{Provinsi Jawa Barat dalam angka 2025} [West Java Province in figures 2025]. Bandung, Indonesia: BPS Provinsi Jawa Barat. \tautan{https://jabar.bps.go.id/id/publication/2025/02/28/d906b36c4b300ab77908dfe2/provinsi-jawa-barat-dalam-angka-2025.html}
+
+\bibitem[Bowman et~al.(2014)]{bowman2014}
+Bowman, L. R., Runge-Ranzinger, S., \& McCall, P. J. (2014). Assessing the relationship between vector indices and dengue transmission: A systematic review of the evidence. \textit{PLOS Neglected Tropical Diseases}, \textit{8}(5), e2848. \tautan{https://doi.org/10.1371/journal.pntd.0002848}
+
+\bibitem[Cameron \& Trivedi(2013)]{cameron2013}
+Cameron, A. C., \& Trivedi, P. K. (2013). \textit{Regression analysis of count data} (2nd ed.). Cambridge, UK: Cambridge University Press. \tautan{https://doi.org/10.1017/CBO9781139013567}
+
+\bibitem[Danarwindu \& Fadhlurrahman(2024)]{danarwindu2024}
+Danarwindu, G. A., \& Fadhlurrahman, M. G. (2024). Statistical perspective of dengue hemorrhagic fever in West Java: Insights from two-way RE model. \textit{ENTHUSIASTIC: International Journal of Applied Statistics and Data Science}, \textit{4}(2), 119--131. \tautan{https://journal.uii.ac.id/ENTHUSIASTIC/article/view/36203}
+
+\bibitem[Degroote et~al.(2018)]{degroote2018}
+Degroote, S., Zinszer, K., \& Ridde, V. (2018). Interventions for vector-borne diseases focused on housing and hygiene in urban areas: A scoping review. \textit{Infectious Diseases of Poverty}, \textit{7}, 96. \tautan{https://doi.org/10.1186/s40249-018-0477-5}
+
+\bibitem[{Dinas Kesehatan Provinsi Jawa Barat}(2022--2024)]{dinkes}
+Dinas Kesehatan Provinsi Jawa Barat. (2022--2024). \textit{Profil kesehatan Provinsi Jawa Barat tahun 2022, 2023, dan 2024} [West Java health profile 2022, 2023, and 2024] (Table 72). Bandung, Indonesia: Dinas Kesehatan Provinsi Jawa Barat. \tautan{https://diskes.jabarprov.go.id/profilkesehatan}
+
+\bibitem[Djaafara et~al.(2026)]{djaafara2026}
+Djaafara, B. A., Elyazar, I. R. F., Silalahi, F. S. M., et al. (2026). Dengue transmission heterogeneity across Indonesia's archipelago: Climate-driven spatiotemporal patterns and policy implications. \textit{PLOS Neglected Tropical Diseases}, \textit{20}(3), e0014135. \tautan{https://doi.org/10.1371/journal.pntd.0014135}
+
+\bibitem[Efron \& Hastie(2016)]{efron2016}
+Efron, B., \& Hastie, T. (2016). \textit{Computer age statistical inference: Algorithms, evidence, and data science}. Cambridge, UK: Cambridge University Press. \tautan{https://hastie.su.domains/CASI/}
+
+\bibitem[Fitzmaurice et~al.(2011)]{fitzmaurice2011}
+Fitzmaurice, G. M., Laird, N. M., \& Ware, J. H. (2011). \textit{Applied longitudinal analysis} (2nd ed.). Hoboken, NJ, USA: John Wiley \& Sons.
+
+\bibitem[Gallis et~al.(2020)]{gallis2020}
+Gallis, J. A., Li, F., \& Turner, E. L. (2020). xtgeebcv: A command for bias-corrected sandwich variance estimation for GEE analyses of cluster randomized trials. \textit{The Stata Journal}, \textit{20}(2), 363--381. \tautan{https://ageconsearch.umn.edu/record/340358}
+
+\bibitem[Halekoh et~al.(2006)]{halekoh2006}
+Halekoh, U., Højsgaard, S., \& Yan, J. (2006). The R package geepack for generalized estimating equations. \textit{Journal of Statistical Software}, \textit{15}(2), 1--11. \tautan{https://doi.org/10.18637/jss.v015.i02}
+
+\bibitem[Harapan et~al.(2019)]{harapan2019}
+Harapan, H., Michie, A., Mudatsir, M., Sasmono, R. T., \& Imrie, A. (2019). Epidemiology of dengue hemorrhagic fever in Indonesia: Analysis of five decades data from the National Disease Surveillance. \textit{BMC Research Notes}, \textit{12}, 350. \tautan{https://doi.org/10.1186/s13104-019-4379-9}
+
+\bibitem[Hilbe(2011)]{hilbe2011}
+Hilbe, J. M. (2011). \textit{Negative binomial regression} (2nd ed.). Cambridge, UK: Cambridge University Press.
+
+\bibitem[Højsgaard et~al.(2025)]{geepack}
+Højsgaard, S., Halekoh, U., \& Yan, J. (2025). \textit{geepack: Generalized estimating equation package} (Version 1.3.13) [R package]. Vienna, Austria: CRAN. \tautan{https://cran.r-project.org/package=geepack}
+
+\bibitem[Kochenderfer \& Wheeler(2019)]{kochenderfer2019}
+Kochenderfer, M. J., \& Wheeler, T. A. (2019). \textit{Algorithms for optimization}. Cambridge, MA, USA: MIT Press. \tautan{https://algorithmsbook.com/optimization/}
+
+\bibitem[Liang \& Zeger(1986)]{liang1986}
+Liang, K.-Y., \& Zeger, S. L. (1986). Longitudinal data analysis using generalized linear models. \textit{Biometrika}, \textit{73}(1), 13--22. \tautan{https://doi.org/10.1093/biomet/73.1.13}
+
+\bibitem[MacKinnon et~al.(2023)]{mackinnon2023}
+MacKinnon, J. G., Nielsen, M. Ø., \& Webb, M. D. (2023). Cluster-robust inference: A guide to empirical practice. \textit{Journal of Econometrics}, \textit{232}(2), 272--299. \tautan{https://pure.au.dk/ws/portalfiles/portal/391370322/1-s2.0-S0304407622000781-main.pdf}
+
+\bibitem[Mancl \& DeRouen(2001)]{mancl2001}
+Mancl, L. A., \& DeRouen, T. A. (2001). A covariance estimator for GEE with improved small-sample properties. \textit{Biometrics}, \textit{57}(1), 126--134. \tautan{https://doi.org/10.1111/j.0006-341X.2001.00126.x}
+
+\bibitem[McCullagh \& Nelder(1989)]{mccullagh1989}
+McCullagh, P., \& Nelder, J. A. (1989). \textit{Generalized linear models} (2nd ed.). London, UK: Chapman and Hall.
+
+\bibitem[Mulligan et~al.(2015)]{mulligan2015}
+Mulligan, K., Dixon, J., Sinn, C. J., \& Elliott, S. J. (2015). Is dengue a disease of poverty? A systematic review. \textit{Pathogens and Global Health}, \textit{109}(1), 10--18. \tautan{https://doi.org/10.1179/2047773214Y.0000000168}
+
+\bibitem[Nocedal \& Wright(2006)]{nocedal2006}
+Nocedal, J., \& Wright, S. J. (2006). \textit{Numerical optimization} (2nd ed.). New York, NY, USA: Springer. \tautan{https://doi.org/10.1007/978-0-387-40065-5}
+
+\bibitem[Pan(2001)]{pan2001}
+Pan, W. (2001). Akaike's information criterion in generalized estimating equations. \textit{Biometrics}, \textit{57}(1), 120--125. \tautan{https://doi.org/10.1111/j.0006-341X.2001.00120.x}
+
+\bibitem[R Core Team(2024)]{rcore}
+R Core Team. (2024). \textit{R: A language and environment for statistical computing} (Version 4.3.3) [Computer software]. Vienna, Austria: R Foundation for Statistical Computing. \tautan{https://www.R-project.org/}
+
+\bibitem[Rahmawati et~al.(2025)]{rahmawati2025}
+Rahmawati, Y., Jamil, I. R., \& Hidayah, I. (2025). A spatial analysis on heterogenous determinant of dengue fever cases in Indonesia. \textit{Journal of Geovisualization and Spatial Analysis}, \textit{9}, 10. \tautan{https://scholarlypublications.universiteitleiden.nl/handle/1887/4245425}
+
+\bibitem[{World Health Organization}(2025)]{who2025}
+World Health Organization. (2025, August 21). \textit{Dengue and severe dengue} [Fact sheet]. Geneva, Switzerland: WHO. \tautan{https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue}
+
+\bibitem[Zeger \& Liang(1986)]{zeger1986}
+Zeger, S. L., \& Liang, K.-Y. (1986). Longitudinal data analysis for discrete and continuous outcomes. \textit{Biometrics}, \textit{42}(1), 121--130. \tautan{https://doi.org/10.2307/2531248}
+
+\end{thebibliography}
+
+% ======================= APPENDICES =======================
+\clearpage
+\phantomsection
+\chapter*{APPENDICES}
+\addcontentsline{toc}{chapter}{APPENDICES}
+\renewcommand{\thetable}{A.\arabic{table}}
+\setcounter{table}{0}
+
+\phantomsection\addcontentsline{toc}{section}{Appendix 1. Research Dataset}
+\noindent\textbf{Appendix 1. Research Dataset}\par
+Data file: \href{https://github.com/Febrianggi/stat-comp/blob/main/Data_Kelompok\%207.csv}{\texttt{Data\_Kelompok 7.csv}} (81 rows). $Y$ cases, $N$ population, $X_1$ density (people/km$^2$), $X_2$ proper drinking water access (\%), $X_3$ proper sanitation access (\%).
+{\small
+\begin{longtable}{@{}rlrrrrrr@{}}
+\caption{Research dataset by regency/city and year}\label{tab:dataset}\\
+\toprule
+Code & Regency/city & Year & $Y$ & $N$ & $X_1$ & $X_2$ & $X_3$ \\
+\midrule
+\endfirsthead
+\multicolumn{8}{c}{\tablename~\thetable: Research dataset (continued)}\\
+\toprule
+Code & Regency/city & Year & $Y$ & $N$ & $X_1$ & $X_2$ & $X_3$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\isi{dataset}
+\end{longtable}}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Appendix 2. Summary by Regency/City}
+\noindent\textbf{Appendix 2. Summary by Regency/City}\par
+{\footnotesize
+\begin{longtable}{@{}rlrrrrr@{}}
+\caption{Means for 2022--2024 by regency/city, sorted by dengue rate}\label{tab:wilayah}\\
+\toprule
+No & Regency/city & Cases & Rate/100,000 & Density & Water (\%) & Sanitation (\%) \\
+\midrule
+\endfirsthead
+\toprule
+No & Regency/city & Cases & Rate/100,000 & Density & Water (\%) & Sanitation (\%) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\isi{regions}
+\end{longtable}}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Appendix 3. Water and Sanitation Analysis Script}
+\noindent\textbf{Appendix 3. Water and Sanitation Analysis Script}\par\noindent File \href{https://github.com/Febrianggi/stat-comp/blob/main/en/analysis_water_vs_sanitation.R}{\texttt{en/analysis\_water\_vs\_sanitation.R}}.\par
+\lstinputlisting[language=R]{analysis_water_vs_sanitation.R}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Appendix 4. Quasi-Newton, Bootstrap, Jackknife, and Comparison Functions}
+\noindent\textbf{Appendix 4. Quasi-Newton, Bootstrap, Jackknife, and Comparison Functions}\par\noindent File \href{https://github.com/Febrianggi/stat-comp/blob/main/en/group7_script.R}{\texttt{en/group7\_script.R}}.\par
+\lstinputlisting[language=R]{group7_script.R}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Appendix 5. Console Output}
+\noindent\textbf{Appendix 5. Console Output} (\href{https://github.com/Febrianggi/stat-comp/blob/main/en/output/analysis_output.txt}{\texttt{en/output/analysis\_output.txt}})\par
+\noindent The timings in this log come from a separate run of the English scripts and depend on the computer; Table~\ref{tab:waktu} reports the measurements of the original run.\par
+\lstinputlisting[numbers=none,basicstyle=\ttfamily\tiny]{output/analysis_output.txt}
+
+\end{document}

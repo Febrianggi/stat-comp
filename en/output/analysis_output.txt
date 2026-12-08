@@ -1,0 +1,73 @@
+            rows          regions               na three_per_region       duplicates 
+              81               27                0                1                0 
+                               nm           qn         gee         glm        r
+1 One fit, \\textit{independence}  0.009208918 0.003599048 0.001478195 2.558710
+2        Bootstrap 999 replicates 10.472000000 3.769000000          NA 2.778456
+3         Jackknife 27 replicates  0.241000000 0.100000000          NA 2.410000
+Done. Macros: 132 
+                      nNA                     sdair                     sdsan                      sdlk 
+                      "0"                    "5.22"                   "15.81"                   "1.107" 
+                  kalikep                    ragamY                     rataY                rasioRagam 
+                   "3.03"               "1,834,950"                 "1,448.9"                   "1,266" 
+                    lajua                     lajub                     lajuc                     nPola 
+                  "74.10"                   "38.76"                  "122.00"                      "24" 
+                 rAirLaju                  rSanLaju                   rAirKep                   rSanKep 
+                  "0.331"                "$-$0.199"                   "0.620"                   "0.054" 
+                  rAirSan                  rKepLaju                   vifMaks                   wTinggi 
+                  "0.426"                   "0.420"                    "2.17"           "Sukabumi City" 
+                 wTinggiL                   wRendah                  wRendahL                  nKlaster 
+                 "283.28"        "Sukabumi Regency"                   "15.81"                      "27" 
+                      dft                     tkrit                   iterGab                   difMaks 
+                     "26"                   "2.056"                      "12"  "$1.18 \\times 10^{-8}$" 
+                difSEMaks                    phiGab                    phiMin                   phiMaks 
+ "$1.24 \\times 10^{-9}$"                   "426.9"                     "427"                     "506" 
+                  bairair                   pairair                  pzairair                 irrairair 
+                  "0.108"                   "0.395"                   "0.387"                   "1.114" 
+                 loairair                  hiairair                 pctairair                   bairkep 
+                  "0.861"                   "1.442"                    "11.4"                   "0.344" 
+                  pairkep                  pzairkep                 irrairkep                  loairkep 
+                  "0.008"                   "0.004"                   "1.411"                   "1.101" 
+                 hiairkep                 pctairkep                   bsansan                   psansan 
+                  "1.808"                    "41.1"                "$-$0.135"                   "0.050" 
+                 pzsansan                 irrsansan                  losansan                  hisansan 
+                  "0.040"                   "0.874"                   "0.763"                   "1.000" 
+                pctsansan                   bsankep                   psankep                  pzsankep 
+                   "12.6"                   "0.429"                   "0.000"                   "0.000" 
+                irrsankep                  losankep                  hisankep                 pctsankep 
+                  "1.535"                   "1.308"                   "1.802"                    "53.5" 
+                  bgabair                   pgabair                  pzgabair                 irrgabair 
+                  "0.333"                   "0.025"                   "0.017"                   "1.395" 
+                 logabair                  higabair                 pctgabair                   bgabsan 
+                  "1.046"                   "1.861"                    "39.5"                "$-$0.250" 
+                  pgabsan                  pzgabsan                 irrgabsan                  logabsan 
+                  "0.001"                   "0.000"                   "0.779"                   "0.679" 
+                 higabsan                 pctgabsan                   bgabkep                   pgabkep 
+                  "0.894"                    "22.1"                   "0.251"                   "0.017" 
+                 pzgabkep                 irrgabkep                  logabkep                  higabkep 
+                  "0.011"                   "1.285"                   "1.049"                   "1.575" 
+                pctgabkep             irrAirSepuluh             irrSanSepuluh             pctSanSepuluh 
+                   "28.5"                   "1.894"                   "0.854"                    "14.6" 
+            pctAirSepuluh                  selisihB                   seDelta                    zDelta 
+                   "89.4"                   "0.083"                   "0.130"                    "0.64" 
+                   pDelta                     covAS                     qsAir                     qsSan 
+                  "0.528"                "$-$0.381"                   "12.37"                    "8.43" 
+                  qsDasar                     nBoot                     nJack                     tBoot 
+                  "13.67"                     "999"                      "27"                    "10.5" 
+                 bciLoair                  bciHiair                  jciLoair                  jciHiair 
+                  "0.062"                   "0.727"                "$-$0.050"                   "0.643" 
+                 psignair                  bciLosan                  bciHisan                  jciLosan 
+                   "99.3"                "$-$0.435"                "$-$0.058"                "$-$0.394" 
+                 jciHisan                  psignsan                 pAirLebih                      dAbs 
+               "$-$0.072"                    "98.8"                    "71.4"                   "0.083" 
+                   dAbsLo                    dAbsHi                      jTop                   jTopAir 
+               "$-$0.150"                   "0.444"           "Garut Regency"                   "0.428" 
+                  jTopSan                   jAirMin                  jAirMaks                   jSanMin 
+               "$-$0.255"                   "0.247"                   "0.428"                "$-$0.288" 
+                 jSanMaks                   jAirPos                   jSanNeg                    difMLE 
+               "$-$0.215"                      "27"                      "27"  "$1.12 \\times 10^{-8}$" 
+                  iterNol                  iterJauh               iterLonggar                 wRasioMin 
+                     "28"                      "27"                       "8"                     "2.4" 
+               wRasioMaks                 wRasioInd                wRasioBoot                   wBootQN 
+                    "2.8"                     "2.6"                     "2.8"                    "10.5" 
+                 wBootGee              dSEBootPaket              dSEJackPaket                    nUlang 
+                    "3.8" "$6.44 \\times 10^{-10}$"  "$2.02 \\times 10^{-8}$"                     "100" 

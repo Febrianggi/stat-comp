@@ -6,7 +6,7 @@ A regency/city panel analysis in West Java Province comparing whether access to 
 
 **Interactive dashboard:** https://febrianggi.github.io/stat-comp/dashboard/ (served from [`dashboard/index.html`](dashboard/index.html))
 
-**Key documents & data:** [Full Report (PDF)](laporan_script.pdf) · [Script Documentation (PDF)](dokumentasi_script.pdf) · [Dataset CSV](Data_Kelompok%207.csv) · [Data Dictionary](Kamus%20Data_Kelompok%207.csv) · [Changelog](CHANGELOG.md)
+**Key documents & data:** [Full Report (PDF)](en/report.pdf) · [Script Documentation (PDF)](en/script_documentation.pdf) · Indonesian originals: [Laporan](laporan_script.pdf), [Dokumentasi Skrip](dokumentasi_script.pdf) · [Dataset CSV](Data_Kelompok%207.csv) · [Data Dictionary](Kamus%20Data_Kelompok%207.csv) · [Changelog](CHANGELOG.md)
 
 ---
 
@@ -198,6 +198,19 @@ Open http://localhost:8000/dashboard/ (http://localhost:8000 redirects there aut
    xelatex laporan_script.tex
    ```
 
+### English Versions of the Scripts and Documents
+
+The folder `en/` holds English versions of both scripts and both documents. `en/group7_script.R` keeps the code of `kelompok 7_script.R` on the same line numbers, with English function names (`estimate_quasi_newton()`, `estimate_bootstrap()`, `estimate_jackknife()`, `compare_estimates()`, `read_data()`), comments, and messages. Its estimates match the Indonesian outputs in `hasil/`.
+
+```bash
+Rscript -e 'source("en/group7_script.R")'                 # writes CSV files and the convergence plot to en/results/
+Rscript en/analysis_water_vs_sanitation.R . en/results    # English tables, figures, and numbers.tex
+(cd en && latexmk -xelatex report.tex)                    # en/report.pdf
+(cd en && latexmk -xelatex script_documentation.tex)      # en/script_documentation.pdf
+```
+
+On the dashboard, **Full Report (PDF)** and **Script Documentation** open the English PDFs when the page is in **EN** and the Indonesian PDFs in **ID**.
+
 ---
 
 ## Repository Structure
@@ -213,6 +226,7 @@ Open http://localhost:8000/dashboard/ (http://localhost:8000 redirects there aut
 | `laporan_script.pdf` / `.tex` / `.docx` | Full research report with LaTeX source and Word copy |
 | `dokumentasi_script.pdf` / `.tex` | Technical script documentation (functions, parameters, outputs, and examples) |
 | `hasil/` | All generated CSV/TeX tables and PDF/PNG analysis figures |
+| `en/` | English scripts (`group7_script.R`, `analysis_water_vs_sanitation.R`), report and script documentation (`.tex` + `.pdf`), results (`en/results/`), and example console output (`en/output/`) |
 | `keluaran/` & `contoh_output.txt` & `output_analisis.txt` | Archived console outputs for reproducibility verification |
 | [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) | Commit-by-commit change history in English and Indonesian |
 

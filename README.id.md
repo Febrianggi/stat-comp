@@ -198,6 +198,10 @@ Buka http://localhost:8000/dashboard/ (http://localhost:8000 otomatis diarahkan 
    xelatex laporan_script.tex
    ```
 
+### Versi Bahasa Inggris
+
+Folder `en/` berisi versi bahasa Inggris kedua skrip dan kedua dokumen: `en/group7_script.R` (kode sama dengan `kelompok 7_script.R` pada nomor baris yang sama, dengan nama fungsi, komentar, dan pesan berbahasa Inggris), `en/analysis_water_vs_sanitation.R`, `en/report.pdf`, dan `en/script_documentation.pdf`. Hasil estimasinya sama dengan keluaran di `hasil/`. Di dasbor, tombol **Laporan Lengkap (PDF)** dan **Dokumentasi Skrip** membuka PDF bahasa Inggris saat halaman dalam mode **EN**.
+
 ---
 
 ## Struktur Repositori
@@ -213,6 +217,7 @@ Buka http://localhost:8000/dashboard/ (http://localhost:8000 otomatis diarahkan 
 | `laporan_script.pdf` / `.tex` / `.docx` | Laporan penelitian lengkap beserta sumber LaTeX dan salinan Word |
 | `dokumentasi_script.pdf` / `.tex` | Dokumentasi teknis fungsi, parameter, keluaran, dan contoh pemakaian skrip |
 | `hasil/` | Seluruh tabel CSV/TeX dan grafik PDF/PNG hasil analisis |
+| `en/` | Versi bahasa Inggris: skrip (`group7_script.R`, `analysis_water_vs_sanitation.R`), laporan dan dokumentasi skrip (`.tex` + `.pdf`), hasil (`en/results/`), dan contoh keluaran konsol (`en/output/`) |
 | `keluaran/` & `contoh_output.txt` & `output_analisis.txt` | Arsip keluaran konsol untuk pemeriksaan reproduksibilitas |
 | [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit dalam bahasa Indonesia dan Inggris |
 

@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-07 — Menambahkan dasbor interaktif dwibahasa GEE Poisson dan memperbarui dokumentasi](#2026-12-07-menambahkan-dasbor-interaktif-dwibahasa-gee-poisson-dan-memperbarui-dokumentasi)
+- [2026-12-08 — Skrip dan dokumen bahasa Inggris, tautan sesuai bahasa, perbaikan grafik, warna KPI yang lebih tenang](#2026-12-08-skrip-dan-dokumen-bahasa-inggris-tautan-sesuai-bahasa-perbaikan-grafik-warna-kpi-yang-lebih-tenang)
+- [`de7a627` · 2026-12-07 — Menambahkan dasbor interaktif dwibahasa GEE Poisson dan memperbarui dokumentasi](#de7a627-2026-12-07-menambahkan-dasbor-interaktif-dwibahasa-gee-poisson-dan-memperbarui-dokumentasi)
 - [`a5ac091` · 2026-12-07 — Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas](#a5ac091-2026-12-07-memperbarui-catatan-perubahan-dengan-daftar-isi-dan-penjelasan-berkas)
 - [`4c2d454` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa dan README bahasa Inggris](#4c2d454-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-dan-readme-bahasa-inggris)
 - [`d4e3095` · 2026-11-29 — Menambahkan README bahasa Indonesia dan daftar kontributor](#d4e3095-2026-11-29-menambahkan-readme-bahasa-indonesia-dan-daftar-kontributor)
@@ -18,7 +19,88 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`018dda4` · 2026-11-29 — Menambahkan tautan berkas GitHub pada laporan dan dokumentasi skrip](#018dda4-2026-11-29-menambahkan-tautan-berkas-github-pada-laporan-dan-dokumentasi-skrip)
 - [`74c4c93` · 2026-11-29 — Unggahan awal skrip GEE Poisson DBD, dataset, keluaran, dan laporan](#74c4c93-2026-11-29-unggahan-awal-skrip-gee-poisson-dbd-dataset-keluaran-dan-laporan)
 
-## 2026-12-07: Menambahkan dasbor interaktif dwibahasa GEE Poisson dan memperbarui dokumentasi
+## 2026-12-08: Skrip dan dokumen bahasa Inggris, tautan sesuai bahasa, perbaikan grafik, warna KPI yang lebih tenang
+
+Menambahkan versi bahasa Inggris kedua skrip R, laporan, dan dokumentasi skrip, dengan tabel dan gambar berbahasa Inggris yang dibuat oleh skrip bahasa Inggris; dasbor kini membuka PDF bahasa Inggris dalam mode EN. Juga memperbaiki grafik lintasan yang terpotong dan label yang bertabrakan, menghapus pelangi border berwarna dan titik tab, mengganti warna komputasi ungu dengan oker, dan menambahkan kursor tetes air.
+
+### Ringkasan perubahan
+
+- **Skrip bahasa Inggris (`en/group7_script.R`, `en/analysis_water_vs_sanitation.R`):** kode sama dengan `kelompok 7_script.R` pada nomor baris yang sama (sehingga rentang baris di dokumentasi tetap berlaku), dengan nama fungsi dan argumen berbahasa Inggris (`estimate_quasi_newton()`, `estimate_bootstrap()`, `estimate_jackknife()`, `compare_estimates()`, `read_data()`, `save`, `verbose`), komentar, pesan, nama tabel dan berkas, format angka Inggris, serta nama wilayah berbahasa Inggris. Keluaran masuk ke `en/results/`. Semua estimasi, replikasi bootstrap, hasil jackknife, dan 132 makro angka sama dengan hasil versi Indonesia (selisih di bawah 1e-13); yang berbeda hanya waktu komputasi mesin.
+- **Hasil bahasa Inggris (`en/results/`, `en/output/`):** tabel, gambar, berkas CSV, dan `numbers.tex` dari skrip bahasa Inggris, ditambah contoh keluaran konsol untuk dokumentasi. Tabel waktu dan makro waktu memakai hasil pengukuran versi Indonesia agar kedua laporan menyebut waktu yang sama (dijelaskan di `en/results/README.md`).
+- **Dokumen bahasa Inggris (`en/report.tex`/`.pdf`, `en/script_documentation.tex`/`.pdf`):** terjemahan lengkap laporan 57 halaman dan dokumentasi skrip 21 halaman, dikompilasi dengan XeLaTeX dari tabel, gambar, dan skrip bahasa Inggris.
+- **Tautan sesuai bahasa (`dashboard/index.html`, `dashboard/app.js`):** **Full Report (PDF)** dan **Script Documentation** membuka `en/report.pdf` dan `en/script_documentation.pdf` dalam mode EN, dan PDF bahasa Indonesia dalam mode ID.
+- **Grafik lintasan (`dashboard/app.js`):** sumbu y tetap di 460 padahal laju tahunan mencapai sekitar 473, sehingga ujung garis terpilih terpotong; sumbu kini membulatkan nilai maksimum data ke kelipatan 100 berikutnya. Label 2022 dan 2024 rata kiri dan kanan supaya tidak menimpa angka sumbu.
+- **Kartu KPI dan sorotan (`dashboard/styles.css`, `dashboard/index.html`):** border atas berwarna dan border satu sisi pada kartu sorotan diganti titik kunci kecil di label KPI; lima titik berwarna di tab dihapus. `--cmp` berganti dari ungu ke oker.
+- **Kursor kustom (`dashboard/styles.css`, `dashboard/app.js`):** kursor SVG data-URI dengan varian hover untuk tautan dan tombol; kolom teks tetap memakai kursor teks dan layar sentuh tidak menampilkannya.
+- **Dokumen (`README.md`, `README.id.md`):** README bahasa Inggris menautkan PDF bahasa Inggris lebih dulu dan menjelaskan cara menjalankan skrip bahasa Inggris; keduanya mencantumkan folder `en/`.
+
+<details><summary>Berkas berubah (59)</summary>
+
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini (bahasa Indonesia)
+- `M` `README.id.md` — Bagian versi bahasa Inggris dan baris folder en/
+- `M` `README.md` — Tautan ke PDF bahasa Inggris, cara menjalankan skrip bahasa Inggris, baris folder en/
+- `M` `dashboard/app.js` — Tautan PDF sesuai bahasa, sumbu y mengikuti data, label rata tepi, variabel kursor pointer
+- `M` `dashboard/index.html` — Tujuan ID dan EN untuk tombol laporan dan dokumentasi; titik tab berwarna dihapus
+- `M` `dashboard/styles.css` — Kursor, titik kunci KPI, tanpa border satu sisi, warna komputasi oker
+- `A` `en/group7_script.R` — Versi bahasa Inggris kelompok 7_script.R (nomor baris sama)
+- `A` `en/analysis_water_vs_sanitation.R` — Versi bahasa Inggris analisis_air_vs_sanitasi.R
+- `A` `en/report.tex` — Sumber laporan bahasa Inggris
+- `A` `en/report.pdf` — Laporan bahasa Inggris (57 halaman)
+- `A` `en/script_documentation.tex` — Sumber dokumentasi skrip bahasa Inggris
+- `A` `en/script_documentation.pdf` — Dokumentasi skrip bahasa Inggris (21 halaman)
+- `A` `en/results/README.md` — Isi en/results dan asal angka waktu
+- `A` `en/results/bootstrap_replicates.csv` — Keluaran CSV dari en/group7_script.R
+- `A` `en/results/bootstrap_results.csv` — Keluaran CSV dari en/group7_script.R
+- `A` `en/results/case_distribution.pdf` — Gambar bahasa Inggris untuk laporan
+- `A` `en/results/combined_model.tex` — Tabel bahasa Inggris untuk laporan
+- `A` `en/results/comparison_results.csv` — Keluaran CSV dari en/group7_script.R
+- `A` `en/results/comparison_summary.csv` — Keluaran CSV dari en/group7_script.R
+- `A` `en/results/correlation.tex` — Tabel bahasa Inggris untuk laporan
+- `A` `en/results/dataset.tex` — Tabel bahasa Inggris untuk laporan
+- `A` `en/results/descriptive.tex` — Tabel bahasa Inggris untuk laporan
+- `A` `en/results/diagnostics.tex` — Tabel bahasa Inggris untuk laporan
+- `A` `en/results/experiment_results.csv` — Keluaran CSV dari en/group7_script.R
+- `A` `en/results/experiments.tex` — Tabel bahasa Inggris untuk laporan
+- `A` `en/results/forest_irr.pdf` — Gambar bahasa Inggris untuk laporan
+- `A` `en/results/geeglm_validation_results.csv` — Keluaran CSV dari en/group7_script.R
+- `A` `en/results/iteration_trace_independence.csv` — Keluaran CSV dari en/group7_script.R
+- `A` `en/results/jack_influence.tex` — Tabel bahasa Inggris untuk laporan
+- `A` `en/results/jackknife_replicates.csv` — Keluaran CSV dari en/group7_script.R
+- `A` `en/results/jackknife_results.csv` — Keluaran CSV dari en/group7_script.R
+- `A` `en/results/numbers.tex` — Makro angka untuk laporan bahasa Inggris
+- `A` `en/results/per_year.tex` — Tabel bahasa Inggris untuk laporan
+- `A` `en/results/qic.tex` — Tabel bahasa Inggris untuk laporan
+- `A` `en/results/qn_convergence.pdf` — Gambar bahasa Inggris untuk laporan
+- `A` `en/results/quasi_newton_convergence.png` — Grafik konvergensi dari en/group7_script.R
+- `A` `en/results/quasi_newton_results_independence.csv` — Keluaran CSV dari en/group7_script.R
+- `A` `en/results/regional_rates.pdf` — Gambar bahasa Inggris untuk laporan
+- `A` `en/results/regions.tex` — Tabel bahasa Inggris untuk laporan
+- `A` `en/results/resampling_ci.tex` — Tabel bahasa Inggris untuk laporan
+- `A` `en/results/resampling_se.tex` — Tabel bahasa Inggris untuk laporan
+- `A` `en/results/resampling_spread.pdf` — Gambar bahasa Inggris untuk laporan
+- `A` `en/results/single_models.tex` — Tabel bahasa Inggris untuk laporan
+- `A` `en/results/timing.tex` — Tabel bahasa Inggris untuk laporan
+- `A` `en/results/timing_results.csv` — Keluaran CSV dari en/group7_script.R
+- `A` `en/results/vif.tex` — Tabel bahasa Inggris untuk laporan
+- `A` `en/results/water_sanitation_rate.pdf` — Gambar bahasa Inggris untuk laporan
+- `A` `en/results/water_vs_sanitation.pdf` — Gambar bahasa Inggris untuk laporan
+- `A` `en/results/yearly_trend.pdf` — Gambar bahasa Inggris untuk laporan
+- `A` `en/output/analysis_output.txt` — Contoh keluaran konsol skrip bahasa Inggris
+- `A` `en/output/boot.txt` — Contoh keluaran konsol skrip bahasa Inggris
+- `A` `en/output/comparison.txt` — Contoh keluaran konsol skrip bahasa Inggris
+- `A` `en/output/data.txt` — Contoh keluaran konsol skrip bahasa Inggris
+- `A` `en/output/example_output.txt` — Contoh keluaran konsol skrip bahasa Inggris
+- `A` `en/output/experiments.txt` — Contoh keluaran konsol skrip bahasa Inggris
+- `A` `en/output/jack.txt` — Contoh keluaran konsol skrip bahasa Inggris
+- `A` `en/output/qn.txt` — Contoh keluaran konsol skrip bahasa Inggris
+- `A` `en/output/timing.txt` — Contoh keluaran konsol skrip bahasa Inggris
+
+</details>
+
+---
+
+## `de7a627` (2026-12-07): Menambahkan dasbor interaktif dwibahasa GEE Poisson dan memperbarui dokumentasi
 
 Membangun dasbor interaktif dwibahasa (Indonesia dan Inggris) bertema terang dan gelap yang dirancang khusus untuk epidemiologi WASH DBD Jawa Barat dan komputasi GEE Quasi-Newton dalam lima tab fokus analisis berbekal data JSON terverifikasi dari keluaran repositori, sekaligus mengisi hash commit `a5ac091` pada kedua catatan perubahan.
 

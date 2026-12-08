@@ -1,0 +1,8 @@
+Delete-one-cluster jackknife: G = 27, succeeded = 27, failed = 0, time = 0.3 s
+ coefficient full_estimate jack_estimate bias_jack se_jack ci_lower ci_upper
+ (Intercept)       -7.2513       -7.2349  0.016382 0.12062 -7.48283 -6.98694
+   tahun2023       -0.6618       -0.6657 -0.003878 0.12065 -0.91369 -0.41768
+   tahun2024        0.4431        0.4410 -0.002104 0.10849  0.21802  0.66404
+       z_kep        0.2511        0.2598  0.008661 0.11358  0.02635  0.49327
+       z_air        0.3332        0.2967 -0.036483 0.16851 -0.04964  0.64311
+       z_san       -0.2498       -0.2327  0.017100 0.07835 -0.39373 -0.07163

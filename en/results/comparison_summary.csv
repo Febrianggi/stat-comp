@@ -1,0 +1,4 @@
+"method","succeeded","total","time_seconds"
+"quasi_newton",1,1,0.01
+"bootstrap",999,999,9.727
+"jackknife",27,27,0.25

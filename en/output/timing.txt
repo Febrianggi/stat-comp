@@ -1,0 +1,10 @@
+Time for one fit (median of 100 repetitions, seconds):
+       corstr quasi_newton   geeglm      glm
+ independence      0.01107 0.004338 0.001724
+
+Timing summary (seconds; single fit = median, resampling = total):
+                  process group_functions   geeglm      glm ratio_geeglm
+         Fit independence         0.01107 0.004338 0.001724        2.551
+ Bootstrap 999 replicates        10.84200 4.300000       NA        2.521
+  Jackknife 27 replicates         0.27000 0.110000       NA        2.455
+Max SE difference, bootstrap = 6.44e-10, jackknife = 2.02e-08 (own R implementation vs geeglm)

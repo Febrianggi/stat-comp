@@ -663,7 +663,8 @@
     const m = { t: 18, r: 22, b: 34, l: 48 };
     const pw = W - m.l - m.r, ph = H - m.t - m.b;
     const years = [2022, 2023, 2024];
-    const maxY = 460;
+    const allRates = state.data.regions.flatMap(r => years.map(y => r.rates[String(y)])).concat(state.data.annual.map(a => a.rate));
+    const maxY = Math.ceil(Math.max(...allRates) / 100) * 100;
     const sx = yr => m.l + ((yr - 2022) / 2) * pw;
     const sy = v => m.t + ph - (v / maxY) * ph;
 
@@ -674,7 +675,7 @@
     const watCol = cssVar("--wat");
 
     // Y gridlines
-    for (const tick of [0, 100, 200, 300, 400]) {
+    for (let tick = 0; tick <= maxY; tick += 100) {
       const y = sy(tick);
       svg.appendChild(svgEl("line", { x1: m.l, y1: y, x2: W - m.r, y2: y, stroke: lineCol, "stroke-width": 1 }));
       svg.appendChild(svgEl("text", { x: m.l - 8, y: y + 4, "text-anchor": "end", fill: mutedCol, "font-size": 11 }, String(tick)));
@@ -690,7 +691,7 @@
       const pts = years.map(y => `${sx(y)},${sy(r.rates[String(y)])}`).join(" ");
       const poly = svgEl("polyline", {
         points: pts, fill: "none", stroke: mutedCol, "stroke-width": 1.4, opacity: 0.34,
-        style: "cursor:pointer",
+        style: "cursor:var(--cur-pointer)",
       });
       poly.addEventListener("mouseenter", ev => {
         poly.setAttribute("opacity", "0.95");
@@ -742,8 +743,9 @@
       c.addEventListener("mousemove", moveTip);
       c.addEventListener("mouseleave", hideTip);
       svg.appendChild(c);
+      const edge = a.year === years[0] ? "start" : a.year === years[years.length - 1] ? "end" : "middle";
       svg.appendChild(svgEl("text", {
-        x: sx(a.year), y: sy(a.rate) - 10, "text-anchor": "middle",
+        x: sx(a.year) + (edge === "start" ? 8 : edge === "end" ? -8 : 0), y: sy(a.rate) - 10, "text-anchor": edge,
         fill: dngCol, "font-size": 11, "font-weight": 700, "font-family": "JetBrains Mono, monospace",
       }, fmtDec(a.rate, 1)));
     }
@@ -838,7 +840,7 @@
         "fill-opacity": isSel ? 0.95 : 0.72,
         stroke: isSel ? cssVar("--ink") : cssVar("--surface"),
         "stroke-width": isSel ? 2 : 1,
-        style: "cursor:pointer",
+        style: "cursor:var(--cur-pointer)",
       });
       c.addEventListener("mouseenter", ev => showTip(ev, `${r.name} (${r.year})`, [
         [state.lang === "id" ? "Laju / 100rb" : "Rate / 100k", fmtDec(r.rate, 2)],
@@ -893,7 +895,7 @@
     sorted.forEach((r, idx) => {
       const y = m.t + idx * rowH;
       const isSel = r.code === state.region;
-      const g = svgEl("g", { style: "cursor:pointer" });
+      const g = svgEl("g", { style: "cursor:var(--cur-pointer)" });
       if (isSel) {
         g.appendChild(svgEl("rect", { x: 0, y: y - 1, width: W, height: rowH, rx: 4, fill: cssVar("--wat-soft") }));
       }
@@ -1006,7 +1008,7 @@
         fill: it.muted ? mutedCol : inkCol, "font-size": 10.5, "font-family": "JetBrains Mono, monospace", "font-weight": 600,
       }, `${fmtDec(it.c.irr, 3)}`));
 
-      const hit = svgEl("rect", { x: m.l, y: y - 14, width: pw + m.r, height: 28, fill: "transparent", style: "cursor:pointer" });
+      const hit = svgEl("rect", { x: m.l, y: y - 14, width: pw + m.r, height: 28, fill: "transparent", style: "cursor:var(--cur-pointer)" });
       hit.addEventListener("mouseenter", ev => showTip(ev, it.lbl, [
         ["IRR", fmtDec(it.c.irr, 3)],
         ["95% CI (t26)", `[${fmtDec(it.c.irr_lo, 3)}, ${fmtDec(it.c.irr_hi, 3)}]`],
@@ -1299,7 +1301,7 @@
           cx: sx(est), cy: y, r: 4.2,
           fill: crossesZero ? cssVar("--dng") : p.col,
         }));
-        const hit = svgEl("rect", { x: m.l, y: y - 8, width: pw, height: 17, fill: "transparent", style: "cursor:pointer" });
+        const hit = svgEl("rect", { x: m.l, y: y - 8, width: pw, height: 17, fill: "transparent", style: "cursor:var(--cur-pointer)" });
         hit.addEventListener("mouseenter", ev => showTip(ev, `${p.lbl} (${mt.lbl})`, [
           ["Estimate", fmtSigned(est, 4)],
           ["95% CI", `[${fmtDec(lo, 3)}, ${fmtDec(hi, 3)}]`],
@@ -1356,8 +1358,8 @@
       svg.appendChild(svgEl("line", { x1: x, y1: sy(m3.z_air), x2: x, y2: sy(r.z_air), stroke: watCol, "stroke-width": isTop ? 2.4 : 1.3, opacity: 0.65 }));
       svg.appendChild(svgEl("line", { x1: x, y1: sy(m3.z_san), x2: x, y2: sy(r.z_san), stroke: sanCol, "stroke-width": isTop ? 2.4 : 1.3, opacity: 0.65 }));
 
-      const cAir = svgEl("circle", { cx: x, cy: sy(r.z_air), r: isTop ? 5.8 : 4.4, fill: watCol, stroke: cssVar("--surface"), "stroke-width": 1.4, style: "cursor:pointer" });
-      const cSan = svgEl("circle", { cx: x, cy: sy(r.z_san), r: isTop ? 5.8 : 4.4, fill: sanCol, stroke: cssVar("--surface"), "stroke-width": 1.4, style: "cursor:pointer" });
+      const cAir = svgEl("circle", { cx: x, cy: sy(r.z_air), r: isTop ? 5.8 : 4.4, fill: watCol, stroke: cssVar("--surface"), "stroke-width": 1.4, style: "cursor:var(--cur-pointer)" });
+      const cSan = svgEl("circle", { cx: x, cy: sy(r.z_san), r: isTop ? 5.8 : 4.4, fill: sanCol, stroke: cssVar("--surface"), "stroke-width": 1.4, style: "cursor:var(--cur-pointer)" });
 
       const tipHandler = ev => showTip(ev, `${state.lang === "id" ? "Tanpa" : "Omitting"} ${r.name}`, [
         ["beta Water (Z2)", `${fmtDec(r.z_air, 4)} (${fmtSigned(r.d_air, 4)})`],
@@ -1496,7 +1498,7 @@
     const pts = tr.map(p => `${sx(p.iter)},${sy(p.norm_u)}`).join(" ");
     svg.appendChild(svgEl("polyline", { points: pts, fill: "none", stroke: cmpCol, "stroke-width": 2.8 }));
     for (const p of tr) {
-      const c = svgEl("circle", { cx: sx(p.iter), cy: sy(p.norm_u), r: 4.6, fill: cmpCol, stroke: cssVar("--surface"), "stroke-width": 1.5, style: "cursor:pointer" });
+      const c = svgEl("circle", { cx: sx(p.iter), cy: sy(p.norm_u), r: 4.6, fill: cmpCol, stroke: cssVar("--surface"), "stroke-width": 1.5, style: "cursor:var(--cur-pointer)" });
       c.addEventListener("mouseenter", ev => showTip(ev, `${state.lang === "id" ? "Iterasi" : "Iteration"} ${p.iter}`, [
         ["max |U(beta)|", fmtSci(p.norm_u)],
         [state.lang === "id" ? "Langkah" : "Step size", p.step == null ? "start" : String(p.step)],
@@ -1745,6 +1747,8 @@
       const val = t[el.dataset.i18n];
       if (val != null) el.textContent = val;
     });
+    // Report and script documentation open in the language the page is shown in.
+    $$("[data-href-id]").forEach(el => { el.href = state.lang === "en" ? el.dataset.hrefEn : el.dataset.hrefId; });
     $$("[data-lang-btn]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.langBtn === state.lang)));
     $("#dt-search").placeholder = state.lang === "id" ? "Contoh: Garut, Kota Bandung, 3273" : "Example: Garut, Kota Bandung, 3273";
     if (state.data) renderAll();
