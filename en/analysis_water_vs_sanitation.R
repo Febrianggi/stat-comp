@@ -195,7 +195,7 @@ keep("covAS", f(Vg["z_air", "z_san"] / sqrt(Vg["z_air", "z_air"] * Vg["z_san", "
 # QIC
 q <- t(sapply(gee, function(g) QIC(g)[c("QIC", "QICu", "Quasi Lik")]))
 qs <- q[, "QIC"] / sw$combined$phi
-write_rows(sprintf("%s & %d & %s & %s & %s & %s", model_name, sapply(fit, function(x) length(x$coefficients)), f(q[, "QIC"], 1), f(q[, "QICu"], 1), f(qs, 2), f(qs - min(qs), 2)), "qic")
+write_rows(sprintf("%s & %d & %s & %s & %s & %s & %s", model_name, sapply(fit, function(x) length(x$coefficients)), f(q[, "QIC"], 1), f(q[, "QICu"], 1), f(qs, 2), f(qs - min(qs), 2), f(qs[["base"]] - qs, 2)), "qic")
 keep("qsAir", f(qs[["water"]] - min(qs), 2)); keep("qsSan", f(qs[["sanitation"]] - min(qs), 2)); keep("qsDasar", f(qs[["base"]] - min(qs), 2))
 
 # ================= Step 5: bootstrap and jackknife of the combined model =================

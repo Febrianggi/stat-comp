@@ -674,9 +674,9 @@ The fit of the four models is compared with QIC in Table~\ref{tab:qic}.
 \caption{QIC of the four models (\textit{independence} working correlation)}\label{tab:qic}
 \small
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lrrrrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Model & Parameters & QIC & QICu & QIC/$\hat\phi_{M3}$ & $\Delta$(QIC/$\hat\phi_{M3}$) \\
+Model & Parameters & QIC & QICu & QIC/$\hat\phi_{M3}$ & Gap to M3 & Gain vs M0 \\
 \midrule
 \isi{qic}
 \bottomrule
@@ -684,7 +684,9 @@ Model & Parameters & QIC & QICu & QIC/$\hat\phi_{M3}$ & $\Delta$(QIC/$\hat\phi_{
 \end{adjustbox}
 \end{table}
 
-Table~\ref{tab:qic} shows that the combined model M3 has the smallest QIC. Of the single-indicator models, M2 (sanitation) beats M1 (water): on the dispersion-corrected scale, the difference from M3 is \qsSan{} for M2 and \qsAir{} for M1, while M0 without either is \qsDasar. Adding sanitation to the base model improves the fit more than adding water.
+Table~\ref{tab:qic} shows that the combined model M3 has the smallest QIC. Of the single-indicator models, M2 (sanitation) beats M1 (water): on the dispersion-corrected scale, the difference from M3 is \qsSan{} for M2 and \qsAir{} for M1, while M0 without either is \qsDasar. Adding sanitation to the base model improves the fit more than adding water. Dividing each QIC difference by the M3 dispersion, the gains over M0 are 1.30 for water and 5.24 for sanitation.
+
+The Quasi-Newton export uses a standard normal critical value of 1.96 for the sanitation rate ratio (95\% interval 0.683--0.888). The report uses Student's $t$ with 26 degrees of freedom (0.679--0.894). Both intervals use the same sandwich standard error.
 
 \section{Validation of the Results}\label{sec:valid}
 \subsection{Coefficients and Standard Errors}\label{sec:validasi}

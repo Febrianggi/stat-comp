@@ -1,7 +1,7 @@
 ===== 1. Quasi-Newton estimation (independence GEE) =====
 Poisson GEE, working correlation independence | N = 81, clusters = 27
 Status: converged, iterations = 12, max|U| = 2.94e-09, alpha = 0.0000, phi = 395.252, time = 0.015 s
- coefficient estimate se_robust       z   p_value        rr  rr_lower  rr_upper
+ coefficient estimate se_robust       z   p_value        rr  rr_lower_z95  rr_upper_z95
  (Intercept)  -7.2513   0.10963 -66.142 0.000e+00 0.0007093 0.0005721 0.0008793
    tahun2023  -0.6618   0.11355  -5.828 5.604e-09 0.5159200 0.4129757 0.6445258
    tahun2024   0.4431   0.10048   4.410 1.032e-05 1.5575782 1.2791531 1.8966063

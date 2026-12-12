@@ -191,7 +191,7 @@ simpan("covAS", f(Vg["z_air", "z_san"] / sqrt(Vg["z_air", "z_air"] * Vg["z_san",
 # QIC
 q <- t(sapply(gee, function(g) QIC(g)[c("QIC", "QICu", "Quasi Lik")]))
 qs <- q[, "QIC"] / sw$gabungan$phi
-tulis(sprintf("%s & %d & %s & %s & %s & %s", nama_model, sapply(fit, function(x) length(x$coefficients)), f(q[, "QIC"], 1), f(q[, "QICu"], 1), f(qs, 2), f(qs - min(qs), 2)), "qic")
+tulis(sprintf("%s & %d & %s & %s & %s & %s & %s", nama_model, sapply(fit, function(x) length(x$coefficients)), f(q[, "QIC"], 1), f(q[, "QICu"], 1), f(qs, 2), f(qs - min(qs), 2), f(qs[["dasar"]] - qs, 2)), "qic")
 simpan("qsAir", f(qs[["air"]] - min(qs), 2)); simpan("qsSan", f(qs[["sanitasi"]] - min(qs), 2)); simpan("qsDasar", f(qs[["dasar"]] - min(qs), 2))
 
 # ================= Tahap 5: bootstrap dan jackknife model gabungan =================

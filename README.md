@@ -14,7 +14,7 @@ A regency/city panel analysis in West Java Province comparing whether access to 
 
 - **Opposite association directions in the combined model (M3).** After controlling for population density and annual patterns, a 1-standard-deviation increase in **proper sanitation access** (+15.81 percentage points) is associated with a **22.1% lower** dengue rate (IRR = 0.779; 95% CI 0.679–0.894; *p* < 0.001). Conversely, a 1-standard-deviation increase in **proper drinking water access** (+5.22 percentage points) is associated with a **39.5% higher** dengue rate (IRR = 1.395; 95% CI 1.046–1.861; *p* = 0.025).
 - **Proper sanitation access is much more consistent.** The negative association for sanitation remains significant across all three inference methods—sandwich standard errors ($t_{26}$), 999-replication cluster bootstrap (98.8% negative), and leave-one-cluster-out jackknife (27/27 negative). In contrast, the jackknife interval for proper drinking water access includes zero ([−0.050, 0.643]) and its estimate is sensitive to dropping specific regions, especially Garut Regency.
-- **No statistical evidence of a difference in association magnitude, but sanitation improves model fit more.** The difference between absolute coefficients per 1 standard deviation of 0.083 is not statistically significant (Wald *p* = 0.528; 95% bootstrap percentile CI [−0.150, 0.444]). However, under dispersion-adjusted QIC, adding sanitation to the baseline model improves fit more ($\Delta\text{QIC}/\hat\phi_{M3} = 8.43$) than adding drinking water ($12.37$), with the combined model performing best ($0.00$).
+- **No statistical evidence of a difference in association magnitude, but sanitation improves model fit more.** The difference between absolute coefficients per 1 standard deviation of 0.083 is not statistically significant (Wald *p* = 0.528; 95% bootstrap percentile CI [−0.150, 0.444]). Sanitation reduces QIC/φ₃ by 5.24 relative to M0, compared with 1.30 for water. The remaining distances to M3 are 8.43 and 12.37 respectively.
 - **The Quasi-Newton Broyden estimator validates accurately.** All four models converge with $\max|\mathbf{U}| < 10^{-8}$ (12 iterations in the combined model), with maximum coefficient difference $1.18 \times 10^{-8}$ and sandwich standard error difference $1.24 \times 10^{-9}$ against `geepack::geeglm()`.
 
 ---
@@ -117,7 +117,14 @@ All **999/999** *bootstrap* replications and **27/27** *jackknife* fits of model
 ### 3. Magnitude Comparison and Model Fit (QIC)
 
 - Magnitude difference test ($|\hat\beta_{Z_2}| - |\hat\beta_{Z_3}| = 0.083$): *p* = 0.528 (Wald test), 95% *bootstrap* percentile CI [−0.150, 0.444] → insufficient evidence that the two magnitudes differ.
-- Dispersion-adjusted QIC comparison ($\Delta(\text{QIC}/\hat\phi_{M3})$): **M3 combined = 0.00** (best), **M2 sanitation = 8.43**, **M1 water = 12.37**, and **M0 baseline = 13.67**.
+| Model | Distance to M3 (QICⱼ − QIC₃)/φ₃ | Gain over M0 (QIC₀ − QICⱼ)/φ₃ |
+|---|---:|---:|
+| M0 baseline | 13.67 | 0.00 |
+| M1 water | 12.37 | 1.30 |
+| M2 sanitation | 8.43 | 5.24 |
+| M3 combined | 0.00 | 13.67 |
+
+**Interval dictionary.** In the Quasi-Newton CSV, `rr_lower_z95` and `rr_upper_z95` use exp(β ± 1.96 SE). For sanitation the interval is 0.683–0.888. The model tables and dashboard use the same sandwich SE with a t critical value (26 df), giving 0.679–0.894. Bootstrap percentiles and jackknife intervals are separate.
 
 ### 4. Convergence Experiments and Numerical Validation
 

@@ -14,7 +14,7 @@ Analisis panel kabupaten/kota di Provinsi Jawa Barat untuk membandingkan apakah 
 
 - **Arah asosiasi berlawanan pada model gabungan (M3).** Setelah kepadatan penduduk dan pola tahunan dikendalikan, kenaikan **akses sanitasi layak** sebesar 1 simpangan baku (+15,81 poin persen) berasosiasi dengan laju DBD **22,1% lebih rendah** (IRR = 0,779; IK 95% 0,679–0,894; *p* < 0,001). Sebaliknya, kenaikan **akses air minum layak** sebesar 1 simpangan baku (+5,22 poin persen) berasosiasi dengan laju DBD **39,5% lebih tinggi** (IRR = 1,395; IK 95% 1,046–1,861; *p* = 0,025).
 - **Akses sanitasi layak jauh lebih konsisten.** Arah negatif sanitasi tetap signifikan pada ketiga metode inferensi—galat baku *sandwich* ($t_{26}$), *bootstrap* klaster 999 replikasi (98,8% negatif), dan *jackknife* hapus-satu-klaster (27/27 negatif). Sebaliknya, interval *jackknife* untuk akses air minum layak memuat nol ([−0,050; 0,643]) dan estimasinya sensitif terhadap penghapusan wilayah tertentu, terutama Kabupaten Garut.
-- **Belum ada bukti perbedaan besar asosiasi, tetapi sanitasi memperbaiki kecocokan model lebih banyak.** Selisih nilai mutlak koefisien per 1 simpangan baku sebesar 0,083 tidak signifikan secara statistik (uji Wald *p* = 0,528; IK persentil *bootstrap* 95% [−0,150; 0,444]). Namun berdasarkan QIC terkoreksi dispersi, penambahan sanitasi ke model dasar memperbaiki kecocokan lebih besar ($\Delta\text{QIC}/\hat\phi_{M3} = 8,43$) dibandingkan penambahan air minum ($12,37$), dengan model gabungan sebagai yang terbaik ($0,00$).
+- **Belum ada bukti perbedaan besar asosiasi, tetapi sanitasi memperbaiki kecocokan model lebih banyak.** Selisih nilai mutlak koefisien per 1 simpangan baku sebesar 0,083 tidak signifikan secara statistik (uji Wald *p* = 0,528; IK persentil *bootstrap* 95% [−0,150; 0,444]). Dibanding M0, sanitasi menurunkan QIC/φ₃ sebesar 5,24 dan air minum 1,30. Jarak yang tersisa terhadap M3 masing-masing 8,43 dan 12,37.
 - **Estimasi Quasi-Newton Broyden tervalidasi akurat.** Keempat model konvergen dengan $\max|\mathbf{U}| < 10^{-8}$ (12 iterasi pada model gabungan), dengan selisih maksimum koefisien $1,18 \times 10^{-8}$ dan galat baku *sandwich* $1,24 \times 10^{-9}$ terhadap `geepack::geeglm()`.
 
 ---
@@ -117,7 +117,14 @@ Seluruh **999/999** replikasi *bootstrap* dan **27/27** fit *jackknife* pada mod
 ### 3. Perbandingan Besar Asosiasi dan Kecocokan Model (QIC)
 
 - Uji perbedaan besar asosiasi ($|\hat\beta_{Z_2}| - |\hat\beta_{Z_3}| = 0,083$): *p* = 0,528 (uji Wald), IK persentil *bootstrap* 95% [−0,150; 0,444] → belum cukup bukti bahwa besaran keduanya berbeda.
-- Perbandingan QIC terkoreksi dispersi ($\Delta(\text{QIC}/\hat\phi_{M3})$): **M3 gabungan = 0,00** (terbaik), **M2 sanitasi = 8,43**, **M1 air = 12,37**, dan **M0 dasar = 13,67**.
+| Model | Jarak ke M3 (QICⱼ − QIC₃)/φ₃ | Penurunan dari M0 (QIC₀ − QICⱼ)/φ₃ |
+|---|---:|---:|
+| M0 dasar | 13,67 | 0,00 |
+| M1 air | 12,37 | 1,30 |
+| M2 sanitasi | 8,43 | 5,24 |
+| M3 gabungan | 0,00 | 13,67 |
+
+**Kamus interval.** Kolom `rr_bawah_z95` dan `rr_atas_z95` di CSV Quasi-Newton memakai exp(β ± 1,96 SE). Untuk sanitasi, intervalnya 0,683–0,888. Tabel model dan dasbor memakai SE sandwich yang sama dengan nilai kritis t (26 db) sehingga intervalnya 0,679–0,894. Interval persentil bootstrap dan jackknife disajikan terpisah.
 
 ### 4. Eksperimen Konvergensi dan Validasi Numerik
 

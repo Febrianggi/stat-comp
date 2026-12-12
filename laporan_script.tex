@@ -701,9 +701,9 @@ Kecocokan keempat model dibandingkan dengan QIC pada Tabel~\ref{tab:qic}.
 \caption{QIC empat model (korelasi kerja \textit{independence})}\label{tab:qic}
 \small
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lrrrrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Model & Parameter & QIC & QICu & QIC/$\hat\phi_{M3}$ & $\Delta$(QIC/$\hat\phi_{M3}$) \\
+Model & Parameter & QIC & QICu & QIC/$\hat\phi_{M3}$ & Jarak ke M3 & Penurunan dari M0 \\
 \midrule
 \isi{qic}
 \bottomrule
@@ -711,7 +711,9 @@ Model & Parameter & QIC & QICu & QIC/$\hat\phi_{M3}$ & $\Delta$(QIC/$\hat\phi_{M
 \end{adjustbox}
 \end{table}
 
-Tabel~\ref{tab:qic} menunjukkan bahwa model gabungan M3 memiliki QIC terkecil. Di antara model satu indikator, M2 (sanitasi) lebih baik daripada M1 (air): pada skala terkoreksi dispersi, selisihnya dengan M3 adalah \qsSan{} untuk M2 dan \qsAir{} untuk M1, sedangkan M0 tanpa keduanya \qsDasar. Menambahkan sanitasi ke model dasar memperbaiki kecocokan lebih banyak daripada menambahkan air.
+Tabel~\ref{tab:qic} menunjukkan bahwa model gabungan M3 memiliki QIC terkecil. Di antara model satu indikator, M2 (sanitasi) lebih baik daripada M1 (air): pada skala terkoreksi dispersi, selisihnya dengan M3 adalah \qsSan{} untuk M2 dan \qsAir{} untuk M1, sedangkan M0 tanpa keduanya \qsDasar. Menambahkan sanitasi ke model dasar memperbaiki kecocokan lebih banyak daripada menambahkan air. Setelah selisih QIC dibagi dispersi M3, penurunan dari M0 sebesar 1,30 untuk air dan 5,24 untuk sanitasi.
+
+Ekspor Quasi-Newton memakai nilai kritis normal baku 1,96 untuk rasio laju sanitasi (interval 95\% sebesar 0,683--0,888). Laporan ini memakai $t$ dengan 26 derajat bebas (0,679--0,894). Kedua interval memakai galat baku sandwich yang sama.
 
 \section{Validasi Hasil}\label{sec:valid}
 \subsection{Koefisien dan Galat Baku}\label{sec:validasi}

@@ -60,7 +60,7 @@
       forest_title: "Forest Plot IRR per 1 Simpangan Baku (Skala Log)",
       forest_sub: "Saat masuk terpisah (M1, M2) asosiasi lemah; saat digabung (M3) kedua indikator menguat ke arah berlawanan.",
       qic_title: "Kecocokan Model (QIC Terkoreksi Dispersi) & Uji Besaran",
-      qic_sub: "Penambahan sanitasi menurunkan delta QIC/phi lebih besar (8.43) dibanding air minum (12.37), dengan M3 terbaik (0.00).",
+      qic_sub: "Dibanding M0, sanitasi menurunkan QIC/φ₃ sebesar 5,24 dan air minum 1,30. Jarak yang tersisa terhadap M3 masing-masing 8,43 dan 12,37.",
       sim_title: "Kalkulator Implikasi Asosiatif Model M3 (Satuan Praktis)",
       sim_sub: "Hitung perubahan laju DBD relatif yang tersirat oleh koefisien M3 untuk perubahan akses sanitasi, akses air minum, dan kepadatan penduduk. Bersifat asosiatif, bukan prediksi kausal.",
       pre_san10: "+10 pp Sanitasi",
@@ -247,7 +247,7 @@
       forest_title: "Standardized IRR Forest Plot per 1 SD (Log Scale)",
       forest_sub: "Entered separately (M1, M2) both indicators appear weak; combined in M3 they sharpen in opposite directions.",
       qic_title: "Model Fit (Dispersion-Adjusted QIC) & Magnitude Test",
-      qic_sub: "Adding sanitation improves fit more (delta QIC/phi = 8.43) than adding water (12.37), with combined M3 best (0.00).",
+      qic_sub: "Sanitation reduces QIC/φ₃ by 5.24 relative to M0, compared with 1.30 for water. The remaining distances to M3 are 8.43 and 12.37 respectively.",
       sim_title: "Model M3 Associative Scenario Calculator (Practical Units)",
       sim_sub: "Compute the model-implied relative dengue rate multiplier for practical shifts in sanitation, drinking water, and population density. Associative only, not a causal forecast.",
       pre_san10: "+10 pp Sanitation",
@@ -1029,13 +1029,15 @@
     const order = ["M3", "M2", "M1", "M0"];
     const mods = state.data.models;
     const W = 540, H = 195;
-    const m = { t: 10, r: 90, b: 28, l: 132 };
+    const m = { t: 27, r: 148, b: 20, l: 132 };
     const pw = W - m.l - m.r;
     const maxD = 15;
     const sx = v => m.l + (v / maxD) * pw;
     const cols = { M3: cssVar("--san"), M2: cssVar("--san"), M1: cssVar("--wat"), M0: cssVar("--muted") };
 
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
+    svg.appendChild(svgEl("text", { x: m.l, y: 15, fill: cssVar("--ink"), "font-size": 12 },
+      state.lang === "id" ? "Jarak ke M3 / Penurunan dari M0 (QIC/φ₃)" : "Gap to M3 / Gain over M0 (QIC/φ₃)"));
     for (const tick of [0, 5, 10, 15]) {
       const x = sx(tick);
       svg.appendChild(svgEl("line", { x1: x, y1: m.t, x2: x, y2: H - m.b, stroke: cssVar("--line"), "stroke-width": 1 }));
@@ -1052,7 +1054,7 @@
         M0: state.lang === "id" ? "M0 Dasar" : "M0 Baseline",
       }[k];
       svg.appendChild(svgEl("text", { x: m.l - 10, y: y + 16, "text-anchor": "end", fill: cssVar("--ink"), "font-size": 12, "font-weight": k === "M3" ? 700 : 500 }, shortLbl));
-      const bw = k === "M3" ? 6 : Math.max(8, sx(md.delta_qic) - m.l);
+      const bw = sx(md.delta_qic) - m.l;
       svg.appendChild(svgEl("rect", {
         x: m.l, y: y + 3, width: bw, height: 20, rx: 4,
         fill: cols[k], "fill-opacity": k === "M3" ? 1 : (k === "M2" ? 0.65 : 0.72),
@@ -1060,7 +1062,7 @@
       svg.appendChild(svgEl("text", {
         x: m.l + bw + 8, y: y + 17, "text-anchor": "start",
         fill: cssVar("--ink"), "font-size": 11, "font-family": "JetBrains Mono, monospace", "font-weight": 600,
-      }, k === "M3" ? `0.00 (${state.lang === "id" ? "terbaik" : "best"})` : `+${fmtDec(md.delta_qic, 2)}`));
+      }, fmtDec(md.delta_qic, 2) + " / " + fmtDec(md.gain_m0, 2)));
     });
     box.replaceChildren(svg);
 
@@ -1102,7 +1104,7 @@
   function renderModelTable() {
     const t = T();
     const md = state.data.models[state.model];
-    $("#model-formula-line").textContent = `${t.mod_names[state.model]} · p = ${md.p} · phi = ${fmtDec(md.phi, 1)} · QIC/phi = ${fmtDec(md.qic_scaled, 2)} · iter = ${md.iter}`;
+    $("#model-formula-line").textContent = `${t.mod_names[state.model]} · p = ${md.p} · phi = ${fmtDec(md.phi, 1)} · QIC/φ₃ = ${fmtDec(md.qic_scaled, 2)} · ${state.lang==="id"?"Jarak ke M3":"Gap to M3"} = ${fmtDec(md.delta_qic,2)} · ${state.lang==="id"?"Penurunan dari M0":"Gain over M0"} = ${fmtDec(md.gain_m0,2)} · iter = ${md.iter}`;
 
     const rowsHtml = md.coefs.map(c => {
       const hl = c.term === "z_san" ? "row-highlight" : "";

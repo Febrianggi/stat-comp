@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-08 — Skrip dan dokumen bahasa Inggris, tautan sesuai bahasa, perbaikan grafik, warna KPI yang lebih tenang](#2026-12-08-skrip-dan-dokumen-bahasa-inggris-tautan-sesuai-bahasa-perbaikan-grafik-warna-kpi-yang-lebih-tenang)
+- [2026-12-12: Memisahkan penurunan QIC dari jarak model dan menamai interval](#2026-12-12-memisahkan-penurunan-qic-dari-jarak-model-dan-menamai-interval)
+- [`ac2c864` · 2026-12-08 — Skrip dan dokumen bahasa Inggris, tautan sesuai bahasa, perbaikan grafik, warna KPI yang lebih tenang](#ac2c864-2026-12-08-skrip-dan-dokumen-bahasa-inggris-tautan-sesuai-bahasa-perbaikan-grafik-warna-kpi-yang-lebih-tenang)
 - [`de7a627` · 2026-12-07 — Menambahkan dasbor interaktif dwibahasa GEE Poisson dan memperbarui dokumentasi](#de7a627-2026-12-07-menambahkan-dasbor-interaktif-dwibahasa-gee-poisson-dan-memperbarui-dokumentasi)
 - [`a5ac091` · 2026-12-07 — Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas](#a5ac091-2026-12-07-memperbarui-catatan-perubahan-dengan-daftar-isi-dan-penjelasan-berkas)
 - [`4c2d454` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa dan README bahasa Inggris](#4c2d454-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-dan-readme-bahasa-inggris)
@@ -19,7 +20,45 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`018dda4` · 2026-11-29 — Menambahkan tautan berkas GitHub pada laporan dan dokumentasi skrip](#018dda4-2026-11-29-menambahkan-tautan-berkas-github-pada-laporan-dan-dokumentasi-skrip)
 - [`74c4c93` · 2026-11-29 — Unggahan awal skrip GEE Poisson DBD, dataset, keluaran, dan laporan](#74c4c93-2026-11-29-unggahan-awal-skrip-gee-poisson-dbd-dataset-keluaran-dan-laporan)
 
-## 2026-12-08: Skrip dan dokumen bahasa Inggris, tautan sesuai bahasa, perbaikan grafik, warna KPI yang lebih tenang
+## 2026-12-12: Memisahkan penurunan QIC dari jarak model dan menamai interval
+
+Penurunan dari M0 sebesar 1,30 untuk air dan 5,24 untuk sanitasi. Jarak ke M3 menunjukkan selisih yang tersisa.
+
+### Ringkasan perubahan
+
+- **Metode (`analisis_air_vs_sanitasi.R`)** Menyajikan kedua perbandingan dalam laporan, grafik dan ringkasan model.
+- **Interpretasi (`kelompok 7_script.R`)** Membedakan interval normal pada ekspor dari interval t dengan 26 derajat bebas.
+
+<details><summary>Berkas berubah (24)</summary>
+
+- `M` `CHANGELOG.id.md` — Mencatat revisi ini dan menautkan commit sebelumnya.
+- `M` `CHANGELOG.md` — Mencatat revisi ini dan menautkan commit sebelumnya.
+- `M` `README.id.md` — Menyajikan kedua perbandingan dalam laporan, grafik dan ringkasan model. Membedakan interval normal pada ekspor dari interval t dengan 26 derajat bebas.
+- `M` `README.md` — Menyajikan kedua perbandingan dalam laporan, grafik dan ringkasan model. Membedakan interval normal pada ekspor dari interval t dengan 26 derajat bebas.
+- `M` `analisis_air_vs_sanitasi.R` — Memisahkan jarak ke M3 dan penurunan dari M0 pada skala yang sama.
+- `M` `contoh_output.txt` — Menandai batas rasio laju normal 95% pada nama kolom.
+- `M` `dashboard/app.js` — Memisahkan jarak ke M3 dan penurunan dari M0 pada skala yang sama.
+- `M` `dashboard/index.html` — Memisahkan jarak ke M3 dan penurunan dari M0 pada skala yang sama.
+- `M` `data/dashboard_data.json` — Memisahkan jarak ke M3 dan penurunan dari M0 pada skala yang sama.
+- `M` `en/analysis_water_vs_sanitation.R` — Memisahkan jarak ke M3 dan penurunan dari M0 pada skala yang sama.
+- `M` `en/group7_script.R` — Menandai batas rasio laju normal 95% pada nama kolom.
+- `M` `en/output/example_output.txt` — Menandai batas rasio laju normal 95% pada nama kolom.
+- `M` `en/output/qn.txt` — Menandai batas rasio laju normal 95% pada nama kolom.
+- `M` `en/report.pdf` — Menambahkan tabel perbandingan dan dua interval sanitasi di halaman terakhir.
+- `M` `en/report.tex` — Menamai kedua selisih QIC dan menjelaskan dua interval.
+- `M` `en/results/README.md` — Membedakan interval normal pada ekspor dari interval t dengan 26 derajat bebas.
+- `M` `en/results/qic.tex` — Memisahkan jarak ke M3 dan penurunan dari M0 pada skala yang sama.
+- `M` `en/results/quasi_newton_results_independence.csv` — Menandai batas rasio laju normal 95% pada nama kolom.
+- `M` `hasil/hasil_quasi_newton_independence.csv` — Menandai batas rasio laju normal 95% pada nama kolom.
+- `M` `hasil/qic.tex` — Memisahkan jarak ke M3 dan penurunan dari M0 pada skala yang sama.
+- `M` `kelompok 7_script.R` — Menandai batas rasio laju normal 95% pada nama kolom.
+- `M` `keluaran/qn.txt` — Menandai batas rasio laju normal 95% pada nama kolom.
+- `M` `laporan_script.pdf` — Menambahkan tabel perbandingan dan dua interval sanitasi di halaman terakhir.
+- `M` `laporan_script.tex` — Menamai kedua selisih QIC dan menjelaskan dua interval.
+
+</details>
+
+## `ac2c864` (2026-12-08): Skrip dan dokumen bahasa Inggris, tautan sesuai bahasa, perbaikan grafik, warna KPI yang lebih tenang
 
 Menambahkan versi bahasa Inggris kedua skrip R, laporan, dan dokumentasi skrip, dengan tabel dan gambar berbahasa Inggris yang dibuat oleh skrip bahasa Inggris; dasbor kini membuka PDF bahasa Inggris dalam mode EN. Juga memperbaiki grafik lintasan yang terpotong dan label yang bertabrakan, menghapus pelangi border berwarna dan titik tab, mengganti warna komputasi ungu dengan oker, dan menambahkan kursor tetes air.
 

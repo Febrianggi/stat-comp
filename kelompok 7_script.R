@@ -120,8 +120,8 @@ estimasi_quasi_newton <- function(formula, data, id, corstr = "independence", st
   pesan <- c("konvergen", "batas iterasi tercapai", "pencarian langkah gagal")[status + 1L]
   tabel <- data.frame(koefisien = names(beta), estimasi = beta, se_robust = se_robust,
                       z = beta / se_robust, p_value = 2 * pnorm(-abs(beta / se_robust)),
-                      rr = exp(beta), rr_bawah = exp(beta - 1.96 * se_robust),
-                      rr_atas = exp(beta + 1.96 * se_robust), row.names = NULL)
+                      rr = exp(beta), rr_bawah_z95 = exp(beta - 1.96 * se_robust),
+                      rr_atas_z95 = exp(beta + 1.96 * se_robust), row.names = NULL)
   hasil <- list(coefficients = beta, se_robust = se_robust, se_naif = se_naif, vcov = v_robust,
                 tabel = tabel, alpha = akhir$alpha, phi = akhir$phi, corstr = corstr,
                 status = status, pesan = pesan, iterasi = it, norma_U = max(abs(U)), tol = tol,

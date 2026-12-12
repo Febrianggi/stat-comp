@@ -120,8 +120,8 @@ estimate_quasi_newton <- function(formula, data, id, corstr = "independence", st
   status_msg <- c("converged", "iteration limit reached", "line search failed")[status + 1L]
   table <- data.frame(coefficient = names(beta), estimate = beta, se_robust = se_robust,
                       z = beta / se_robust, p_value = 2 * pnorm(-abs(beta / se_robust)),
-                      rr = exp(beta), rr_lower = exp(beta - 1.96 * se_robust),
-                      rr_upper = exp(beta + 1.96 * se_robust), row.names = NULL)
+                      rr = exp(beta), rr_lower_z95 = exp(beta - 1.96 * se_robust),
+                      rr_upper_z95 = exp(beta + 1.96 * se_robust), row.names = NULL)
   res <- list(coefficients = beta, se_robust = se_robust, se_naive = se_naive, vcov = v_robust,
                 table = table, alpha = final$alpha, phi = final$phi, corstr = corstr,
                 status = status, status_msg = status_msg, iteration = it, norm_U = max(abs(U)), tol = tol,
