@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-12: Memisahkan penurunan QIC dari jarak model dan menamai interval](#2026-12-12-memisahkan-penurunan-qic-dari-jarak-model-dan-menamai-interval)
+- [2026-12-13: Menghapus berkas kompilasi LaTeX dan gaya dasbor yang tidak terpakai](#2026-12-13-menghapus-berkas-kompilasi-latex-dan-gaya-dasbor-yang-tidak-terpakai)
+- [`da2edc5` (2026-12-12): Memisahkan penurunan QIC dari jarak model dan menamai interval](#da2edc5-2026-12-12-memisahkan-penurunan-qic-dari-jarak-model-dan-menamai-interval)
 - [`ac2c864` · 2026-12-08 — Skrip dan dokumen bahasa Inggris, tautan sesuai bahasa, perbaikan grafik, warna KPI yang lebih tenang](#ac2c864-2026-12-08-skrip-dan-dokumen-bahasa-inggris-tautan-sesuai-bahasa-perbaikan-grafik-warna-kpi-yang-lebih-tenang)
 - [`de7a627` · 2026-12-07 — Menambahkan dasbor interaktif dwibahasa GEE Poisson dan memperbarui dokumentasi](#de7a627-2026-12-07-menambahkan-dasbor-interaktif-dwibahasa-gee-poisson-dan-memperbarui-dokumentasi)
 - [`a5ac091` · 2026-12-07 — Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas](#a5ac091-2026-12-07-memperbarui-catatan-perubahan-dengan-daftar-isi-dan-penjelasan-berkas)
@@ -20,7 +21,27 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`018dda4` · 2026-11-29 — Menambahkan tautan berkas GitHub pada laporan dan dokumentasi skrip](#018dda4-2026-11-29-menambahkan-tautan-berkas-github-pada-laporan-dan-dokumentasi-skrip)
 - [`74c4c93` · 2026-11-29 — Unggahan awal skrip GEE Poisson DBD, dataset, keluaran, dan laporan](#74c4c93-2026-11-29-unggahan-awal-skrip-gee-poisson-dbd-dataset-keluaran-dan-laporan)
 
-## 2026-12-12: Memisahkan penurunan QIC dari jarak model dan menamai interval
+## 2026-12-13: Menghapus berkas kompilasi LaTeX dan gaya dasbor yang tidak terpakai
+
+Audit berkas dan kode tidak terpakai menemukan empat berkas sisa kompilasi LaTeX dari laporan sebelum berganti nama menjadi `laporan_script.tex`, serta gaya dasbor yang tidak dipakai elemen mana pun. Tidak ada hasil, laporan, atau grafik yang berubah.
+
+### Ringkasan perubahan
+
+- **Berkas kompilasi (`Laporan_Kelompok 7.*`):** berkas `.aux`, `.fdb_latexmk`, `.fls`, dan `.log` berasal dari kompilasi `Laporan_Kelompok 7.tex` yang sudah tidak ada di repositori, jadi dihapus dan `.gitignore` baru mencegah sisa kompilasi LaTeX masuk lagi.
+- **Gaya dasbor (`dashboard/styles.css`):** menghapus `.dot-cmp`, `.dot-ink`, `.sw-san`, dan `.badge-cmp`, serta warna `--cmp-soft` yang hanya dipakai `.badge-cmp`.
+
+### Berkas berubah (8)
+
+- `A` `.gitignore` — Mengabaikan berkas sisa kompilasi LaTeX.
+- `M` `CHANGELOG.id.md` — Mencatat pembersihan ini dan hash commit sebelumnya.
+- `M` `CHANGELOG.md` — Mencatat pembersihan ini dan hash commit sebelumnya (bahasa Inggris).
+- `D` `Laporan_Kelompok 7.aux` — Berkas kompilasi LaTeX dari sumber laporan yang sudah tidak ada.
+- `D` `Laporan_Kelompok 7.fdb_latexmk` — Basis data latexmk dari kompilasi lama yang sama.
+- `D` `Laporan_Kelompok 7.fls` — Daftar berkas dari kompilasi lama yang sama.
+- `D` `Laporan_Kelompok 7.log` — Log XeLaTeX dari kompilasi lama yang sama.
+- `M` `dashboard/styles.css` — Menghapus aturan .dot-cmp, .dot-ink, .sw-san, .badge-cmp dan --cmp-soft yang tidak dipakai.
+
+## `da2edc5` (2026-12-12): Memisahkan penurunan QIC dari jarak model dan menamai interval
 
 Penurunan dari M0 sebesar 1,30 untuk air dan 5,24 untuk sanitasi. Jarak ke M3 menunjukkan selisih yang tersisa.
 

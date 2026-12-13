@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-12: Separate QIC gains from model gaps and label intervals](#2026-12-12-separate-qic-gains-from-model-gaps-and-label-intervals)
+- [2026-12-13: Remove LaTeX build files and unused dashboard styles](#2026-12-13-remove-latex-build-files-and-unused-dashboard-styles)
+- [`da2edc5` (2026-12-12): Separate QIC gains from model gaps and label intervals](#da2edc5-2026-12-12-separate-qic-gains-from-model-gaps-and-label-intervals)
 - [`ac2c864` · 2026-12-08 — English scripts and documents, language-aware links, chart fixes, calmer KPI colours](#ac2c864-2026-12-08-english-scripts-and-documents-language-aware-links-chart-fixes-calmer-kpi-colours)
 - [`de7a627` · 2026-12-07 — Add interactive bilingual Poisson GEE dashboard and update docs](#de7a627-2026-12-07-add-interactive-bilingual-poisson-gee-dashboard-and-update-docs)
 - [`a5ac091` · 2026-12-07 — Overhaul changelogs with Table of Contents and annotated file lists](#a5ac091-2026-12-07-overhaul-changelogs-with-table-of-contents-and-annotated-file-lists)
@@ -20,7 +21,27 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`018dda4` · 2026-11-29 — Add GitHub file hyperlinks to report and script documentation](#018dda4-2026-11-29-add-github-file-hyperlinks-to-report-and-script-documentation)
 - [`74c4c93` · 2026-11-29 — Initial upload of dengue Poisson GEE scripts, dataset, outputs, and reports](#74c4c93-2026-11-29-initial-upload-of-dengue-poisson-gee-scripts-dataset-outputs-and-reports)
 
-## 2026-12-12: Separate QIC gains from model gaps and label intervals
+## 2026-12-13: Remove LaTeX build files and unused dashboard styles
+
+An audit for unused files and code found four LaTeX build by-products from the report before it was renamed to `laporan_script.tex`, and dashboard styles that no element uses. No result, report or chart changes.
+
+### What changed
+
+- **Build files (`Laporan_Kelompok 7.*`):** the `.aux`, `.fdb_latexmk`, `.fls` and `.log` files came from compiling a `Laporan_Kelompok 7.tex` that is no longer in the repository, so they are removed and a new `.gitignore` keeps LaTeX by-products out.
+- **Dashboard styles (`dashboard/styles.css`):** removed `.dot-cmp`, `.dot-ink`, `.sw-san` and `.badge-cmp`, and the `--cmp-soft` colour only `.badge-cmp` used.
+
+### Changed files (8)
+
+- `A` `.gitignore` — Ignore LaTeX build by-products.
+- `M` `CHANGELOG.id.md` — Recorded this cleanup and the previous commit hash in Indonesian.
+- `M` `CHANGELOG.md` — Recorded this cleanup and the previous commit hash.
+- `D` `Laporan_Kelompok 7.aux` — LaTeX build file of a report source that no longer exists.
+- `D` `Laporan_Kelompok 7.fdb_latexmk` — latexmk database of the same old build.
+- `D` `Laporan_Kelompok 7.fls` — File list of the same old build.
+- `D` `Laporan_Kelompok 7.log` — XeLaTeX log of the same old build.
+- `M` `dashboard/styles.css` — Removed the unused .dot-cmp, .dot-ink, .sw-san and .badge-cmp rules and --cmp-soft.
+
+## `da2edc5` (2026-12-12): Separate QIC gains from model gaps and label intervals
 
 The water and sanitation gains over M0 are 1.30 and 5.24. Distances to M3 answer a different question.
 

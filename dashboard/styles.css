@@ -20,7 +20,6 @@
   --dng: #C23B2B;
   --dng-soft: #FCE8E6;
   --cmp: #8A5A12;
-  --cmp-soft: #F6ECDA;
 
   --shadow: 0 2px 10px rgba(19, 34, 31, 0.06);
   --shadow-lg: 0 12px 30px rgba(19, 34, 31, 0.12);
@@ -50,7 +49,6 @@
   --dng: #F26D5B;
   --dng-soft: rgba(242, 109, 91, 0.15);
   --cmp: #E0AE5E;
-  --cmp-soft: rgba(224, 174, 94, 0.15);
 
   --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
   --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.45);
@@ -241,8 +239,6 @@ header.masthead {
 .dot-san { background: var(--san); }
 .dot-wat { background: var(--wat); }
 .dot-dng { background: var(--dng); }
-.dot-cmp { background: var(--cmp); }
-.dot-ink { background: var(--muted); }
 .hero-focal .dot-san { background: #34D399; }
 .hero-focal .dot-wat { background: #54B4F0; }
 
@@ -362,7 +358,6 @@ header.masthead {
 .badge-san { background: var(--san-soft); color: var(--san); }
 .badge-wat { background: var(--wat-soft); color: var(--wat); }
 .badge-dng { background: var(--dng-soft); color: var(--dng); }
-.badge-cmp { background: var(--cmp-soft); color: var(--cmp); }
 .badge-neu { background: var(--surface-2); color: var(--muted); }
 .spot-note { margin: 8px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
 .spot-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
@@ -381,7 +376,6 @@ header.masthead {
 .swatch { width: 14px; height: 3.5px; border-radius: 2px; display: inline-block; }
 .sw-dng { background: var(--dng); }
 .sw-wat { background: var(--wat); }
-.sw-san { background: var(--san); }
 
 .diag-strip {
   display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 12px;
