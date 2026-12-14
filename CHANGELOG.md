@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-13: Remove LaTeX build files and unused dashboard styles](#2026-12-13-remove-latex-build-files-and-unused-dashboard-styles)
+- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [`2b35f2b` (2026-12-13): Remove LaTeX build files and unused dashboard styles](#2b35f2b-2026-12-13-remove-latex-build-files-and-unused-dashboard-styles)
 - [`da2edc5` (2026-12-12): Separate QIC gains from model gaps and label intervals](#da2edc5-2026-12-12-separate-qic-gains-from-model-gaps-and-label-intervals)
 - [`ac2c864` · 2026-12-08 — English scripts and documents, language-aware links, chart fixes, calmer KPI colours](#ac2c864-2026-12-08-english-scripts-and-documents-language-aware-links-chart-fixes-calmer-kpi-colours)
 - [`de7a627` · 2026-12-07 — Add interactive bilingual Poisson GEE dashboard and update docs](#de7a627-2026-12-07-add-interactive-bilingual-poisson-gee-dashboard-and-update-docs)
@@ -21,7 +22,21 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`018dda4` · 2026-11-29 — Add GitHub file hyperlinks to report and script documentation](#018dda4-2026-11-29-add-github-file-hyperlinks-to-report-and-script-documentation)
 - [`74c4c93` · 2026-11-29 — Initial upload of dengue Poisson GEE scripts, dataset, outputs, and reports](#74c4c93-2026-11-29-initial-upload-of-dengue-poisson-gee-scripts-dataset-outputs-and-reports)
 
-## 2026-12-13: Remove LaTeX build files and unused dashboard styles
+## 2026-12-14: Add MIT License
+
+Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
+
+### Changed files (5)
+
+- `A` `LICENSE` — MIT License text with the copyright holders
+- `M` `README.md` — Added the License section and listed `LICENSE` in the repository structure
+- `M` `README.id.md` — Same changes in Indonesian
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Same changes in Indonesian
+
+---
+
+## `2b35f2b` (2026-12-13): Remove LaTeX build files and unused dashboard styles
 
 An audit for unused files and code found four LaTeX build by-products from the report before it was renamed to `laporan_script.tex`, and dashboard styles that no element uses. No result, report or chart changes.
 

@@ -236,6 +236,7 @@ On the dashboard, **Full Report (PDF)** and **Script Documentation** open the En
 | `en/` | English scripts (`group7_script.R`, `analysis_water_vs_sanitation.R`), report and script documentation (`.tex` + `.pdf`), results (`en/results/`), and example console output (`en/output/`) |
 | `keluaran/` & `contoh_output.txt` & `output_analisis.txt` | Archived console outputs for reproducibility verification |
 | [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) | Commit-by-commit change history in English and Indonesian |
+| [`LICENSE`](LICENSE) | MIT License for the code |
 
 ---
 
@@ -245,3 +246,7 @@ On the dashboard, **Full Report (PDF)** and **Script Documentation** open the En
 - Muhammad Fadhli Alfarizi ([Muhamad-Fadhli-Alfarizi](https://github.com/Muhamad-Fadhli-Alfarizi))
 - Gregorius Adiyatma Pradana ([gregopradana-ship-it](https://github.com/gregopradana-ship-it))
 - Bijan Ramadhan Aditri ([bijanaditri-dotcom](https://github.com/bijanaditri-dotcom))
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). Data, images, and libraries from other sources keep their own licenses and terms.

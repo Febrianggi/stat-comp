@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-13: Menghapus berkas kompilasi LaTeX dan gaya dasbor yang tidak terpakai](#2026-12-13-menghapus-berkas-kompilasi-latex-dan-gaya-dasbor-yang-tidak-terpakai)
+- [2026-12-14: Menambahkan Lisensi MIT](#2026-12-14-menambahkan-lisensi-mit)
+- [`2b35f2b` (2026-12-13): Menghapus berkas kompilasi LaTeX dan gaya dasbor yang tidak terpakai](#2b35f2b-2026-12-13-menghapus-berkas-kompilasi-latex-dan-gaya-dasbor-yang-tidak-terpakai)
 - [`da2edc5` (2026-12-12): Memisahkan penurunan QIC dari jarak model dan menamai interval](#da2edc5-2026-12-12-memisahkan-penurunan-qic-dari-jarak-model-dan-menamai-interval)
 - [`ac2c864` · 2026-12-08 — Skrip dan dokumen bahasa Inggris, tautan sesuai bahasa, perbaikan grafik, warna KPI yang lebih tenang](#ac2c864-2026-12-08-skrip-dan-dokumen-bahasa-inggris-tautan-sesuai-bahasa-perbaikan-grafik-warna-kpi-yang-lebih-tenang)
 - [`de7a627` · 2026-12-07 — Menambahkan dasbor interaktif dwibahasa GEE Poisson dan memperbarui dokumentasi](#de7a627-2026-12-07-menambahkan-dasbor-interaktif-dwibahasa-gee-poisson-dan-memperbarui-dokumentasi)
@@ -21,7 +22,21 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`018dda4` · 2026-11-29 — Menambahkan tautan berkas GitHub pada laporan dan dokumentasi skrip](#018dda4-2026-11-29-menambahkan-tautan-berkas-github-pada-laporan-dan-dokumentasi-skrip)
 - [`74c4c93` · 2026-11-29 — Unggahan awal skrip GEE Poisson DBD, dataset, keluaran, dan laporan](#74c4c93-2026-11-29-unggahan-awal-skrip-gee-poisson-dbd-dataset-keluaran-dan-laporan)
 
-## 2026-12-13: Menghapus berkas kompilasi LaTeX dan gaya dasbor yang tidak terpakai
+## 2026-12-14: Menambahkan Lisensi MIT
+
+Menambahkan Lisensi MIT untuk kode, sehingga orang lain boleh memakainya ulang asalkan pemberitahuan hak cipta tetap disertakan. Kedua README kini punya bagian Lisensi, yang juga menyebutkan bahwa data, gambar, dan pustaka dari sumber lain tetap mengikuti ketentuan masing-masing.
+
+### Berkas berubah (5)
+
+- `A` `LICENSE` — Teks Lisensi MIT beserta pemegang hak cipta
+- `M` `README.md` — Menambahkan bagian License dan mencantumkan `LICENSE` di struktur repositori
+- `M` `README.id.md` — Perubahan yang sama dalam bahasa Indonesia
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Perubahan yang sama dalam bahasa Indonesia
+
+---
+
+## `2b35f2b` (2026-12-13): Menghapus berkas kompilasi LaTeX dan gaya dasbor yang tidak terpakai
 
 Audit berkas dan kode tidak terpakai menemukan empat berkas sisa kompilasi LaTeX dari laporan sebelum berganti nama menjadi `laporan_script.tex`, serta gaya dasbor yang tidak dipakai elemen mana pun. Tidak ada hasil, laporan, atau grafik yang berubah.
 

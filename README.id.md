@@ -227,6 +227,7 @@ Folder `en/` berisi versi bahasa Inggris kedua skrip dan kedua dokumen: `en/grou
 | `en/` | Versi bahasa Inggris: skrip (`group7_script.R`, `analysis_water_vs_sanitation.R`), laporan dan dokumentasi skrip (`.tex` + `.pdf`), hasil (`en/results/`), dan contoh keluaran konsol (`en/output/`) |
 | `keluaran/` & `contoh_output.txt` & `output_analisis.txt` | Arsip keluaran konsol untuk pemeriksaan reproduksibilitas |
 | [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit dalam bahasa Indonesia dan Inggris |
+| [`LICENSE`](LICENSE) | Lisensi MIT untuk kode |
 
 ---
 
@@ -236,3 +237,7 @@ Folder `en/` berisi versi bahasa Inggris kedua skrip dan kedua dokumen: `en/grou
 - Muhammad Fadhli Alfarizi ([Muhamad-Fadhli-Alfarizi](https://github.com/Muhamad-Fadhli-Alfarizi))
 - Gregorius Adiyatma Pradana ([gregopradana-ship-it](https://github.com/gregopradana-ship-it))
 - Bijan Ramadhan Aditri ([bijanaditri-dotcom](https://github.com/bijanaditri-dotcom))
+
+## Lisensi
+
+Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.
