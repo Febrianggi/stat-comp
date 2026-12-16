@@ -1,12 +1,12 @@
 # Comparison of Clean Drinking Water and Proper Sanitation Access Associations with Dengue Fever Incidence in West Java (2022–2024)
 
-**English** · [Bahasa Indonesia](README.id.md)
+**English** · [Bahasa Indonesia](docs/README.id.md)
 
 A regency/city panel analysis in West Java Province comparing whether access to proper drinking water or access to proper sanitation is more strongly and consistently associated with recorded Dengue Hemorrhagic Fever (DHF) case rates over 2022–2024. Modeling uses Poisson Generalized Estimating Equations (GEE) with a custom Quasi-Newton Broyden estimator implemented directly in R, validated against `geepack::geeglm()` and `stats::glm()`, and checked for inference consistency with cluster bootstrap and jackknife resampling.
 
 **Interactive dashboard:** https://febrianggi.github.io/stat-comp/dashboard/ (served from [`dashboard/index.html`](dashboard/index.html))
 
-**Key documents & data:** [Full Report (PDF)](en/report.pdf) · [Script Documentation (PDF)](en/script_documentation.pdf) · Indonesian originals: [Laporan](laporan_script.pdf), [Dokumentasi Skrip](dokumentasi_script.pdf) · [Dataset CSV](Data_Kelompok%207.csv) · [Data Dictionary](Kamus%20Data_Kelompok%207.csv) · [Changelog](CHANGELOG.md)
+**Key documents & data:** [Full Report (PDF)](en/report.pdf) · [Script Documentation (PDF)](en/script_documentation.pdf) · Indonesian originals: [Laporan](docs/laporan_script.pdf), [Dokumentasi Skrip](docs/dokumentasi_script.pdf) · [Dataset CSV](Data_Kelompok%207.csv) · [Data Dictionary](data/Kamus%20Data_Kelompok%207.csv) · [Changelog](docs/CHANGELOG.md)
 
 ---
 
@@ -50,7 +50,7 @@ This study compares the associations of proper drinking water access and proper 
 
 ## Data and Scope
 
-The dataset is a **balanced panel of 81 observations** (27 regencies/cities: 18 regencies and 9 cities × 3 years: 2022, 2023, 2024) with no missing values and no duplicates (`Data_Kelompok 7.csv`; column details in `Kamus Data_Kelompok 7.csv`).
+The dataset is a **balanced panel of 81 observations** (27 regencies/cities: 18 regencies and 9 cities × 3 years: 2022, 2023, 2024) with no missing values and no duplicates (`Data_Kelompok 7.csv`; column details in `data/Kamus Data_Kelompok 7.csv`).
 
 | Variable | Role in Model | Data Source | Range (81 observations) |
 |---|---|---|---|
@@ -227,15 +227,15 @@ On the dashboard, **Full Report (PDF)** and **Script Documentation** open the En
 | `index.html` & `dashboard/` | Root redirect and interactive bilingual dashboard (`dashboard/index.html`, `styles.css`, `app.js`) |
 | `data/dashboard_data.json` | Verified JSON payload generated from `Data_Kelompok 7.csv` and `hasil/` outputs for the dashboard |
 | `Data_Kelompok 7.csv` | Balanced 81-row panel dataset (27 West Java regencies/cities, 2022–2024) |
-| `Kamus Data_Kelompok 7.csv` | Variable definitions, units, ranges, and data source notes |
+| `data/Kamus Data_Kelompok 7.csv` | Variable definitions, units, ranges, and data source notes |
 | `kelompok 7_script.R` | Core Quasi-Newton Broyden Poisson GEE implementation, cluster *bootstrap*, *jackknife*, and validation |
 | `analisis_air_vs_sanitasi.R` | Complete comparative analysis script (M0–M3, QIC, experiments, plots, and report tables) |
-| `laporan_script.pdf` / `.tex` / `.docx` | Full research report with LaTeX source and Word copy |
-| `dokumentasi_script.pdf` / `.tex` | Technical script documentation (functions, parameters, outputs, and examples) |
+| `docs/laporan_script.pdf` / `.tex` / `.docx` | Full research report with LaTeX source and Word copy |
+| `docs/dokumentasi_script.pdf` / `.tex` | Technical script documentation (functions, parameters, outputs, and examples) |
 | `hasil/` | All generated CSV/TeX tables and PDF/PNG analysis figures |
 | `en/` | English scripts (`group7_script.R`, `analysis_water_vs_sanitation.R`), report and script documentation (`.tex` + `.pdf`), results (`en/results/`), and example console output (`en/output/`) |
 | `keluaran/` & `contoh_output.txt` & `output_analisis.txt` | Archived console outputs for reproducibility verification |
-| [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) | Commit-by-commit change history in English and Indonesian |
+| [`docs/CHANGELOG.md`](docs/CHANGELOG.md) ([Bahasa Indonesia](docs/CHANGELOG.id.md)) | Commit-by-commit change history in English and Indonesian |
 | [`LICENSE`](LICENSE) | MIT License for the code |
 
 ---

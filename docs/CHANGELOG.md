@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [`04291a8` (2026-12-14): Add MIT License](#04291a8-2026-12-14-add-mit-license)
 - [`2b35f2b` (2026-12-13): Remove LaTeX build files and unused dashboard styles](#2b35f2b-2026-12-13-remove-latex-build-files-and-unused-dashboard-styles)
 - [`da2edc5` (2026-12-12): Separate QIC gains from model gaps and label intervals](#da2edc5-2026-12-12-separate-qic-gains-from-model-gaps-and-label-intervals)
 - [`ac2c864` · 2026-12-08 — English scripts and documents, language-aware links, chart fixes, calmer KPI colours](#ac2c864-2026-12-08-english-scripts-and-documents-language-aware-links-chart-fixes-calmer-kpi-colours)
@@ -22,7 +23,29 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`018dda4` · 2026-11-29 — Add GitHub file hyperlinks to report and script documentation](#018dda4-2026-11-29-add-github-file-hyperlinks-to-report-and-script-documentation)
 - [`74c4c93` · 2026-11-29 — Initial upload of dengue Poisson GEE scripts, dataset, outputs, and reports](#74c4c93-2026-11-29-initial-upload-of-dengue-poisson-gee-scripts-dataset-outputs-and-reports)
 
-## 2026-12-14: Add MIT License
+## 2026-12-16: Manage files location
+
+Moved `README.id.md`, changelogs, and compiled report/documentation deliverables (`laporan_script.pdf`, `laporan_script.docx`, `dokumentasi_script.pdf`) into `docs/` and `Kamus Data_Kelompok 7.csv` into `data/`, updating links in `dashboard/index.html` and READMEs while keeping LaTeX/R source paths intact.
+
+<details><summary>Changed files (11)</summary>
+
+- `M` `README.md` — Updated relative links and repository structure
+- `M` `dashboard/index.html` — Updated asset and document paths to match the new locations
+- `R` `Kamus Data_Kelompok 7.csv` -> `data/Kamus Data_Kelompok 7.csv` — Moved from `Kamus Data_Kelompok 7.csv` to `data/Kamus Data_Kelompok 7.csv`
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Moved from `CHANGELOG.id.md` to `docs/CHANGELOG.id.md`
+- `M` `docs/CHANGELOG.id.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Moved from `CHANGELOG.md` to `docs/CHANGELOG.md`
+- `M` `docs/CHANGELOG.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `README.id.md` -> `docs/README.id.md` — Moved from `README.id.md` to `docs/README.id.md`
+- `R` `dokumentasi_script.pdf` -> `docs/dokumentasi_script.pdf` — Moved from `dokumentasi_script.pdf` to `docs/dokumentasi_script.pdf`
+- `R` `laporan_script.docx` -> `docs/laporan_script.docx` — Moved from `laporan_script.docx` to `docs/laporan_script.docx`
+- `R` `laporan_script.pdf` -> `docs/laporan_script.pdf` — Moved from `laporan_script.pdf` to `docs/laporan_script.pdf`
+
+</details>
+
+---
+
+## `04291a8` (2026-12-14): Add MIT License
 
 Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
 

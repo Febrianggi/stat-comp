@@ -1,12 +1,12 @@
 # Perbandingan Asosiasi Akses Air Minum Layak dan Akses Sanitasi Layak dengan Laju DBD di Jawa Barat (2022–2024)
 
-[English](README.md) · **Bahasa Indonesia**
+[English](../README.md) · **Bahasa Indonesia**
 
 Analisis panel kabupaten/kota di Provinsi Jawa Barat untuk membandingkan apakah akses air minum layak atau akses sanitasi layak yang lebih kuat dan lebih konsisten berasosiasi dengan laju kasus Demam Berdarah Dengue (DBD) tercatat pada periode 2022–2024. Pemodelan menggunakan *Generalized Estimating Equations* (GEE) Poisson dengan estimasi Quasi-Newton Broyden yang dibangun langsung di R, lalu divalidasi terhadap `geepack::geeglm()` dan `stats::glm()` serta diuji konsistensinya dengan *bootstrap* klaster dan *jackknife*.
 
-**Dasbor interaktif:** https://febrianggi.github.io/stat-comp/dashboard/ (disajikan dari [`dashboard/index.html`](dashboard/index.html))
+**Dasbor interaktif:** https://febrianggi.github.io/stat-comp/dashboard/ (disajikan dari [`dashboard/index.html`](../dashboard/index.html))
 
-**Dokumen & data utama:** [Laporan Lengkap (PDF)](laporan_script.pdf) · [Dokumentasi Skrip (PDF)](dokumentasi_script.pdf) · [Dataset CSV](Data_Kelompok%207.csv) · [Kamus Data](Kamus%20Data_Kelompok%207.csv) · [Catatan Perubahan](CHANGELOG.id.md)
+**Dokumen & data utama:** [Laporan Lengkap (PDF)](laporan_script.pdf) · [Dokumentasi Skrip (PDF)](dokumentasi_script.pdf) · [Dataset CSV](../Data_Kelompok%207.csv) · [Kamus Data](../data/Kamus%20Data_Kelompok%207.csv) · [Catatan Perubahan](CHANGELOG.id.md)
 
 ---
 
@@ -50,7 +50,7 @@ Penelitian ini membandingkan asosiasi akses air minum layak dan akses sanitasi l
 
 ## Data dan Cakupan
 
-Dataset berupa **panel seimbang 81 observasi** (27 kabupaten/kota: 18 kabupaten dan 9 kota × 3 tahun: 2022, 2023, 2024) tanpa nilai hilang dan tanpa duplikat (`Data_Kelompok 7.csv`; rincian kolom di `Kamus Data_Kelompok 7.csv`).
+Dataset berupa **panel seimbang 81 observasi** (27 kabupaten/kota: 18 kabupaten dan 9 kota × 3 tahun: 2022, 2023, 2024) tanpa nilai hilang dan tanpa duplikat (`Data_Kelompok 7.csv`; rincian kolom di `data/Kamus Data_Kelompok 7.csv`).
 
 | Variabel | Peran dalam Model | Sumber Data | Rentang (81 observasi) |
 |---|---|---|---|
@@ -218,16 +218,16 @@ Folder `en/` berisi versi bahasa Inggris kedua skrip dan kedua dokumen: `en/grou
 | `index.html` & `dashboard/` | Pengalihan root dan dasbor interaktif dwibahasa (`dashboard/index.html`, `styles.css`, `app.js`) |
 | `data/dashboard_data.json` | Berkas JSON terverifikasi yang dibangun dari `Data_Kelompok 7.csv` dan keluaran `hasil/` untuk dasbor |
 | `Data_Kelompok 7.csv` | Dataset panel 81 baris (27 kabupaten/kota Jawa Barat, 2022–2024) |
-| `Kamus Data_Kelompok 7.csv` | Definisi variabel, satuan, rentang, dan keterangan sumber data |
+| `data/Kamus Data_Kelompok 7.csv` | Definisi variabel, satuan, rentang, dan keterangan sumber data |
 | `kelompok 7_script.R` | Implementasi inti GEE Quasi-Newton Broyden, *bootstrap* klaster, *jackknife*, dan validasi |
 | `analisis_air_vs_sanitasi.R` | Skrip analisis lengkap (M0–M3, QIC, eksperimen, grafik, dan tabel laporan) |
-| `laporan_script.pdf` / `.tex` / `.docx` | Laporan penelitian lengkap beserta sumber LaTeX dan salinan Word |
-| `dokumentasi_script.pdf` / `.tex` | Dokumentasi teknis fungsi, parameter, keluaran, dan contoh pemakaian skrip |
+| `docs/laporan_script.pdf` / `.tex` / `.docx` | Laporan penelitian lengkap beserta sumber LaTeX dan salinan Word |
+| `docs/dokumentasi_script.pdf` / `.tex` | Dokumentasi teknis fungsi, parameter, keluaran, dan contoh pemakaian skrip |
 | `hasil/` | Seluruh tabel CSV/TeX dan grafik PDF/PNG hasil analisis |
 | `en/` | Versi bahasa Inggris: skrip (`group7_script.R`, `analysis_water_vs_sanitation.R`), laporan dan dokumentasi skrip (`.tex` + `.pdf`), hasil (`en/results/`), dan contoh keluaran konsol (`en/output/`) |
 | `keluaran/` & `contoh_output.txt` & `output_analisis.txt` | Arsip keluaran konsol untuk pemeriksaan reproduksibilitas |
-| [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit dalam bahasa Indonesia dan Inggris |
-| [`LICENSE`](LICENSE) | Lisensi MIT untuk kode |
+| [`docs/CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit dalam bahasa Indonesia dan Inggris |
+| [`LICENSE`](../LICENSE) | Lisensi MIT untuk kode |
 
 ---
 
@@ -240,4 +240,4 @@ Folder `en/` berisi versi bahasa Inggris kedua skrip dan kedua dokumen: `en/grou
 
 ## Lisensi
 
-Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.
+Kode di repositori ini dirilis dengan [Lisensi MIT](../LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.

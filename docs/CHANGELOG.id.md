@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-14: Menambahkan Lisensi MIT](#2026-12-14-menambahkan-lisensi-mit)
+- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [`04291a8` (2026-12-14): Menambahkan Lisensi MIT](#04291a8-2026-12-14-menambahkan-lisensi-mit)
 - [`2b35f2b` (2026-12-13): Menghapus berkas kompilasi LaTeX dan gaya dasbor yang tidak terpakai](#2b35f2b-2026-12-13-menghapus-berkas-kompilasi-latex-dan-gaya-dasbor-yang-tidak-terpakai)
 - [`da2edc5` (2026-12-12): Memisahkan penurunan QIC dari jarak model dan menamai interval](#da2edc5-2026-12-12-memisahkan-penurunan-qic-dari-jarak-model-dan-menamai-interval)
 - [`ac2c864` · 2026-12-08 — Skrip dan dokumen bahasa Inggris, tautan sesuai bahasa, perbaikan grafik, warna KPI yang lebih tenang](#ac2c864-2026-12-08-skrip-dan-dokumen-bahasa-inggris-tautan-sesuai-bahasa-perbaikan-grafik-warna-kpi-yang-lebih-tenang)
@@ -22,7 +23,29 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`018dda4` · 2026-11-29 — Menambahkan tautan berkas GitHub pada laporan dan dokumentasi skrip](#018dda4-2026-11-29-menambahkan-tautan-berkas-github-pada-laporan-dan-dokumentasi-skrip)
 - [`74c4c93` · 2026-11-29 — Unggahan awal skrip GEE Poisson DBD, dataset, keluaran, dan laporan](#74c4c93-2026-11-29-unggahan-awal-skrip-gee-poisson-dbd-dataset-keluaran-dan-laporan)
 
-## 2026-12-14: Menambahkan Lisensi MIT
+## 2026-12-16: Merapikan lokasi berkas
+
+Memindahkan `README.id.md`, catatan perubahan, serta berkas laporan/dokumentasi jadi (`laporan_script.pdf`, `laporan_script.docx`, `dokumentasi_script.pdf`) ke `docs/` dan `Kamus Data_Kelompok 7.csv` ke `data/`, sambil memperbarui tautan di `dashboard/index.html` dan README tanpa memutus jalur sumber LaTeX/R.
+
+<details><summary>Berkas berubah (11)</summary>
+
+- `M` `README.md` — Memperbarui tautan relatif dan struktur repositori
+- `M` `dashboard/index.html` — Memperbarui jalur aset/dokumen agar mengikuti lokasi baru
+- `R` `Kamus Data_Kelompok 7.csv` -> `data/Kamus Data_Kelompok 7.csv` — Dipindahkan dari `Kamus Data_Kelompok 7.csv` ke `data/Kamus Data_Kelompok 7.csv`
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Dipindahkan dari `CHANGELOG.id.md` ke `docs/CHANGELOG.id.md`
+- `M` `docs/CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan mencatat penataan lokasi berkas
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Dipindahkan dari `CHANGELOG.md` ke `docs/CHANGELOG.md`
+- `M` `docs/CHANGELOG.md` — Mengisi hash commit sebelumnya dan mencatat penataan lokasi berkas
+- `R` `README.id.md` -> `docs/README.id.md` — Dipindahkan dari `README.id.md` ke `docs/README.id.md`
+- `R` `dokumentasi_script.pdf` -> `docs/dokumentasi_script.pdf` — Dipindahkan dari `dokumentasi_script.pdf` ke `docs/dokumentasi_script.pdf`
+- `R` `laporan_script.docx` -> `docs/laporan_script.docx` — Dipindahkan dari `laporan_script.docx` ke `docs/laporan_script.docx`
+- `R` `laporan_script.pdf` -> `docs/laporan_script.pdf` — Dipindahkan dari `laporan_script.pdf` ke `docs/laporan_script.pdf`
+
+</details>
+
+---
+
+## `04291a8` (2026-12-14): Menambahkan Lisensi MIT
 
 Menambahkan Lisensi MIT untuk kode, sehingga orang lain boleh memakainya ulang asalkan pemberitahuan hak cipta tetap disertakan. Kedua README kini punya bagian Lisensi, yang juga menyebutkan bahwa data, gambar, dan pustaka dari sumber lain tetap mengikuti ketentuan masing-masing.
 

@@ -1,0 +1,12 @@
+﻿Variabel,Nama pada Kode,Peran dalam Model,Tipe,Satuan,Rentang,Keterangan
+Kode kabupaten/kota,kode_kabupaten_kota,Identitas klaster (id),Karakter,-,27 nilai unik,Empat digit pertama kode wilayah BPS tingkat kabupaten/kota. Dibaca sebagai teks agar nol di depan tidak hilang.
+Nama kabupaten/kota,nama_kabupaten_kota,Label wilayah,Karakter,-,27 nilai unik,"Nama kabupaten atau kota di Jawa Barat, disamakan dengan penamaan BPS."
+Tahun,tahun,"Prediktor (faktor, acuan 2022)","Integer, diubah menjadi faktor",Tahun,"2022, 2023, 2024","Waktu pengamatan. Setiap wilayah punya tiga baris (satu per tahun), total 81 baris."
+Jumlah kasus DBD,jumlah_kasus,Respons,Integer (cacah),Kasus,53 sampai 7.680,"Jumlah kasus demam berdarah dengue per wilayah per tahun, dari Profil Kesehatan Jawa Barat (Tabel 72, Dinkes)."
+Jumlah penduduk,jumlah_penduduk,Eksposur: offset(log(jumlah_penduduk)),Integer,Jiwa,206.000 sampai 5.682.300,Penduduk pertengahan tahun menurut BPS Jawa Barat. Angka dalam ribuan dikalikan 1.000.
+Kepadatan penduduk,kepadatan_penduduk,"Prediktor, dipakai sebagai z_kep",Integer,Jiwa per km2,382 sampai 15.176,Kepadatan penduduk menurut BPS Jawa Barat. Di kode ditransformasi log lalu distandarkan.
+Persentase air minum layak,persen_air_minum_layak,"Prediktor, dipakai sebagai z_air",Numerik,Persen rumah tangga,"78,15 sampai 99,85","Persentase rumah tangga dengan akses air minum layak (BPS Susenas, Provinsi Jawa Barat Dalam Angka 2025, Tabel 4.3.9)."
+Persentase sanitasi layak,persen_sanitasi_layak,"Prediktor, dipakai sebagai z_san",Numerik,Persen rumah tangga,"44,76 sampai 99,08","Persentase rumah tangga dengan sanitasi layak (BPS Susenas, Provinsi Jawa Barat Dalam Angka 2025, Tabel 4.3.8)."
+Kepadatan terstandar,z_kep,Prediktor turunan (dibuat oleh baca_data),Numerik,Simpangan baku,"Rata-rata 0, SD 1",(log(kepadatan_penduduk) - rata-rata) / SD. Tidak ada di file CSV.
+Air minum layak terstandar,z_air,Prediktor turunan (dibuat oleh baca_data),Numerik,Simpangan baku,"Rata-rata 0, SD 1",(persen_air_minum_layak - rata-rata) / SD. Tidak ada di file CSV.
+Sanitasi layak terstandar,z_san,Prediktor turunan (dibuat oleh baca_data),Numerik,Simpangan baku,"Rata-rata 0, SD 1",(persen_sanitasi_layak - rata-rata) / SD. Tidak ada di file CSV.
