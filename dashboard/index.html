@@ -76,6 +76,7 @@
 
   <div class="wrap hero-grid">
     <div class="hero-copy">
+      <a class="home-link" href="../" style="color:#9be6ef">← Beranda</a>
       <h1 data-i18n="hero_title">Air Minum Layak vs Sanitasi Layak pada Laju DBD Jawa Barat</h1>
       <p class="hero-lead" data-i18n="hero_lead">Analisis panel 27 kabupaten/kota (2022–2024, 81 observasi) menggunakan GEE Poisson dengan estimasi Quasi-Newton Broyden, bootstrap klaster 999 replikasi, dan jackknife hapus-satu-klaster.</p>
       <div class="hero-links">
@@ -96,20 +97,20 @@
             <span class="dot dot-san"></span>
             <span class="focal-name" data-i18n="lbl_sanitation">Sanitasi Layak (Z3)</span>
           </div>
-          <div class="focal-val">0.779 <span class="focal-pct">(-22.1%)</span></div>
-          <div class="focal-sub" data-i18n="focal_san_sub">p &lt; 0.001 · Konsisten di 3 metode</div>
+          <div class="focal-val"></div>
+          <div class="focal-sub" data-i18n="focal_san_sub">p &lt; 0,001 · Konsisten di 3 metode</div>
         </div>
         <div class="focal-metric is-wat">
           <div class="focal-row">
             <span class="dot dot-wat"></span>
             <span class="focal-name" data-i18n="lbl_water">Air Minum Layak (Z2)</span>
           </div>
-          <div class="focal-val">1.395 <span class="focal-pct">(+39.5%)</span></div>
-          <div class="focal-sub" data-i18n="focal_wat_sub">p = 0.025 · Sensitif pada jackknife</div>
+          <div class="focal-val"></div>
+          <div class="focal-sub" data-i18n="focal_wat_sub">p = 0,025 · Sensitif pada jackknife</div>
         </div>
       </div>
       <div class="focal-axis" id="hero-irr-svg" aria-hidden="true"></div>
-      <p class="focal-foot" data-i18n="focal_foot">Per +10 poin persen sanitasi layak berasosiasi dengan laju DBD 0.854x (-14.6%). Validasi terhadap geeglm: selisih maks 1.18e-8.</p>
+      <p class="focal-foot" data-i18n="focal_foot">Per +10 poin persen sanitasi layak berasosiasi dengan laju DBD 0,854x (-14,6%). Validasi terhadap geeglm: selisih maks 1,18e-8.</p>
     </aside>
   </div>
 </header>
@@ -190,7 +191,7 @@
         <div class="card-head">
           <div>
             <h2 data-i18n="chart_scatter_title">Hubungan Indikator WASH, Kepadatan, dan Laju DBD</h2>
-            <p class="card-sub" data-i18n="chart_scatter_sub">81 observasi panel diberi warna per tahun. Korelasi air dengan log kepadatan mencapai r = 0.620 (VIF maks 2.17).</p>
+            <p class="card-sub" data-i18n="chart_scatter_sub">81 observasi panel diberi warna per tahun. Korelasi air dengan log kepadatan mencapai r = 0,620 (VIF maks 2,17).</p>
           </div>
           <div class="seg-compact" role="group" aria-label="Pilihan sumbu sebaran">
             <button type="button" data-scatter="san_rate" aria-pressed="true" data-i18n="sc_san">Sanitasi vs Laju</button>
@@ -254,7 +255,7 @@
         </div>
         <div class="preset-row">
           <button type="button" class="pill-btn" data-preset="san10" data-i18n="pre_san10">+10 pp Sanitasi</button>
-          <button type="button" class="pill-btn" data-preset="wat5" data-i18n="pre_wat5">+5.22 pp Air (1 SD)</button>
+          <button type="button" class="pill-btn" data-preset="wat5" data-i18n="pre_wat5">+5,22 pp Air (1 SD)</button>
           <button type="button" class="pill-btn" data-preset="reset" data-i18n="pre_reset">Reset</button>
         </div>
       </div>
@@ -263,26 +264,26 @@
           <div class="slider-group">
             <div class="slider-label">
               <label for="sl-san" data-i18n="sl_san_lbl">Perubahan akses sanitasi layak</label>
-              <output id="out-san" class="mono-val">+10.0 pp</output>
+              <output id="out-san" class="mono-val">+10,0 pp</output>
             </div>
             <input type="range" id="sl-san" min="-20" max="20" step="0.5" value="10">
-            <span class="slider-hint" data-i18n="sl_san_hint">1 SD = 15.81 poin persen (beta = -0.2498)</span>
+            <span class="slider-hint" data-i18n="sl_san_hint">1 SD = 15,81 poin persen (beta = -0,2498)</span>
           </div>
           <div class="slider-group">
             <div class="slider-label">
               <label for="sl-wat" data-i18n="sl_wat_lbl">Perubahan akses air minum layak</label>
-              <output id="out-wat" class="mono-val">0.0 pp</output>
+              <output id="out-wat" class="mono-val">0,0 pp</output>
             </div>
             <input type="range" id="sl-wat" min="-10" max="10" step="0.5" value="0">
-            <span class="slider-hint" data-i18n="sl_wat_hint">1 SD = 5.22 poin persen (beta = +0.3332)</span>
+            <span class="slider-hint" data-i18n="sl_wat_hint">1 SD = 5,22 poin persen (beta = +0,3332)</span>
           </div>
           <div class="slider-group">
             <div class="slider-label">
               <label for="sl-den" data-i18n="sl_den_lbl">Faktor kepadatan penduduk</label>
-              <output id="out-den" class="mono-val">1.00x</output>
+              <output id="out-den" class="mono-val">1,00x</output>
             </div>
             <input type="range" id="sl-den" min="0.5" max="3.0" step="0.05" value="1.0">
-            <span class="slider-hint" data-i18n="sl_den_hint">1 SD log kepadatan = 3.03x lipat (beta = +0.2511)</span>
+            <span class="slider-hint" data-i18n="sl_den_hint">1 SD log kepadatan = 3,03x lipat (beta = +0,2511)</span>
           </div>
         </div>
         <div class="sim-result" id="sim-output"></div>
@@ -315,7 +316,7 @@
         <div class="card-head">
           <div>
             <h2 data-i18n="boot_title">Distribusi 999 Replikasi Bootstrap Klaster</h2>
-            <p class="card-sub" data-i18n="boot_sub">Seluruh 999/999 replikasi (seed = 7007) konvergen. Sanitasi negatif pada 98.8% sampel ulang; air positif pada 99.3%.</p>
+            <p class="card-sub" data-i18n="boot_sub">Seluruh 999/999 replikasi (seed = 7007) konvergen. Sanitasi negatif pada 98,8% sampel ulang; air positif pada 99,3%.</p>
           </div>
           <div class="seg-compact" role="group" aria-label="Variabel bootstrap">
             <button type="button" data-boot="both" aria-pressed="true" data-i18n="bt_both">Air vs Sanitasi</button>
@@ -330,7 +331,7 @@
         <div class="card-head">
           <div>
             <h2 data-i18n="ci_title">Perbandingan Interval Kepercayaan 95% (3 Metode)</h2>
-            <p class="card-sub" data-i18n="ci_sub">Sanitasi tetap signifikan di ketiga metode. Interval jackknife untuk air minum [-0.050, 0.643] memotong nol.</p>
+            <p class="card-sub" data-i18n="ci_sub">Sanitasi tetap signifikan di ketiga metode. Interval jackknife untuk air minum [-0,050, 0,643] memotong nol.</p>
           </div>
         </div>
         <div class="chart-box" id="chart-ci-compare"></div>
@@ -341,7 +342,7 @@
       <div class="card-head">
         <div>
           <h2 data-i18n="jack_title">Sensitivitas Jackknife Hapus-Satu-Klaster (27 Kabupaten/Kota)</h2>
-          <p class="card-sub" data-i18n="jack_sub">Setiap titik menunjukkan estimasi beta saat satu kabupaten/kota dikeluarkan. Sanitasi rapat di bawah nol (-0.288 s.d. -0.215); air melonjak saat Kab. Garut dihapus.</p>
+          <p class="card-sub" data-i18n="jack_sub">Setiap titik menunjukkan estimasi beta saat satu kabupaten/kota dikeluarkan. Sanitasi rapat di bawah nol (-0,288 s.d. -0,215); air melonjak saat Kab. Garut dihapus.</p>
         </div>
         <div class="seg-compact" role="group" aria-label="Urutan jackknife">
           <button type="button" data-jacksort="influence" aria-pressed="true" data-i18n="jk_inf">Urut pengaruh terbesar</button>
@@ -383,7 +384,7 @@
         <div class="card-head">
           <div>
             <h2 data-i18n="conv_title">Jejak Konvergensi Quasi-Newton Broyden (Model M3)</h2>
-            <p class="card-sub" data-i18n="conv_sub">Norma gradien terskala max|U(beta)| turun cepat dari 0.394 ke 2.94e-9 dalam 12 iterasi (batas toleransi 10^-8).</p>
+            <p class="card-sub" data-i18n="conv_sub">Norma gradien terskala max|U(beta)| turun cepat dari 0,394 ke 2,94e-9 dalam 12 iterasi (batas toleransi 10^-8).</p>
           </div>
         </div>
         <div class="chart-box" id="chart-convergence"></div>
@@ -393,7 +394,7 @@
         <div class="card-head">
           <div>
             <h2 data-i18n="runtime_title">Benchmark Waktu Komputasi (M3)</h2>
-            <p class="card-sub" data-i18n="runtime_sub">Implementasi R murni sekitar 2.7x hingga 3.1x waktu paket C/C++ geepack::geeglm() dengan akurasi identik hingga 10^-8.</p>
+            <p class="card-sub" data-i18n="runtime_sub">Implementasi R murni sekitar 2,7x hingga 3,1x waktu paket C/C++ geepack::geeglm() dengan akurasi identik hingga 10^-8.</p>
           </div>
         </div>
         <div class="chart-box" id="chart-runtime"></div>
@@ -414,7 +415,7 @@
       <div class="card-head">
         <div>
           <h2 data-i18n="val_title">Validasi Numerik: Quasi-Newton Broyden vs geepack::geeglm() &amp; stats::glm()</h2>
-          <p class="card-sub" data-i18n="val_sub">Seluruh estimasi koefisien dan galat baku sandwich pada Model M3 cocok hingga ketelitian 1.12e-8 dan 4.08e-10.</p>
+          <p class="card-sub" data-i18n="val_sub">Seluruh estimasi koefisien dan galat baku sandwich pada Model M3 cocok hingga ketelitian 1,12e-8 dan 4,08e-10.</p>
         </div>
       </div>
       <div class="table-wrap" id="val-table-wrap"></div>

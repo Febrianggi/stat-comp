@@ -4,7 +4,7 @@
 
 A regency/city panel analysis in West Java Province comparing whether access to proper drinking water or access to proper sanitation is more strongly and consistently associated with recorded Dengue Hemorrhagic Fever (DHF) case rates over 2022–2024. Modeling uses Poisson Generalized Estimating Equations (GEE) with a custom Quasi-Newton Broyden estimator implemented directly in R, validated against `geepack::geeglm()` and `stats::glm()`, and checked for inference consistency with cluster bootstrap and jackknife resampling.
 
-**Interactive dashboard:** https://febrianggi.github.io/stat-comp/dashboard/ (served from [`dashboard/index.html`](dashboard/index.html))
+**Interactive dashboard:** https://febrianggi.github.io/stat-comp/
 
 **Key documents & data:** [Full Report (PDF)](en/report.pdf) · [Script Documentation (PDF)](en/script_documentation.pdf) · Indonesian originals: [Laporan](docs/laporan_script.pdf), [Dokumentasi Skrip](docs/dokumentasi_script.pdf) · [Dataset CSV](Data_Kelompok%207.csv) · [Data Dictionary](data/Kamus%20Data_Kelompok%207.csv) · [Changelog](docs/CHANGELOG.md)
 
@@ -154,7 +154,11 @@ All **999/999** *bootstrap* replications and **27/27** *jackknife* fits of model
 
 ## How to Read the Dashboard
 
-Use the control pill in the top right (**ID / EN** and the circular moon/sun theme toggle) to switch language and theme. The hero card summarizes the core Combined Model M3 contrast (Proper Sanitation IRR 0.779 vs Proper Drinking Water IRR 1.395 per 1 SD), and five analytical tabs organize the exploration:
+Select **Open dashboard** on the landing page for the [full dashboard](https://febrianggi.github.io/stat-comp/dashboard/). Select **Home** to return.
+
+Choose a **Year** to compare provincial cases and rates per 100,000 residents. Select a region to follow its trend across the three years. The highlighted region carries over to **Trends**. The year in this opening view is independent of the **Year scope** filter. Use **Regions**, **GEE models** or **Open dashboard** to move between views.
+
+Use the control pill in the top right (**ID / EN** and the circular moon/sun theme toggle) to switch language and theme. On the dashboard, the model card summarizes the core Combined Model M3 contrast (Proper Sanitation IRR 0.779 vs Proper Drinking Water IRR 1.395 per 1 SD), and five analytical tabs organize the exploration:
 
 1. **Overview & Dengue Trends:** filter by **Year scope** (`2022–2024` or single year), **Region type** (Regencies or Cities), and **Highlight regency/city** to inspect any of the 27 regions alongside the 2022–2024 incidence trajectory chart, WASH and density scatter explorer, and clickable 27-region ranking bar chart.
 2. **GEE Models & IRR:** inspect the standardized log-scale IRR forest plot (single-predictor M1/M2 vs combined M3), dispersion-adjusted QIC comparison and formal magnitude equality test, the **Model M3 Associative Scenario Calculator (Practical Units)** with sliders and quick presets (`+10 pp Sanitation`, `+5.22 pp Water (1 SD)`), and the interactive `M0`–`M3` parameter table.
@@ -176,7 +180,7 @@ Because the dashboard loads `data/dashboard_data.json` via `fetch()`, serve the 
 python -m http.server 8000
 ```
 
-Open http://localhost:8000/dashboard/ (http://localhost:8000 redirects there automatically). Stop the server with `Ctrl+C`.
+Open http://localhost:8000/ for the landing page and http://localhost:8000/dashboard/ for the dashboard. Stop the server with `Ctrl+C`.
 
 ### Prerequisites
 
@@ -224,7 +228,7 @@ On the dashboard, **Full Report (PDF)** and **Script Documentation** open the En
 
 | File / Folder | Description |
 |---|---|
-| `index.html` & `dashboard/` | Root redirect and interactive bilingual dashboard (`dashboard/index.html`, `styles.css`, `app.js`) |
+| `index.html` & `dashboard/` | Interactive landing page and interactive bilingual dashboard (`dashboard/index.html`, `styles.css`, `app.js`) |
 | `data/dashboard_data.json` | Verified JSON payload generated from `Data_Kelompok 7.csv` and `hasil/` outputs for the dashboard |
 | `Data_Kelompok 7.csv` | Balanced 81-row panel dataset (27 West Java regencies/cities, 2022–2024) |
 | `data/Kamus Data_Kelompok 7.csv` | Variable definitions, units, ranges, and data source notes |

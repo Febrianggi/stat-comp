@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-18: Render dengue analysis tabs on demand](#2026-12-18-render-dengue-analysis-tabs-on-demand)
+- [2026-12-18: Explore annual dengue rates and localize dashboard values](#2026-12-18-explore-annual-dengue-rates-and-localize-dashboard-values)
+- [`bdb501b` (2026-12-18): Render dengue analysis tabs on demand](#bdb501b-2026-12-18-render-dengue-analysis-tabs-on-demand)
 - [`4322c47` (2026-12-16): Manage files location](#4322c47-2026-12-16-manage-files-location)
 - [`04291a8` (2026-12-14): Add MIT License](#04291a8-2026-12-14-add-mit-license)
 - [`2b35f2b` (2026-12-13): Remove LaTeX build files and unused dashboard styles](#2b35f2b-2026-12-13-remove-latex-build-files-and-unused-dashboard-styles)
@@ -24,7 +25,29 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`018dda4` · 2026-11-29 — Add GitHub file hyperlinks to report and script documentation](#018dda4-2026-11-29-add-github-file-hyperlinks-to-report-and-script-documentation)
 - [`74c4c93` · 2026-11-29 — Initial upload of dengue Poisson GEE scripts, dataset, outputs, and reports](#74c4c93-2026-11-29-initial-upload-of-dengue-poisson-gee-scripts-dataset-outputs-and-reports)
 
-## 2026-12-18: Render dengue analysis tabs on demand
+## 2026-12-18: Explore annual dengue rates and localize dashboard values
+
+Compare provincial and local rates before opening the full analysis. Display numbers in the selected language and preserve numeric inputs and CSV output.
+
+### What changed
+
+- **`index.html`** Serve the interactive landing page with shortcuts to the full dashboard.
+- **`dashboard/app.js`** Carry the selected region across pages and localize charts, tooltips and tables.
+- **`dashboard/index.html`** Match the landing palette, retain the model summary and add a Home link.
+- **`dashboard/styles.css`** Adapt the blue comparison view and controls for narrow screens and both themes.
+
+### Changed files (8)
+
+- `M` `index.html` — Serve the interactive landing page with shortcuts to the full dashboard.
+- `M` `dashboard/app.js` — Carry the selected region across pages and localize charts, tooltips and tables.
+- `M` `dashboard/index.html` — Match the landing palette, retain the model summary and add a Home link.
+- `M` `dashboard/styles.css` — Adapt the blue comparison view and controls for narrow screens and both themes.
+- `M` `README.md` — Explain the opening controls in English.
+- `M` `docs/README.id.md` — Explain the opening controls in Indonesian.
+- `M` `docs/CHANGELOG.md` — Record this change and link the previous commit.
+- `M` `docs/CHANGELOG.id.md` — Record this change and link the previous commit.
+
+## `bdb501b` (2026-12-18): Render dengue analysis tabs on demand
 
 The dashboard builds the active view first and keeps previously visited panels available.
 

@@ -3,10 +3,207 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=dashboard/">
-<title>GEE Poisson DBD Jawa Barat (2022–2024)</title>
+<title>GEE Poisson DBD Jawa Barat (2022–2024) | Air Minum vs Sanitasi</title>
+<meta name="description" content="Dasbor interaktif perbandingan asosiasi akses air minum layak dan akses sanitasi layak dengan laju DBD di 27 kabupaten/kota Jawa Barat (2022–2024) menggunakan GEE Poisson Quasi-Newton Broyden.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230E1D1B%27/%3E%3Cline x1=%2716%27 y1=%276%27 x2=%2716%27 y2=%2726%27 stroke=%27%236D8B84%27 stroke-width=%271.5%27 stroke-dasharray=%272 2%27/%3E%3Cline x1=%277%27 y1=%2711%27 x2=%2715%27 y2=%2711%27 stroke=%27%2334D399%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%273%27 fill=%27%2334D399%27/%3E%3Cline x1=%2717%27 y1=%2721%27 x2=%2725%27 y2=%2721%27 stroke=%27%234EAEEB%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2721%27 cy=%2721%27 r=%273%27 fill=%27%234EAEEB%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Sans:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard/styles.css">
+<style>
+.brief .shortcuts { align-items:center; padding:6px 0; }
+.brief .shortcuts #all-tabs { color:var(--surface); background:var(--mark); border-radius:9px; padding:0 14px; }
+.brief #all-tabs:focus-visible { outline:3px solid var(--surface); outline-offset:-5px; }
+.brief #all-tabs:hover { text-decoration:underline; }
+@media(max-width:480px) {
+  .brief .shortcuts { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+  .brief #all-tabs { grid-column:1/-1; grid-row:1; width:100%; }
+}
+</style>
 </head>
 <body>
-<p><a href="dashboard/">Buka dasbor / Open the dashboard</a></p>
+<a class="skip-link" href="#brief" data-i18n="skip_link">Loncat ke konten utama</a>
+
+<div class="utility-dock">
+  <div class="wrap topbar">
+    <div class="brand-group">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32">
+          <rect width="32" height="32" rx="7" fill="#132A27"/>
+          <line x1="16" y1="5" x2="16" y2="27" stroke="#6E948C" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <line x1="6" y1="11.5" x2="15" y2="11.5" stroke="#34D399" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="10.5" cy="11.5" r="3" fill="#34D399"/>
+          <line x1="17" y1="20.5" x2="26" y2="20.5" stroke="#54B4F0" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="21.5" cy="20.5" r="3" fill="#54B4F0"/>
+        </svg>
+      </span>
+      <div>
+        <span class="brand" data-i18n="brand_title">GEE Poisson DBD Jawa Barat</span>
+        <span class="brand-sub" data-i18n="brand_sub">27 Kabupaten/Kota (2022–2024) · Quasi-Newton Broyden</span>
+      </div>
+    </div>
+
+    <div class="toggles">
+      <div class="control-pill">
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="id" aria-pressed="true">ID</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Ganti tema gelap atau terang">
+          <span class="theme-icons" aria-hidden="true">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap brief" id="brief" tabindex="-1">Memuat data / Loading data…</main>
+<script>
+const $ = s => document.querySelector(s);
+const query = new URLSearchParams(location.search);
+const state = {lang:query.get("lang")==="en"?"en":"id", region:query.get("region") || "3272"};
+function selectRegion(code) {
+  state.region = code;
+  showRegion(false);
+}
+  const formats = new Map();
+  function fmtDec(n, d = 2) {
+    const key = state.lang + d;
+    if (!formats.has(key)) formats.set(key, new Intl.NumberFormat(state.lang === "id" ? "id-ID" : "en-US", {
+      minimumFractionDigits: d, maximumFractionDigits: d
+    }));
+    return formats.get(key).format(n);
+  }
+  const fmtValue = n => n.toLocaleString(state.lang === "id" ? "id-ID" : "en-US");
+  const fmtInt = n => fmtDec(n, 0);
+  // The annual snapshot is independent of the multi-year analysis filters.
+  let snapshotYear;
+  function yearBars(series, year) {
+    const max = Math.max(...series.map(r => r.rate), 1);
+    return `<div class="year-bars">${series.map(r => `<div class="${r.year === year ? 'chosen' : ''}">
+      <b>${fmtDec(r.rate, 1)}</b><i style="height:calc(var(--scale) * ${r.rate / max})"></i>${r.year}</div>`).join("")}</div>`;
+  }
+  function renderBrief() {
+    const d = state.data, id = state.lang === "id";
+    const root = $("#brief");
+    const year = snapshotYear ?? Math.max(...d.annual.map(r => r.year));
+    const a = d.annual.find(r => r.year === year);
+    const rows = d.panel.filter(r => r.year === year).sort((x, y) => y.rate - x.rate);
+    const units = id ? "per 100.000 penduduk" : "per 100,000 people";
+    const cases = id ? "kasus" : "cases";
+    const province = id ? "Laju provinsi" : "Provincial rate";
+
+    root.innerHTML = `
+      <div class="brief-hero">
+        <div>
+          <small>${rows.length} ${id ? "kabupaten dan kota" : "regencies and cities"} · ${d.annual[0].year}–${d.annual.at(-1).year}</small>
+          <h1>${id ? "DBD di Jawa Barat" : "Dengue in West Java"}</h1>
+          <strong class="figure">${fmtInt(a.cases)}</strong>
+          <p>${cases} ${id ? "pada" : "in"} ${year} · ${fmtDec(a.rate)} ${units}</p>
+        </div>
+        <div><small>${province} ${units}</small>${yearBars(d.annual, year)}</div>
+      </div>
+      <nav class="shortcuts" aria-label="${id ? "Pintasan" : "Shortcuts"}">
+        <button data-jump-tab="overview">${id ? "Tren" : "Trends"}</button>
+        <button id="pick-region">${id ? "Wilayah" : "Regions"}</button>
+        <button data-jump-tab="models">${id ? "Model GEE" : "GEE models"}</button>
+        <button id="all-tabs">${id ? "Buka dashboard" : "Open dashboard"} →</button>
+      </nav>
+      <div class="brief-line">
+        <h2>${id ? "Laju DBD" : "Dengue rate"} ${units}</h2>
+        <select aria-label="${id ? "Tahun" : "Year"}">${d.annual.map(r => `<option ${r.year === year ? "selected" : ""}>${r.year}</option>`).join("")}</select>
+      </div>
+      <div class="brief-grid">
+        <article>
+          <p class="hint">${id ? "Pilih wilayah untuk melihat tren tiga tahun." : "Select a region to see its three-year trend."}</p>
+          <div class="brief-list">${rows.map(r => `<button class="pick-row" data-region="${r.code}">
+            <b>${r.short}</b>
+            <span class="rail"><i style="width:${100 * r.rate / rows[0].rate}%"></i></span>
+            <strong>${fmtDec(r.rate, 1)}</strong>
+          </button>`).join("")}</div>
+        </article>
+        <article class="brief-detail" aria-live="polite"></article>
+      </div>`;
+    root.querySelector("select").onchange = e => {
+      snapshotYear = +e.target.value;
+      renderBrief();
+      root.querySelector("select").focus({ preventScroll: true });
+    };
+    root.querySelectorAll("[data-region]").forEach(b => b.onclick = () => selectRegion(b.dataset.region));
+    $("#pick-region").onclick = () => root.querySelector('[aria-pressed="true"]').focus();
+    root.querySelectorAll(".shortcuts button:not(#pick-region)").forEach(b => b.onclick = () => {
+      const query = new URLSearchParams({lang:state.lang, region:state.region});
+      if (b.dataset.jumpTab) query.set("tab", b.dataset.jumpTab);
+      location.href = "dashboard/?" + query + (b.dataset.jumpTab ? "#analysis" : "");
+    });
+    showRegion(true);
+  }
+
+  function showRegion(align) {
+    const d = state.data, id = state.lang === "id";
+    const year = +$("#brief select").value;
+    const series = d.panel.filter(r => r.code === state.region).sort((a,b) => a.year - b.year);
+    const r = series.find(x => x.year === year);
+    const list = $(".brief-list");
+    const buttons = [...list.querySelectorAll("button")];
+    const rank = buttons.findIndex(b => b.dataset.region === state.region);
+    buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === rank)));
+    if (align) list.scrollTop = Math.max(0, buttons[rank].offsetTop - 90);
+    const irr = term => fmtDec(d.models.M3.coefs.find(c => c.term === term).irr, 3);
+    $(".brief-detail").innerHTML = `
+      <small>${id ? "Urutan" : "Rank"} ${rank + 1} ${id ? "dari" : "of"} ${buttons.length} · ${year}</small>
+      <h2>${r.short}</h2>
+      <strong class="figure">${fmtDec(r.rate, 1)}</strong>
+      <p>${id ? "per 100.000 penduduk" : "per 100,000 people"} · ${fmtInt(r.cases)} ${id ? "kasus" : "cases"}</p>
+      <div class="mini-years">${yearBars(series, year)}</div>
+      <details><summary>${id ? "Sanitasi dan air minum dalam model GEE" : "Sanitation and water in the GEE model"}</summary>
+        ${id ? `Untuk seluruh panel, IRR M3 per kenaikan satu simpangan baku adalah ${irr("z_san")} untuk sanitasi layak dan ${irr("z_air")} untuk air minum layak. Hasil ini menunjukkan asosiasi. Estimasi air minum sensitif terhadap jackknife.` :
+          `Across the full panel, M3 estimates an IRR per standard deviation of ${irr("z_san")} for adequate sanitation and ${irr("z_air")} for drinking water access. These are associations. The water estimate is sensitive to jackknife exclusions.`}
+      </details>`;
+  }
+
+
+function localize() {
+  const en = state.lang === "en";
+  document.documentElement.lang = state.lang;
+  document.title = $(".brand").textContent = en ? "West Java Dengue Poisson GEE" : "GEE Poisson DBD Jawa Barat";
+  $(".brand-sub").textContent = en ? "27 regencies and cities (2022–2024) · Quasi-Newton Broyden" : "27 Kabupaten/Kota (2022–2024) · Quasi-Newton Broyden";
+  $(".skip-link").textContent = en ? "Skip to content" : "Loncat ke konten utama";
+  $("#theme-toggle").ariaLabel = en ? "Switch theme" : "Ganti tema";
+  document.querySelectorAll("[data-lang-btn]").forEach(b => b.setAttribute("aria-pressed", b.dataset.langBtn === state.lang));
+  if (state.data) renderBrief();
+}
+document.querySelectorAll("[data-lang-btn]").forEach(b => b.onclick = () => { state.lang = b.dataset.langBtn; localize(); });
+
+const themeButton = document.getElementById("theme-toggle");
+function applyTheme(value) {
+  document.documentElement.dataset.theme = value;
+  themeButton.setAttribute("aria-pressed", value === "dark");
+}
+let initial = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+try { initial = localStorage.getItem("statcomp_theme") || initial; } catch {}
+applyTheme(initial);
+themeButton.onclick = () => {
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  try { localStorage.setItem("statcomp_theme", document.documentElement.dataset.theme); } catch {}
+};
+localize();
+fetch("data/dashboard_data.json").then(r => {
+  if (!r.ok) throw Error(r.status);
+  return r.json();
+}).then(data => {
+  state.data = data;
+  if (!data.regions.some(r => r.code === state.region)) state.region = data.regions[0].code;
+  renderBrief();
+}).catch(() => {
+  const root = document.getElementById("brief");
+  root.innerHTML = document.documentElement.lang === "id"
+    ? 'Data tidak dapat dimuat. <a href="">Coba lagi</a>'
+    : 'Could not load the data. <a href="">Retry</a>';
+});
+</script>
 </body>
 </html>

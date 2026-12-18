@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-18: Gambar tab analisis DBD sesuai kebutuhan](#2026-12-18-gambar-tab-analisis-dbd-sesuai-kebutuhan)
+- [2026-12-18: Jelajahi laju DBD tahunan dan sesuaikan format angka](#2026-12-18-jelajahi-laju-dbd-tahunan-dan-sesuaikan-format-angka)
+- [`bdb501b` (2026-12-18): Gambar tab analisis DBD sesuai kebutuhan](#bdb501b-2026-12-18-gambar-tab-analisis-dbd-sesuai-kebutuhan)
 - [`4322c47` (2026-12-16): Merapikan lokasi berkas](#4322c47-2026-12-16-merapikan-lokasi-berkas)
 - [`04291a8` (2026-12-14): Menambahkan Lisensi MIT](#04291a8-2026-12-14-menambahkan-lisensi-mit)
 - [`2b35f2b` (2026-12-13): Menghapus berkas kompilasi LaTeX dan gaya dasbor yang tidak terpakai](#2b35f2b-2026-12-13-menghapus-berkas-kompilasi-latex-dan-gaya-dasbor-yang-tidak-terpakai)
@@ -24,7 +25,29 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`018dda4` · 2026-11-29 — Menambahkan tautan berkas GitHub pada laporan dan dokumentasi skrip](#018dda4-2026-11-29-menambahkan-tautan-berkas-github-pada-laporan-dan-dokumentasi-skrip)
 - [`74c4c93` · 2026-11-29 — Unggahan awal skrip GEE Poisson DBD, dataset, keluaran, dan laporan](#74c4c93-2026-11-29-unggahan-awal-skrip-gee-poisson-dbd-dataset-keluaran-dan-laporan)
 
-## 2026-12-18: Gambar tab analisis DBD sesuai kebutuhan
+## 2026-12-18: Jelajahi laju DBD tahunan dan sesuaikan format angka
+
+Bandingkan laju provinsi dan wilayah sebelum membuka analisis lengkap. Format angka mengikuti bahasa tampilan. Nilai masukan dan ekspor CSV tetap sama.
+
+### Ringkasan perubahan
+
+- **`index.html`** Halaman awal interaktif dengan pintasan ke dasbor lengkap.
+- **`dashboard/app.js`** Teruskan pilihan wilayah dan terapkan format angka sesuai bahasa pada grafik, tooltip, dan tabel.
+- **`dashboard/index.html`** Gunakan palet halaman awal, pertahankan hasil model, dan tambahkan tautan Beranda.
+- **`dashboard/styles.css`** Sesuaikan perbandingan bernuansa biru dan kontrol untuk layar sempit serta kedua tema.
+
+### Berkas berubah (8)
+
+- `M` `index.html` — Halaman awal interaktif dengan pintasan ke dasbor lengkap.
+- `M` `dashboard/app.js` — Teruskan pilihan wilayah dan terapkan format angka sesuai bahasa pada grafik, tooltip, dan tabel.
+- `M` `dashboard/index.html` — Gunakan palet halaman awal, pertahankan hasil model, dan tambahkan tautan Beranda.
+- `M` `dashboard/styles.css` — Sesuaikan perbandingan bernuansa biru dan kontrol untuk layar sempit serta kedua tema.
+- `M` `README.md` — Jelaskan kontrol awal dalam bahasa Inggris.
+- `M` `docs/README.id.md` — Jelaskan kontrol awal dalam bahasa Indonesia.
+- `M` `docs/CHANGELOG.md` — Catat perubahan ini dan tautkan commit sebelumnya.
+- `M` `docs/CHANGELOG.id.md` — Catat perubahan ini dan tautkan commit sebelumnya.
+
+## `bdb501b` (2026-12-18): Gambar tab analisis DBD sesuai kebutuhan
 
 Dasbor menggambar panel aktif terlebih dahulu dan menyimpan panel yang sudah dikunjungi.
 

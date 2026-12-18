@@ -4,7 +4,7 @@
 
 Analisis panel kabupaten/kota di Provinsi Jawa Barat untuk membandingkan apakah akses air minum layak atau akses sanitasi layak yang lebih kuat dan lebih konsisten berasosiasi dengan laju kasus Demam Berdarah Dengue (DBD) tercatat pada periode 2022–2024. Pemodelan menggunakan *Generalized Estimating Equations* (GEE) Poisson dengan estimasi Quasi-Newton Broyden yang dibangun langsung di R, lalu divalidasi terhadap `geepack::geeglm()` dan `stats::glm()` serta diuji konsistensinya dengan *bootstrap* klaster dan *jackknife*.
 
-**Dasbor interaktif:** https://febrianggi.github.io/stat-comp/dashboard/ (disajikan dari [`dashboard/index.html`](../dashboard/index.html))
+**Dasbor interaktif:** https://febrianggi.github.io/stat-comp/
 
 **Dokumen & data utama:** [Laporan Lengkap (PDF)](laporan_script.pdf) · [Dokumentasi Skrip (PDF)](dokumentasi_script.pdf) · [Dataset CSV](../Data_Kelompok%207.csv) · [Kamus Data](../data/Kamus%20Data_Kelompok%207.csv) · [Catatan Perubahan](CHANGELOG.id.md)
 
@@ -154,10 +154,14 @@ Seluruh **999/999** replikasi *bootstrap* dan **27/27** fit *jackknife* pada mod
 
 ## Cara Membaca Dasbor
 
-Gunakan tombol kontrol di pojok kanan atas (**ID / EN** dan tombol lingkaran bulan/matahari) untuk mengganti bahasa dan tema terang/gelap. Kartu fokus di bagian tajuk merangkum kontras utama Model Gabungan M3 (Sanitasi Layak IRR 0,779 vs Air Minum Layak IRR 1,395 per 1 SD), dan lima tab memisahkan fokus analisis:
+Dari halaman awal, pilih **Buka dashboard** untuk membuka [dasbor lengkap](https://febrianggi.github.io/stat-comp/dashboard/). Pilih **Beranda** untuk kembali.
+
+Pilih **Tahun** untuk membandingkan jumlah kasus dan laju per 100.000 penduduk. Pilih wilayah untuk melihat tren tiga tahun. Pilihan wilayah terbawa ke **Tren**. Tahun pada tampilan awal terpisah dari filter **Periode tahun**. Gunakan **Wilayah**, **Model GEE**, atau **Buka dashboard** untuk berpindah tampilan.
+
+Gunakan tombol kontrol di pojok kanan atas (**ID / EN** dan tombol lingkaran bulan/matahari) untuk mengganti bahasa dan tema terang/gelap. Kartu model pada dasbor merangkum kontras utama Model Gabungan M3 (Sanitasi Layak IRR 0,779 vs Air Minum Layak IRR 1,395 per 1 SD), dan lima tab memisahkan fokus analisis:
 
 1. **Ringkasan & Tren DBD:** saring menurut **Periode tahun** (`2022–2024` atau tahun tunggal), **Tipe wilayah** (Kabupaten/Kota), dan **Sorot kabupaten/kota** untuk meninjau profil 27 wilayah bersama grafik lintasan 2022–2024, sebaran WASH dan kepadatan, serta peringkat batang 27 wilayah yang dapat diklik.
-2. **Model GEE & IRR:** lihat *forest plot* IRR terstandardisasi skala log (model tunggal M1/M2 vs gabungan M3), perbandingan QIC terkoreksi dispersi dan uji kesamaan besar pengaruh, **Kalkulator Implikasi Asosiatif Model M3 (Satuan Praktis)** lengkap dengan preset (`+10 pp Sanitasi`, `+5.22 pp Air (1 SD)`), serta tabel parameter interaktif `M0`–`M3`.
+2. **Model GEE & IRR:** lihat *forest plot* IRR terstandardisasi skala log (model tunggal M1/M2 vs gabungan M3), perbandingan QIC terkoreksi dispersi dan uji kesamaan besar pengaruh, **Kalkulator Implikasi Asosiatif Model M3 (Satuan Praktis)** lengkap dengan preset (`+10 pp Sanitasi`, `+5,22 pp Air (1 SD)`), serta tabel parameter interaktif `M0`–`M3`.
 3. **Resampling & Sensitivitas:** jelajahi seluruh 999 replikasi *bootstrap* klaster (`Air vs Sanitasi`, `Selisih |b|`, `Kepadatan`), bandingkan IK 95% lintas tiga metode (*Sandwich* $t_{26}$, *Bootstrap*, *Jackknife*), dan tinjau sensitivitas 27 klaster *jackknife* yang dapat diurutkan menurut **Urut pengaruh terbesar** atau **Urut kode BPS**.
 4. **Quasi-Newton & Validasi:** telusuri lintasan konvergensi `max |U(beta)|` iterasi 0–12 terhadap batas toleransi `1e-8`, tabel 5 eksperimen titik awal/toleransi/batas iterasi, validasi koefisien dan galat baku terhadap `geepack::geeglm()` serta `stats::glm()`, dan benchmark waktu komputasi.
 5. **Penjelajah Data:** cari nama wilayah atau kode BPS, saring menurut tahun atau tipe, urutkan seluruh 81 baris panel, klik baris untuk melompat ke profil wilayah di tab Ringkasan, lalu tekan **Unduh tampilan sebagai CSV** untuk mengekspor tabel tersaring.
@@ -176,7 +180,7 @@ Karena dasbor memuat `data/dashboard_data.json` dengan `fetch()`, jalankan serve
 python -m http.server 8000
 ```
 
-Buka http://localhost:8000/dashboard/ (http://localhost:8000 otomatis diarahkan ke sana). Hentikan server dengan `Ctrl+C`.
+Buka http://localhost:8000/ untuk halaman awal dan http://localhost:8000/dashboard/ untuk dasbor. Hentikan server dengan `Ctrl+C`.
 
 ### Prasyarat
 
@@ -215,7 +219,7 @@ Folder `en/` berisi versi bahasa Inggris kedua skrip dan kedua dokumen: `en/grou
 
 | Berkas / Folder | Keterangan |
 |---|---|
-| `index.html` & `dashboard/` | Pengalihan root dan dasbor interaktif dwibahasa (`dashboard/index.html`, `styles.css`, `app.js`) |
+| `index.html` & `dashboard/` | Halaman awal interaktif dan dasbor interaktif dwibahasa (`dashboard/index.html`, `styles.css`, `app.js`) |
 | `data/dashboard_data.json` | Berkas JSON terverifikasi yang dibangun dari `Data_Kelompok 7.csv` dan keluaran `hasil/` untuk dasbor |
 | `Data_Kelompok 7.csv` | Dataset panel 81 baris (27 kabupaten/kota Jawa Barat, 2022–2024) |
 | `data/Kamus Data_Kelompok 7.csv` | Definisi variabel, satuan, rentang, dan keterangan sumber data |

@@ -23,9 +23,9 @@
       focal_tag: "IK 95% (t26)",
       lbl_sanitation: "Sanitasi Layak (Z3)",
       lbl_water: "Air Minum Layak (Z2)",
-      focal_san_sub: "p < 0.001 · Konsisten di 3 metode",
-      focal_wat_sub: "p = 0.025 · Sensitif pada jackknife",
-      focal_foot: "Per +10 poin persen sanitasi layak berasosiasi dengan laju DBD 0.854x (-14.6%). Validasi terhadap geeglm: selisih maks 1.18e-8.",
+      focal_san_sub: "p < 0,001 · Konsisten di 3 metode",
+      focal_wat_sub: "p = 0,025 · Sensitif pada jackknife",
+      focal_foot: "Per +10 poin persen sanitasi layak berasosiasi dengan laju DBD 0,854x (-14,6%). Validasi terhadap geeglm: selisih maks 1,18e-8.",
       tab_overview: "Ringkasan & Tren DBD",
       tab_models: "Model GEE & IRR",
       tab_resampling: "Resampling & Sensitivitas",
@@ -46,7 +46,7 @@
       leg_prov: "Jawa Barat",
       leg_sel: "Wilayah terpilih",
       chart_scatter_title: "Hubungan Indikator WASH, Kepadatan, dan Laju DBD",
-      chart_scatter_sub: "81 observasi panel diberi warna per tahun. Korelasi air dengan log kepadatan mencapai r = 0.620 (VIF maks 2.17).",
+      chart_scatter_sub: "81 observasi panel diberi warna per tahun. Korelasi air dengan log kepadatan mencapai r = 0,620 (VIF maks 2,17).",
       sc_san: "Sanitasi vs Laju",
       sc_wat: "Air vs Laju",
       sc_den: "Kepadatan vs Air",
@@ -64,24 +64,24 @@
       sim_title: "Kalkulator Implikasi Asosiatif Model M3 (Satuan Praktis)",
       sim_sub: "Hitung perubahan laju DBD relatif yang tersirat oleh koefisien M3 untuk perubahan akses sanitasi, akses air minum, dan kepadatan penduduk. Bersifat asosiatif, bukan prediksi kausal.",
       pre_san10: "+10 pp Sanitasi",
-      pre_wat5: "+5.22 pp Air (1 SD)",
+      pre_wat5: "+5,22 pp Air (1 SD)",
       pre_reset: "Reset",
       sl_san_lbl: "Perubahan akses sanitasi layak",
-      sl_san_hint: "1 SD = 15.81 poin persen (beta = -0.2498)",
+      sl_san_hint: "1 SD = 15,81 poin persen (beta = -0,2498)",
       sl_wat_lbl: "Perubahan akses air minum layak",
-      sl_wat_hint: "1 SD = 5.22 poin persen (beta = +0.3332)",
+      sl_wat_hint: "1 SD = 5,22 poin persen (beta = +0,3332)",
       sl_den_lbl: "Faktor kepadatan penduduk",
-      sl_den_hint: "1 SD log kepadatan = 3.03x lipat (beta = +0.2511)",
+      sl_den_hint: "1 SD log kepadatan = 3,03x lipat (beta = +0,2511)",
       coef_table_title: "Tabel Koefisien Estimasi GEE Poisson",
       boot_title: "Distribusi 999 Replikasi Bootstrap Klaster",
-      boot_sub: "Seluruh 999/999 replikasi (seed = 7007) konvergen. Sanitasi negatif pada 98.8% sampel ulang; air positif pada 99.3%.",
+      boot_sub: "Seluruh 999/999 replikasi (seed = 7007) konvergen. Sanitasi negatif pada 98,8% sampel ulang; air positif pada 99,3%.",
       bt_both: "Air vs Sanitasi",
       bt_diff: "Selisih |b|",
       bt_kep: "Kepadatan",
       ci_title: "Perbandingan Interval Kepercayaan 95% (3 Metode)",
-      ci_sub: "Sanitasi tetap signifikan di ketiga metode. Interval jackknife untuk air minum [-0.050, 0.643] memotong nol.",
+      ci_sub: "Sanitasi tetap signifikan di ketiga metode. Interval jackknife untuk air minum [-0,050, 0,643] memotong nol.",
       jack_title: "Sensitivitas Jackknife Hapus-Satu-Klaster (27 Kabupaten/Kota)",
-      jack_sub: "Setiap titik menunjukkan estimasi beta saat satu kabupaten/kota dikeluarkan. Sanitasi rapat di bawah nol (-0.288 s.d. -0.215); air melonjak saat Kab. Garut dihapus.",
+      jack_sub: "Setiap titik menunjukkan estimasi beta saat satu kabupaten/kota dikeluarkan. Sanitasi rapat di bawah nol (-0,288 s.d. -0,215); air melonjak saat Kab. Garut dihapus.",
       jk_inf: "Urut pengaruh terbesar",
       jk_code: "Urut kode BPS",
       se_table_title: "Galat Baku & Bias: Sandwich, Bootstrap, Jackknife",
@@ -89,13 +89,13 @@
       top_inf_title: "5 Wilayah Paling Berpengaruh (Jackknife)",
       top_inf_sub: "Perubahan estimasi koefisien (delta) relatif terhadap estimasi penuh M3.",
       conv_title: "Jejak Konvergensi Quasi-Newton Broyden (Model M3)",
-      conv_sub: "Norma gradien terskala max|U(beta)| turun cepat dari 0.394 ke 2.94e-9 dalam 12 iterasi (batas toleransi 10^-8).",
+      conv_sub: "Norma gradien terskala max|U(beta)| turun cepat dari 0,394 ke 2,94e-9 dalam 12 iterasi (batas toleransi 10^-8).",
       runtime_title: "Benchmark Waktu Komputasi (M3)",
-      runtime_sub: "Implementasi R murni sekitar 2.7x hingga 3.1x waktu paket C/C++ geepack::geeglm() dengan akurasi identik hingga 10^-8.",
+      runtime_sub: "Implementasi R murni sekitar 2,7x hingga 3,1x waktu paket C/C++ geepack::geeglm() dengan akurasi identik hingga 10^-8.",
       exp_title: "Eksperimen Titik Awal, Toleransi, dan Batas Iterasi",
       exp_sub: "Pengujian sensitivitas solver Broyden pada Model M3 dibandingkan solusi bawaan.",
       val_title: "Validasi Numerik: Quasi-Newton Broyden vs geepack::geeglm() & stats::glm()",
-      val_sub: "Seluruh estimasi koefisien dan galat baku sandwich pada Model M3 cocok hingga ketelitian 1.12e-8 dan 4.08e-10.",
+      val_sub: "Seluruh estimasi koefisien dan galat baku sandwich pada Model M3 cocok hingga ketelitian 1,12e-8 dan 4,08e-10.",
       data_title: "Tabel Panel 81 Observasi (27 Kabupaten/Kota x 3 Tahun)",
       data_sub: "Klik judul kolom untuk mengurutkan. Klik baris wilayah untuk melompat ke profil wilayah di tab Ringkasan.",
       btn_csv: "Unduh tampilan sebagai CSV",
@@ -112,7 +112,7 @@
       kpi_rate_lbl: "Laju provinsi per 100.000",
       kpi_range_lbl: "Rentang laju wilayah",
       kpi_disp_lbl: "Overdispersi & pola tahunan",
-      kpi_disp_sub: "Rasio ragam/rata-rata kasus 1,266x; 24/27 wilayah turun 2023 lalu naik 2024.",
+      kpi_disp_sub: "Rasio ragam/rata-rata kasus 1.266x; 24/27 wilayah turun 2023 lalu naik 2024.",
       dip_yes: "Pola turun 2023 -> lonjak 2024",
       dip_no: "Pola tahunan berbeda",
       spot_rate_k: "Rata-rata laju (3 thn)",
@@ -121,9 +121,9 @@
       spot_jk_k: "Pengaruh Jackknife (delta)",
       spot_note_tpl: "Kode BPS {code} ({type}). Kasus tercatat: {c22} (2022), {c23} (2023), {c24} (2024). Jika wilayah ini dihapus dari M3, koefisien air bergeser {da} dan sanitasi {ds}.",
       mag_head: "Uji kesamaan besar asosiasi (H0: |beta_air| = |beta_sanitasi|)",
-      mag_body: "Selisih besar koefisien per 1 SD = 0.083 (SE = 0.130, t = 0.64, p = 0.528; IK persentil bootstrap 95%: [-0.150, 0.444], air lebih besar di 71.4% replikasi). Belum cukup bukti statistik bahwa besaran keduanya berbeda, tetapi sanitasi jauh lebih konsisten dan menurunkan QIC lebih banyak.",
+      mag_body: "Selisih besar koefisien per 1 SD = 0,083 (SE = 0,130, t = 0,64, p = 0,528; IK persentil bootstrap 95%: [-0,150, 0,444], air lebih besar di 71,4% replikasi). Belum cukup bukti statistik bahwa besaran keduanya berbeda, tetapi sanitasi jauh lebih konsisten dan menurunkan QIC lebih banyak.",
       sim_irr_lbl: "Rasio laju gabungan tersirat (IRR)",
-      sim_caveat: "Dihitung langsung dari beta M3 (sanitasi -0.2498 / 15.81 pp, air +0.3332 / 5.22 pp, log kepadatan +0.2511 / 1.107). Angka ini menggambarkan asosiasi antarwilayah, bukan efek kausal intervensi.",
+      sim_caveat: "Dihitung langsung dari beta M3 (sanitasi -0,2498 / 15,81 pp, air +0,3332 / 5,22 pp, log kepadatan +0,2511 / 1,107). Angka ini menggambarkan asosiasi antarwilayah, bukan efek kausal intervensi.",
       sim_s_part: "Faktor Sanitasi",
       sim_w_part: "Faktor Air Minum",
       sim_d_part: "Faktor Kepadatan",
@@ -170,11 +170,11 @@
       empty_rows: "Tidak ada observasi yang cocok dengan filter saat ini.",
       reset_filters: "Reset filter",
       dict_rows: [
-        ["jumlah_kasus (Y)", "Respons cacah", "Jumlah kasus DBD tercatat (Tabel 72 Profil Kesehatan Jabar 2022–2024). Rentang 53–7,680."],
-        ["jumlah_penduduk (N)", "Offset log(N)", "Jumlah penduduk BPS Jawa Barat (jiwa). Rentang 206,000–5,682,300."],
-        ["kepadatan_penduduk (X1)", "Kontrol (Z1)", "Kepadatan penduduk (jiwa/km2), ditransformasi log lalu distandardisasi (1 SD = 1.107 atau 3.03x)."],
-        ["persen_air_minum_layak (X2)", "Prediktor (Z2)", "Persentase rumah tangga berakses air minum layak (Susenas Tabel 4.3.9; 1 SD = 5.22 pp)."],
-        ["persen_sanitasi_layak (X3)", "Prediktor (Z3)", "Persentase rumah tangga berakses sanitasi layak (Susenas Tabel 4.3.8; 1 SD = 15.81 pp)."],
+        ["jumlah_kasus (Y)", "Respons cacah", "Jumlah kasus DBD tercatat (Tabel 72 Profil Kesehatan Jabar 2022–2024). Rentang 53–7.680."],
+        ["jumlah_penduduk (N)", "Offset log(N)", "Jumlah penduduk BPS Jawa Barat (jiwa). Rentang 206.000–5.682.300."],
+        ["kepadatan_penduduk (X1)", "Kontrol (Z1)", "Kepadatan penduduk (jiwa/km2), ditransformasi log lalu distandardisasi (1 SD = 1,107 atau 3,03x)."],
+        ["persen_air_minum_layak (X2)", "Prediktor (Z2)", "Persentase rumah tangga berakses air minum layak (Susenas Tabel 4.3.9; 1 SD = 5,22 pp)."],
+        ["persen_sanitasi_layak (X3)", "Prediktor (Z3)", "Persentase rumah tangga berakses sanitasi layak (Susenas Tabel 4.3.8; 1 SD = 15,81 pp)."],
         ["kode_kabupaten_kota", "ID Klaster (G=27)", "Kode wilayah BPS 4 digit (18 kabupaten dan 9 kota, masing-masing 3 tahun)."],
       ],
       lims: [
@@ -185,15 +185,15 @@
       ],
       rs_kpis: [
         { k: "Konvergensi Resampling", v: "999 / 27", s: "100% bootstrap (999/999) dan jackknife (27/27) berhasil konvergen.", t: "cmp" },
-        { k: "Konsistensi Sanitasi (Z3)", v: "98.8% negatif", s: "Signifikan di sandwich, bootstrap [-0.435, -0.058], dan jackknife (27/27 negatif).", t: "san" },
-        { k: "Sensitivitas Air Minum (Z2)", v: "[-0.050, 0.643]", s: "IK 95% jackknife memotong nol; sangat peka terhadap penghapusan Kab. Garut.", t: "wat" },
-        { k: "Wilayah Paling Berpengaruh", v: "Kab. Garut", s: "Menghapus Garut menaikkan beta air dari 0.333 ke 0.428 (+0.095); sanitasi hanya bergeser -0.005.", t: "dng" },
+        { k: "Konsistensi Sanitasi (Z3)", v: "98,8% negatif", s: "Signifikan di sandwich, bootstrap [-0,435, -0,058], dan jackknife (27/27 negatif).", t: "san" },
+        { k: "Sensitivitas Air Minum (Z2)", v: "[-0,050, 0,643]", s: "IK 95% jackknife memotong nol; sangat peka terhadap penghapusan Kab. Garut.", t: "wat" },
+        { k: "Wilayah Paling Berpengaruh", v: "Kab. Garut", s: "Menghapus Garut menaikkan beta air dari 0,333 ke 0,428 (+0,095); sanitasi hanya bergeser -0.005.", t: "dng" },
       ],
       cp_kpis: [
-        { k: "Iterasi Broyden (M3)", v: "12 iterasi", s: "Norma akhir max|U| = 2.94e-9 (< toleransi 1e-8).", t: "cmp" },
-        { k: "Selisih Koefisien vs geeglm", v: "1.18e-8", s: "Maksimum di seluruh M0–M3 (M3: 1.12e-8, identik dengan MLE glm).", t: "san" },
-        { k: "Selisih SE Sandwich vs geeglm", v: "1.24e-9", s: "M3: 4.08e-10; SE bootstrap 6.44e-10; SE jackknife 2.02e-8.", t: "wat" },
-        { k: "Rasio Waktu Komputasi", v: "2.7x – 3.1x", s: "Implementasi R murni 25.9 ms vs geeglm 8.7 ms per fit (median 100 ulangan).", t: "dng" },
+        { k: "Iterasi Broyden (M3)", v: "12 iterasi", s: "Norma akhir max|U| = 2,94e-9 (< toleransi 1e-8).", t: "cmp" },
+        { k: "Selisih Koefisien vs geeglm", v: "1,18e-8", s: "Maksimum di seluruh M0–M3 (M3: 1,12e-8, identik dengan MLE glm).", t: "san" },
+        { k: "Selisih SE Sandwich vs geeglm", v: "1,24e-9", s: "M3: 4,08e-10; SE bootstrap 6,44e-10; SE jackknife 2,02e-8.", t: "wat" },
+        { k: "Rasio Waktu Komputasi", v: "2,7x – 3,1x", s: "Implementasi R murni 25,9 ms vs geeglm 8,7 ms per fit (median 100 ulangan).", t: "dng" },
       ],
     },
     en: {
@@ -409,15 +409,24 @@
   };
 
   const T = () => I18N[state.lang];
-  const fmtInt = n => Math.round(n).toLocaleString("en-US");
-  const fmtDec = (n, d = 2) => Number(n).toFixed(d);
-  const fmtSigned = (n, d = 3) => (n >= 0 ? "+" : "") + Number(n).toFixed(d);
-  const fmtP = p => (p < 0.001 ? "< 0.001" : Number(p).toFixed(3));
+  // Localize display values only. CSV, query parameters and slider values stay numeric.
+  const formats = new Map();
+  function fmtDec(n, d = 2) {
+    const key = state.lang + d;
+    if (!formats.has(key)) formats.set(key, new Intl.NumberFormat(state.lang === "id" ? "id-ID" : "en-US", {
+      minimumFractionDigits: d, maximumFractionDigits: d
+    }));
+    return formats.get(key).format(n);
+  }
+  const fmtValue = n => n.toLocaleString(state.lang === "id" ? "id-ID" : "en-US");
+  const fmtInt = n => fmtDec(n, 0);
+  const fmtSigned = (n, d = 3) => (n >= 0 ? "+" : "") + fmtDec(n, d);
+  const fmtP = p => p < 0.001 ? "< " + fmtDec(0.001, 3) : fmtDec(p, 3);
   const fmtSci = x => {
     if (x === 0) return "0";
     const e = Math.floor(Math.log10(Math.abs(x)));
     const m = x / Math.pow(10, e);
-    return `${m.toFixed(2)}e${e}`;
+    return `${fmtDec(m, 2)}e${e}`;
   };
 
   function cssVar(name) {
@@ -430,6 +439,7 @@
     u.searchParams.set("tab", state.tab);
     u.searchParams.set("model", state.model);
     u.searchParams.set("region", state.region);
+    $(".home-link").href = "../?lang=" + state.lang + "&region=" + encodeURIComponent(state.region);
     history.replaceState(null, "", u);
   }
 
@@ -500,17 +510,23 @@
     for (const tick of [0.6, 0.8, 1.0, 1.4, 1.8]) {
       const tx = sx(tick);
       svg.appendChild(svgEl("line", { x1: tx, y1: 52, x2: tx, y2: 57, stroke: "rgba(186,214,207,0.45)", "stroke-width": 1 }));
-      svg.appendChild(svgEl("text", { x: tx, y: 70, "text-anchor": "middle", fill: tick === 1 ? "#FFFFFF" : "#9FBCB4", "font-size": 10.5, "font-family": "JetBrains Mono, monospace" }, `${tick.toFixed(1)}x`));
+      svg.appendChild(svgEl("text", { x: tx, y: 70, "text-anchor": "middle", fill: tick === 1 ? "#FFFFFF" : "#9FBCB4", "font-size": 10.5, "font-family": "JetBrains Mono, monospace" }, `${fmtDec(tick, 1)}x`));
     }
+    if (!state.data) return;
+    const [san, water] = ["z_san", "z_air"].map(term => state.data.models.M3.coefs.find(c => c.term === term));
+    $$(".focal-val").forEach((el, i) => {
+      const irr = [san, water][i].irr;
+      el.innerHTML = `${fmtDec(irr, 3)} <span class="focal-pct">(${fmtSigned((irr - 1) * 100, 1)}%)</span>`;
+    });
     // Sanitation CI [0.679, 0.894], est 0.779
-    svg.appendChild(svgEl("line", { x1: sx(0.679), y1: 18, x2: sx(0.894), y2: 18, stroke: "#34D399", "stroke-width": 3.2, "stroke-linecap": "round" }));
-    svg.appendChild(svgEl("circle", { cx: sx(0.779), cy: 18, r: 5, fill: "#34D399", stroke: "#0B1716", "stroke-width": 1.5 }));
-    svg.appendChild(svgEl("text", { x: sx(0.679) - 6, y: 21, "text-anchor": "end", fill: "#34D399", "font-size": 10.5, "font-weight": 700 }, "Z3"));
+    svg.appendChild(svgEl("line", { x1: sx(san.irr_lo), y1: 18, x2: sx(san.irr_hi), y2: 18, stroke: "#34D399", "stroke-width": 3.2, "stroke-linecap": "round" }));
+    svg.appendChild(svgEl("circle", { cx: sx(san.irr), cy: 18, r: 5, fill: "#34D399", stroke: "#0B1716", "stroke-width": 1.5 }));
+    svg.appendChild(svgEl("text", { x: sx(san.irr_lo) - 6, y: 21, "text-anchor": "end", fill: "#34D399", "font-size": 10.5, "font-weight": 700 }, "Z3"));
 
     // Water CI [1.046, 1.861], est 1.395
-    svg.appendChild(svgEl("line", { x1: sx(1.046), y1: 36, x2: sx(1.861), y2: 36, stroke: "#54B4F0", "stroke-width": 3.2, "stroke-linecap": "round" }));
-    svg.appendChild(svgEl("circle", { cx: sx(1.395), cy: 36, r: 5, fill: "#54B4F0", stroke: "#0B1716", "stroke-width": 1.5 }));
-    svg.appendChild(svgEl("text", { x: sx(1.861) + 6, y: 39, "text-anchor": "start", fill: "#54B4F0", "font-size": 10.5, "font-weight": 700 }, "Z2"));
+    svg.appendChild(svgEl("line", { x1: sx(water.irr_lo), y1: 36, x2: sx(water.irr_hi), y2: 36, stroke: "#54B4F0", "stroke-width": 3.2, "stroke-linecap": "round" }));
+    svg.appendChild(svgEl("circle", { cx: sx(water.irr), cy: 36, r: 5, fill: "#54B4F0", stroke: "#0B1716", "stroke-width": 1.5 }));
+    svg.appendChild(svgEl("text", { x: sx(water.irr_hi) + 6, y: 39, "text-anchor": "start", fill: "#54B4F0", "font-size": 10.5, "font-weight": 700 }, "Z2"));
 
     box.replaceChildren(svg);
   }
@@ -524,7 +540,7 @@
     for (const r of state.data.regions) {
       const opt = document.createElement("option");
       opt.value = r.code;
-      opt.textContent = `${r.name} (${fmtDec(r.mean_rate, 1)} / 100k)`;
+      opt.textContent = `${r.name} (${fmtDec(r.mean_rate, 1)} / ${fmtInt(100000)})`;
       sel.appendChild(opt);
     }
     sel.value = state.region;
@@ -573,14 +589,14 @@
         lbl: state.ovYear === "all" ? t.kpi_cases_all : `${t.kpi_cases_yr} (${state.ovYear})`,
         val: fmtInt(totalCases),
         sub: state.ovYear === "all"
-          ? `2022: 36,608 · 2023: 19,328 · 2024: 61,423`
+          ? d.annual.map(a => `${a.year}: ${fmtInt(a.cases)}`).join(" · ")
           : `${regStats.length} ${state.lang === "id" ? "wilayah terpilih" : "selected regions"}`,
       },
       {
         tone: "wat",
         lbl: t.kpi_rate_lbl,
         val: fmtDec(aggRate, 2),
-        sub: `2022: 74.10 · 2023: 38.76 · 2024: 122.00`,
+        sub: d.annual.map(a => `${a.year}: ${fmtDec(a.rate)}`).join(" · "),
       },
       {
         tone: "san",
@@ -591,7 +607,7 @@
       {
         tone: "cmp",
         lbl: t.kpi_disp_lbl,
-        val: `1,266x · 24/27`,
+        val: `${fmtInt(1266)}x · 24/27`,
         sub: t.kpi_disp_sub,
       },
     ];
@@ -697,9 +713,9 @@
         poly.setAttribute("opacity", "0.95");
         poly.setAttribute("stroke-width", "2.4");
         showTip(ev, r.name, [
-          ["2022", `${fmtDec(r.rates["2022"], 1)} / 100k`],
-          ["2023", `${fmtDec(r.rates["2023"], 1)} / 100k`],
-          ["2024", `${fmtDec(r.rates["2024"], 1)} / 100k`],
+          ["2022", `${fmtDec(r.rates["2022"], 1)} / ${fmtInt(100000)}`],
+          ["2023", `${fmtDec(r.rates["2023"], 1)} / ${fmtInt(100000)}`],
+          ["2024", `${fmtDec(r.rates["2024"], 1)} / ${fmtInt(100000)}`],
         ]);
       });
       poly.addEventListener("mousemove", moveTip);
@@ -861,8 +877,8 @@
     $("#corr-strip").innerHTML = `
       <span class="diag-chip">2022 <i class="dot dot-wat"></i> · 2023 <i class="dot dot-san"></i> · 2024 <i class="dot dot-dng"></i></span>
       <span class="diag-chip">r(${state.lang === "id" ? "panel" : "panel"}) = <strong>${fmtSigned(specs.rVal, 3)}</strong></span>
-      <span class="diag-chip">VIF: Z1 <strong>${vif.log_density}</strong> · Z2 <strong>${vif.water}</strong> · Z3 <strong>${vif.sanitation}</strong></span>
-      <span class="diag-chip">r(Z2, log den) = <strong>${corrs.water_density.toFixed(3)}</strong></span>
+      <span class="diag-chip">VIF: Z1 <strong>${fmtValue(vif.log_density)}</strong> · Z2 <strong>${fmtValue(vif.water)}</strong> · Z3 <strong>${fmtValue(vif.sanitation)}</strong></span>
+      <span class="diag-chip">r(Z2, log den) = <strong>${fmtDec(corrs.water_density, 3)}</strong></span>
     `;
   }
 
@@ -933,7 +949,8 @@
     state.region = code;
     $("#ov-region").value = code;
     syncURL();
-    renderOverview();
+    stale.add("overview");
+    drawActiveTab();
   }
 
   /* ------------------------------------------------------------------------
@@ -983,7 +1000,7 @@
         "stroke-dasharray": tick === 1 ? "4 3" : null,
         opacity: tick === 1 ? 0.75 : 1,
       }));
-      svg.appendChild(svgEl("text", { x, y: H - 14, "text-anchor": "middle", fill: mutedCol, "font-size": 10.5, "font-family": "JetBrains Mono, monospace" }, `${tick}x`));
+      svg.appendChild(svgEl("text", { x, y: H - 14, "text-anchor": "middle", fill: mutedCol, "font-size": 10.5, "font-family": "JetBrains Mono, monospace" }, `${fmtValue(tick)}x`));
     }
 
     items.forEach((it, idx) => {
@@ -1078,9 +1095,9 @@
     const meta = state.data.meta;
     const m3 = Object.fromEntries(state.data.models.M3.coefs.map(c => [c.term, c.beta]));
 
-    $("#out-san").textContent = `${dSan >= 0 ? "+" : ""}${dSan.toFixed(1)} pp`;
-    $("#out-wat").textContent = `${dWat >= 0 ? "+" : ""}${dWat.toFixed(1)} pp`;
-    $("#out-den").textContent = `${fDen.toFixed(2)}x`;
+    $("#out-san").textContent = `${dSan >= 0 ? "+" : ""}${fmtDec(dSan, 1)} pp`;
+    $("#out-wat").textContent = `${dWat >= 0 ? "+" : ""}${fmtDec(dWat, 1)} pp`;
+    $("#out-den").textContent = `${fmtDec(fDen, 2)}x`;
 
     const irrSan = Math.exp(m3.z_san * (dSan / meta.sd_sanitation));
     const irrWat = Math.exp(m3.z_air * (dWat / meta.sd_water));
@@ -1091,11 +1108,11 @@
 
     $("#sim-output").innerHTML = `
       <span class="kpi-lbl">${t.sim_irr_lbl}</span>
-      <div class="sim-big ${cls}">${totalIrr.toFixed(3)}x <span style="font-size:1.05rem">(${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)</span></div>
+      <div class="sim-big ${cls}">${fmtDec(totalIrr, 3)}x <span style="font-size:1.05rem">(${pct >= 0 ? "+" : ""}${fmtDec(pct, 1)}%)</span></div>
       <div class="sim-breakdown">
-        <div class="sim-part"><span>${t.sim_s_part}</span><strong>${irrSan.toFixed(3)}x</strong></div>
-        <div class="sim-part"><span>${t.sim_w_part}</span><strong>${irrWat.toFixed(3)}x</strong></div>
-        <div class="sim-part"><span>${t.sim_d_part}</span><strong>${irrDen.toFixed(3)}x</strong></div>
+        <div class="sim-part"><span>${t.sim_s_part}</span><strong>${fmtDec(irrSan, 3)}x</strong></div>
+        <div class="sim-part"><span>${t.sim_w_part}</span><strong>${fmtDec(irrWat, 3)}x</strong></div>
+        <div class="sim-part"><span>${t.sim_d_part}</span><strong>${fmtDec(irrDen, 3)}x</strong></div>
       </div>
       <p class="sim-caveat">${t.sim_caveat}</p>
     `;
@@ -1280,7 +1297,7 @@
         "stroke-width": tick === 0 ? 1.6 : 1,
         "stroke-dasharray": tick === 0 ? "4 3" : null,
       }));
-      svg.appendChild(svgEl("text", { x, y: H - 12, "text-anchor": "middle", fill: mutedCol, "font-size": 10.5, "font-family": "JetBrains Mono, monospace" }, tick.toFixed(1)));
+      svg.appendChild(svgEl("text", { x, y: H - 12, "text-anchor": "middle", fill: mutedCol, "font-size": 10.5, "font-family": "JetBrains Mono, monospace" }, fmtDec(tick, 1)));
     }
 
     const groupH = ph / predictors.length;
@@ -1346,7 +1363,7 @@
         "stroke-width": tick === 0 ? 1.5 : 1,
         "stroke-dasharray": tick === 0 ? "4 3" : null,
       }));
-      svg.appendChild(svgEl("text", { x: m.l - 8, y: y + 4, "text-anchor": "end", fill: mutedCol, "font-size": 10.5, "font-family": "JetBrains Mono, monospace" }, tick.toFixed(1)));
+      svg.appendChild(svgEl("text", { x: m.l - 8, y: y + 4, "text-anchor": "end", fill: mutedCol, "font-size": 10.5, "font-family": "JetBrains Mono, monospace" }, fmtDec(tick, 1)));
     }
 
     // Full-model reference lines
@@ -1543,7 +1560,7 @@
         svg.appendChild(svgEl("rect", { x: m.l, y: y + 1, width: bw, height: 14, rx: 3.5, fill: item.c }));
         svg.appendChild(svgEl("text", {
           x: m.l + bw + 7, y: y + 12, fill: inkCol, "font-size": 10.5, "font-family": "JetBrains Mono, monospace", "font-weight": 600,
-        }, `${item.v} ${g.unit}`));
+        }, `${fmtValue(item.v)} ${g.unit}`));
         y += 22;
       });
       if (gi < groups.length - 1) {
@@ -1599,11 +1616,11 @@
           ${state.data.computation.validation.map(v => `
             <tr>
               <td><strong>${t.terms[v.term] || v.term}</strong></td>
-              <td class="num mono">${v.qn.toFixed(6)}</td>
-              <td class="num mono">${v.geeglm.toFixed(6)}</td>
-              <td class="num mono">${v.glm.toFixed(6)}</td>
+              <td class="num mono">${fmtDec(v.qn, 6)}</td>
+              <td class="num mono">${fmtDec(v.geeglm, 6)}</td>
+              <td class="num mono">${fmtDec(v.glm, 6)}</td>
               <td class="num mono">${fmtSci(v.diff_coef)}</td>
-              <td class="num mono">${v.se_qn.toFixed(6)}</td>
+              <td class="num mono">${fmtDec(v.se_qn, 6)}</td>
               <td class="num mono">${fmtSci(v.diff_se)}</td>
             </tr>
           `).join("")}
@@ -1746,6 +1763,12 @@
     const t = T();
     document.documentElement.lang = state.lang;
     document.title = t.page_title;
+    const back = $(".home-link");
+    back.textContent = state.lang === "id" ? "← Beranda" : "← Home";
+    back.href = "../?lang=" + state.lang + "&region=" + encodeURIComponent(state.region);
+    $(".hero-focal").setAttribute("aria-label", t.focal_title);
+    $("#theme-toggle").setAttribute("aria-label", state.lang === "id" ? "Ganti tema" : "Switch theme");
+    $(".tab-shell").setAttribute("aria-label", state.lang === "id" ? "Fokus analisis" : "Analysis tabs");
     $$("[data-i18n]").forEach(el => {
       const val = t[el.dataset.i18n];
       if (val != null) el.textContent = val;
@@ -1754,7 +1777,8 @@
     $$("[data-href-id]").forEach(el => { el.href = state.lang === "en" ? el.dataset.hrefEn : el.dataset.hrefId; });
     $$("[data-lang-btn]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.langBtn === state.lang)));
     $("#dt-search").placeholder = state.lang === "id" ? "Contoh: Garut, Kota Bandung, 3273" : "Example: Garut, Kota Bandung, 3273";
-    if (state.data) renderAll();
+    hideTip();
+    if (state.data) { populateRegionSelect(); renderAll(); }
   }
 
   function applyTheme(theme) {
@@ -1866,7 +1890,6 @@
     applyTheme(state.theme);
     bindEvents();
     applyLang();
-    renderHeroAxis();
 
     const banner = $("#state-banner");
     try {
@@ -1874,10 +1897,12 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.data = await res.json();
       banner.hidden = true;
+      if (!state.data.regions.some(r => r.code === state.region)) state.region = state.data.regions[0].code;
       populateRegionSelect();
       $$("[data-model]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.model === state.model)));
       switchTab(state.tab);
       renderAll();
+      if (location.hash === "#analysis") $(".tab-shell").scrollIntoView({behavior:"instant"});
     } catch (err) {
       banner.classList.add("is-error");
       banner.innerHTML = `<p>${T().error_text}</p><button type="button" class="pill-btn" id="btn-retry">${T().retry_btn}</button>`;
