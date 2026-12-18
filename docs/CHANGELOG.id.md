@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [2026-12-18: Gambar tab analisis DBD sesuai kebutuhan](#2026-12-18-gambar-tab-analisis-dbd-sesuai-kebutuhan)
+- [`4322c47` (2026-12-16): Merapikan lokasi berkas](#4322c47-2026-12-16-merapikan-lokasi-berkas)
 - [`04291a8` (2026-12-14): Menambahkan Lisensi MIT](#04291a8-2026-12-14-menambahkan-lisensi-mit)
 - [`2b35f2b` (2026-12-13): Menghapus berkas kompilasi LaTeX dan gaya dasbor yang tidak terpakai](#2b35f2b-2026-12-13-menghapus-berkas-kompilasi-latex-dan-gaya-dasbor-yang-tidak-terpakai)
 - [`da2edc5` (2026-12-12): Memisahkan penurunan QIC dari jarak model dan menamai interval](#da2edc5-2026-12-12-memisahkan-penurunan-qic-dari-jarak-model-dan-menamai-interval)
@@ -23,7 +24,21 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`018dda4` · 2026-11-29 — Menambahkan tautan berkas GitHub pada laporan dan dokumentasi skrip](#018dda4-2026-11-29-menambahkan-tautan-berkas-github-pada-laporan-dan-dokumentasi-skrip)
 - [`74c4c93` · 2026-11-29 — Unggahan awal skrip GEE Poisson DBD, dataset, keluaran, dan laporan](#74c4c93-2026-11-29-unggahan-awal-skrip-gee-poisson-dbd-dataset-keluaran-dan-laporan)
 
-## 2026-12-16: Merapikan lokasi berkas
+## 2026-12-18: Gambar tab analisis DBD sesuai kebutuhan
+
+Dasbor menggambar panel aktif terlebih dahulu dan menyimpan panel yang sudah dikunjungi.
+
+### Ringkasan perubahan
+
+- **`dashboard/app.js`** Tandai panel untuk diperbarui setelah bahasa dan tema berubah. Segarkan ringkasan saat wilayah dipilih dari tabel.
+
+### Berkas berubah (3)
+
+- `M` `dashboard/app.js` — Tandai panel untuk diperbarui setelah bahasa dan tema berubah. Segarkan ringkasan saat wilayah dipilih dari tabel.
+- `M` `docs/CHANGELOG.md` — Catat perubahan dan tautkan commit sebelumnya.
+- `M` `docs/CHANGELOG.id.md` — Catat perubahan dan tautkan commit sebelumnya.
+
+## `4322c47` (2026-12-16): Merapikan lokasi berkas
 
 Memindahkan `README.id.md`, catatan perubahan, serta berkas laporan/dokumentasi jadi (`laporan_script.pdf`, `laporan_script.docx`, `dokumentasi_script.pdf`) ke `docs/` dan `Kamus Data_Kelompok 7.csv` ke `data/`, sambil memperbarui tautan di `dashboard/index.html` dan README tanpa memutus jalur sumber LaTeX/R.
 

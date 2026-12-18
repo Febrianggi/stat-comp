@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [2026-12-18: Render dengue analysis tabs on demand](#2026-12-18-render-dengue-analysis-tabs-on-demand)
+- [`4322c47` (2026-12-16): Manage files location](#4322c47-2026-12-16-manage-files-location)
 - [`04291a8` (2026-12-14): Add MIT License](#04291a8-2026-12-14-add-mit-license)
 - [`2b35f2b` (2026-12-13): Remove LaTeX build files and unused dashboard styles](#2b35f2b-2026-12-13-remove-latex-build-files-and-unused-dashboard-styles)
 - [`da2edc5` (2026-12-12): Separate QIC gains from model gaps and label intervals](#da2edc5-2026-12-12-separate-qic-gains-from-model-gaps-and-label-intervals)
@@ -23,7 +24,21 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`018dda4` · 2026-11-29 — Add GitHub file hyperlinks to report and script documentation](#018dda4-2026-11-29-add-github-file-hyperlinks-to-report-and-script-documentation)
 - [`74c4c93` · 2026-11-29 — Initial upload of dengue Poisson GEE scripts, dataset, outputs, and reports](#74c4c93-2026-11-29-initial-upload-of-dengue-poisson-gee-scripts-dataset-outputs-and-reports)
 
-## 2026-12-16: Manage files location
+## 2026-12-18: Render dengue analysis tabs on demand
+
+The dashboard builds the active view first and keeps previously visited panels available.
+
+### What changed
+
+- **`dashboard/app.js`** Invalidate cached panels after language and theme changes. Refresh the overview when a region is selected from the data table.
+
+### Changed files (3)
+
+- `M` `dashboard/app.js` — Invalidate cached panels after language and theme changes. Refresh the overview when a region is selected from the data table.
+- `M` `docs/CHANGELOG.md` — Record the changes and link the previous commit.
+- `M` `docs/CHANGELOG.id.md` — Record the changes and link the previous commit.
+
+## `4322c47` (2026-12-16): Manage files location
 
 Moved `README.id.md`, changelogs, and compiled report/documentation deliverables (`laporan_script.pdf`, `laporan_script.docx`, `dokumentasi_script.pdf`) into `docs/` and `Kamus Data_Kelompok 7.csv` into `data/`, updating links in `dashboard/index.html` and READMEs while keeping LaTeX/R source paths intact.
 

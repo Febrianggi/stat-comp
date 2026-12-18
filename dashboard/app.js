@@ -1701,6 +1701,7 @@
         tr.addEventListener("click", () => {
           state.region = tr.dataset.jump;
           $("#ov-region").value = state.region;
+          stale.add("overview");
           switchTab("overview");
           $("#region-spotlight").scrollIntoView({ behavior: "smooth", block: "center" });
         });
@@ -1771,17 +1772,24 @@
       btn.tabIndex = active ? 0 : -1;
     });
     $$(".tab-panel").forEach(p => { p.hidden = p.id !== `panel-${tabId}`; });
+    drawActiveTab();
     hideTip();
     syncURL();
   }
 
+  const panels = new Map([
+    ["overview", renderOverview], ["models", renderModels],
+    ["resampling", renderResampling], ["computation", renderComputation],
+    ["data", renderDataTab]
+  ]);
+  const stale = new Set();
+  function drawActiveTab() {
+    if (state.data && stale.delete(state.tab)) panels.get(state.tab)();
+  }
   function renderAll() {
     renderHeroAxis();
-    renderOverview();
-    renderModels();
-    renderResampling();
-    renderComputation();
-    renderDataTab();
+    for (const key of panels.keys()) stale.add(key);
+    drawActiveTab();
   }
 
   function bindEvents() {
@@ -1868,8 +1876,8 @@
       banner.hidden = true;
       populateRegionSelect();
       $$("[data-model]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.model === state.model)));
-      renderAll();
       switchTab(state.tab);
+      renderAll();
     } catch (err) {
       banner.classList.add("is-error");
       banner.innerHTML = `<p>${T().error_text}</p><button type="button" class="pill-btn" id="btn-retry">${T().retry_btn}</button>`;
